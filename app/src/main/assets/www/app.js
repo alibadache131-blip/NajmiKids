@@ -109,7 +109,7 @@ function gate(){view='gate';var a=R(6,9),b=R(6,9),ans=a*b,opts=shuf([ans,ans+a,a
 
 function parents(){view='parents';
  $('<div class="scr"><div class="top"><button class="ib" id="bk">→</button><h2>ركن الأولياء</h2></div><div style="height:14px"></div>'+
- '<div class="card"><h3>اسم الطّفل</h3><input id="nm" style="direction:rtl;font-family:Amiri,serif;letter-spacing:0;text-transform:none" maxlength="20" placeholder="الاسم" value="'+esc(S.name||'')+'"><button class="btn" id="svn">حفظ</button></div>'+
+ '<div class="card"><h3>اسم الطّفل</h3><input id="nm" style="direction:rtl;font-family:Hafs,Amiri,serif;letter-spacing:0;text-transform:none" maxlength="20" placeholder="الاسم" value="'+esc(S.name||'')+'"><button class="btn" id="svn">حفظ</button></div>'+
  '<div class="card"><h3>تفعيل الموادّ</h3><p class="small" style="margin:0 0 6px">أرسلوا رمز هذا الهاتف إلى Najmi Kids بعد الدّفع، وستصلكم رموز التّفعيل.</p><div class="code" id="dv">'+DEV+'</div>'+
  '<button class="btn y" id="sh">إرسال رمز الهاتف عبر واتساب</button>'+
  '<div style="margin-top:14px"><input id="cd" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off"><button class="btn" id="ok">تفعيل</button></div></div>'+

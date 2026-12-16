@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Hafs;src:url(fonts/hafs.woff2) format("woff2");font-display:swap;unicode-range:U+0600-060B,U+060D-061A,U+061C-061E,U+0620-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 :root{color-scheme:light dark;--bg:light-dark(#fffdf7,#14173a);--ink:light-dark(#1b1f4b,#f3f1ff);--soft:light-dark(#5a5f8a,#b9bbe0);--blue:#2b3bd6;--sun:#ffc42e;--pink:#ff5c7a;--green:#1fb58a;--card:light-dark(#ffffff,#1f2350);--line:light-dark(#e8e6f3,#2e3366)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -19,7 +20,7 @@ h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0 0 .4em}
 h1,h2,h3{font-weight:500}h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
 p{margin:0 0 1em}
 a{color:inherit}
-.ar,[dir=rtl],:lang(ar){font-family:"Amiri Quran",Amiri,serif;line-height:1.9}
+.ar,[dir=rtl],:lang(ar){font-family:Hafs,"Amiri Quran",Amiri,serif;line-height:2}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--blue);color:#fff}
@@ -127,7 +128,7 @@ footer h3{color:#fff}
 <rect x="269" y="196" width="66" height="54" rx="14" fill="#1fb58a"/><text x="302" y="232" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="26" fill="#fff">12</text>
 <rect x="195" y="258" width="66" height="54" rx="14" fill="#e8e6f3"/><text x="228" y="294" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="26" fill="#1b1f4b">13</text>
 <rect x="269" y="258" width="66" height="54" rx="14" fill="#e8e6f3"/><text x="302" y="294" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="26" fill="#1b1f4b">10</text>
-<text x="265" y="346" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-weight="700" font-size="20" fill="#1fb58a">أحسنت! ★★★</text>
+<text x="265" y="346" text-anchor="middle" font-family="Hafs,Amiri Quran,Amiri,serif" font-weight="700" font-size="20" fill="#1fb58a">أحسنت! ★★★</text>
 <rect x="215" y="362" width="100" height="10" rx="5" fill="#e8e6f3"/><rect x="215" y="362" width="72" height="10" rx="5" fill="#ff5c7a"/>
 </svg>
 </div></section>
@@ -197,7 +198,7 @@ const Y=[["1AP","1re année","#ff5c7a",["Arabe : lecture et écriture","Maths : 
 ["5AP","5e année","#8a4fff",["Préparation à l'examen de fin de cycle","Maths, Arabe, Français","Anglais","Sujets corrigés"]]];
 const lvl=document.getElementById('lv');
 lvl.innerHTML=Y.map(y=>`<div class="lv" style="border-top:8px solid ${y[2]}"><b style="color:${y[2]}">${y[0]}</b><small>${y[1]}</small><ul>${y[3].map(s=>`<li>${s}</li>`).join('')}</ul></div>`).join('');
-const ico={m:'<text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Alegreya,Georgia,serif">+−</text>',a:'<text x="32" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Amiri Quran,Amiri,serif">أ ب</text>',f:'<text x="32" y="43" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" font-family="Alegreya,Georgia,serif">Aa</text>',e:'<text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Alegreya,Georgia,serif">ABC</text>',x:'<path d="M18 46h28M22 46l10-26 10 26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'};
+const ico={m:'<text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Alegreya,Georgia,serif">+−</text>',a:'<text x="32" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Hafs,Amiri Quran,Amiri,serif">أ ب</text>',f:'<text x="32" y="43" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" font-family="Alegreya,Georgia,serif">Aa</text>',e:'<text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Alegreya,Georgia,serif">ABC</text>',x:'<path d="M18 46h28M22 46l10-26 10 26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'};
 const SUB={m:["Mathématiques","#1fb58a"],a:["Langue arabe","#ff5c7a"],i:["Éducation islamique","#8a4fff"],f:["Français","#2b3bd6"],e:["Anglais","#ff8a2b"],s:["Sciences et éducation civique","#0e9bb5"],h:["Histoire-géographie et éducation civique","#b5651d"]};
 const ico2={m:ico.m,a:ico.a,f:ico.f,e:ico.e,i:'<path fill="#fff" d="M38 14a18 18 0 1 0 0 36 14 14 0 1 1 0-36z"/>',s:'<circle cx="32" cy="32" r="8" fill="#fff"/><path d="M32 12v8M32 44v8M12 32h8M44 32h8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',h:'<circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="4"/><path d="M15 32h34M32 15c-8 10-8 24 0 34M32 15c8 10 8 24 0 34" stroke="#fff" stroke-width="3" fill="none"/>'};
 const CAT={"1AP":{s:"mai",u:800,p:1900},"2AP":{s:"mai",u:800,p:1900},"3AP":{s:"maifes",u:800,p:3900},"4AP":{s:"maifehs",u:900,p:5000},"5AP":{s:"maifehs",u:1000,p:5500}};
@@ -233,14 +234,14 @@ const S2=ph(`<rect x="10" y="14" width="210" height="70" rx="26" fill="#1fb58a"/
 <g>${[0,1,2,3,4,5,6].map(i=>`<circle cx="${50+i*22}" cy="${130+(i%2)*14}" r="9" fill="#ff5c7a"/>`).join('')}${[0,1,2,3,4].map(i=>`<circle cx="${60+i*24}" cy="${178}" r="9" fill="#2b3bd6"/>`).join('')}</g>
 ${t(115,236,34,'#1b1f4b',800,'7 + 5 = ?')}
 ${[[28,256,'11',0],[122,256,'12',1],[28,318,'13',0],[122,318,'10',0]].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="80" height="52" rx="16" fill="${b[3]?'#1fb58a':'#eef0fb'}"/>${t(b[0]+40,b[1]+35,24,b[3]?'#fff':'#1b1f4b',800,b[2])}`).join('')}
-${t(115,404,18,'#1fb58a',700,'أحسنت! ★★★','Amiri Quran,Amiri,serif')}`,'#fffdf7');
+${t(115,404,18,'#1fb58a',700,'أحسنت! ★★★','Hafs,Amiri Quran,Amiri,serif')}`,'#fffdf7');
 const S3=ph(`<rect x="10" y="14" width="210" height="412" rx="26" fill="#ffc42e"/>${star(36,60,1,'#fff')}${star(196,90,.8,'#fff')}${star(40,250,.6,'#fff')}${star(200,230,.9,'#fff')}
 <circle cx="115" cy="140" r="62" fill="#fff4c8"/>${mascot(115,140)}${t(115,236,24,'#1b1f4b',800,'Bravo !')}${t(115,258,13,'#1b1f4b',600,'Nouveau badge débloqué')}
 <rect x="40" y="276" width="150" height="58" rx="18" fill="#fff"/>${t(115,302,15,'#ff5c7a',800,'Champion des')}${t(115,322,15,'#ff5c7a',800,'additions')}
 <rect x="40" y="352" width="150" height="46" rx="23" fill="#2b3bd6"/>${t(115,381,16,'#fff',700,'Continuer')}`,'#ffc42e');
 document.getElementById('phones').innerHTML=[[S1,'Accueil','Les matières de l\'année et les étoiles gagnées'],[S2,'Exercice','Images, grands boutons, correction immédiate'],[S3,'Récompense','Badges et encouragements, sans pression']].map(p=>`<figure>${p[0]}<figcaption>${p[1]}<small>${p[2]}</small></figcaption></figure>`).join('');
 const TH=[['Maths','#1fb58a','#d6f5ea','+ − × ÷'],['Arabe','#ff5c7a','#ffe1e7','أ ب ت'],['Français','#2b3bd6','#e1e5ff','a b c'],['Anglais','#ff8a2b','#ffe9d6','A B C'],['Éducation islamique','#8a4fff','#ece2ff','☾ ★']];
-document.getElementById('themes').innerHTML=TH.map(h=>`<div><svg viewBox="0 0 150 90"><rect width="150" height="90" fill="${h[2]}"/><circle cx="130" cy="10" r="34" fill="${h[1]}" opacity=".25"/><circle cx="14" cy="86" r="26" fill="${h[1]}" opacity=".18"/>${star(28,22,.7,h[1])}${t(75,58,22,h[1],800,h[3],h[0]==='Arabe'?'Amiri Quran,Amiri,serif':'')}</svg>${h[0]}</div>`).join('');
+document.getElementById('themes').innerHTML=TH.map(h=>`<div><svg viewBox="0 0 150 90"><rect width="150" height="90" fill="${h[2]}"/><circle cx="130" cy="10" r="34" fill="${h[1]}" opacity=".25"/><circle cx="14" cy="86" r="26" fill="${h[1]}" opacity=".18"/>${star(28,22,.7,h[1])}${t(75,58,22,h[1],800,h[3],h[0]==='Arabe'?'Hafs,Amiri Quran,Amiri,serif':'')}</svg>${h[0]}</div>`).join('');
 const f=document.getElementById('f'),m=document.getElementById('msg');
 f.addEventListener('submit',e=>{e.preventDefault();const n=f.nom.value.trim(),t=f.tel.value.trim();
 if(!n||!t){m.hidden=false;m.className='';m.style.color='var(--pink)';m.textContent='Merci d\'indiquer votre nom et votre téléphone.';return}
