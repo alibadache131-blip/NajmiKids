@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Najmi Kids</title>
+<meta name="claude:search" content="Site vitrine d'une marque d'applications Android éducatives pour les élèves du primaire, de la 1re à la 5e année, conformes au programme officiel algérien. On y parcourt les applis par année et par matière, on voit les tarifs et on commande. Page colorée et illustrée, façon boutique d'applis pour enfants.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#14173a);--ink:light-dark(#1b1f4b,#f3f1ff);--soft:light-dark(#5a5f8a,#b9bbe0);--blue:#2b3bd6;--sun:#ffc42e;--pink:#ff5c7a;--green:#1fb58a;--card:light-dark(#ffffff,#1f2350);--line:light-dark(#e8e6f3,#2e3366)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Alegreya,Georgia,serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h1,h2,h3{font-weight:500}h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em}
+a{color:inherit}
+.ar,[dir=rtl],:lang(ar){font-family:"Amiri Quran",Amiri,serif;line-height:1.9}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--blue);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blue);z-index:6}
+header .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:800 24px Alegreya,Georgia,serif;text-decoration:none}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;font-weight:700;opacity:.92}
+nav a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Alegreya,Georgia,serif;text-decoration:none;border:0;cursor:pointer}
+.btn.y{background:var(--sun);color:#1b1f4b}.btn.w{background:#fff;color:var(--blue)}.btn.b{background:var(--blue);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.hero{background-color:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M20 30h16M28 22v16'/%3E%3Cpath d='M110 40l8 8M118 40l-8 8'/%3E%3Ccircle cx='130' cy='120' r='9'/%3E%3Cpath d='M30 120l10-14 10 14z'/%3E%3Cpath d='M75 80h14'/%3E%3C/g%3E%3Cpath fill='%23ffc42e' fill-opacity='.22' d='M80 6l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3C/svg%3E");color:#fff}
+.dots{background-image:radial-gradient(light-dark(#e9e6fb,#262b5e) 2px,transparent 2.5px);background-size:26px 26px}
+.screens{background:linear-gradient(180deg,light-dark(#eaf0ff,#1a1e48),light-dark(#fff3f6,#221a45))}
+.phones{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;justify-content:safe center}
+.phones figure{flex:none;margin:0;scroll-snap-align:center;text-align:center;width:230px}
+.phones svg{width:230px;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(27,31,75,.22))}
+.phones figcaption{font-weight:700;margin-top:12px}
+.phones figcaption small{display:block;font-weight:400;color:var(--soft)}
+.themes{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;justify-content:center}
+.themes div{width:150px;text-align:center;font-size:14px;font-weight:700}
+.themes svg{width:150px;height:90px;border-radius:16px;display:block;margin-bottom:6px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{font-size:18px;color:#dfe3ff;max-width:34em}
+.hero .ar{font-size:22px;color:var(--sun);margin-bottom:.6em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.badges span{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.hero svg{width:100%;height:auto;display:block}
+.grid{display:grid;gap:18px}
+.levels{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lv{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 16px;text-align:center}
+.lv b{display:block;font:800 40px Alegreya,Georgia,serif;line-height:1}
+.lv small{color:var(--soft);font-size:14px}
+.lv ul{list-style:none;padding:0;margin:12px 0 0;font-size:14px;text-align:left}
+.lv li{padding:3px 0;border-top:1px dashed var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Alegreya,Georgia,serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.apps{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.app{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.app .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center}
+.app .meta{font-size:14px;color:var(--soft)}
+.app .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px;flex-wrap:wrap}
+.price{font:800 22px Alegreya,Georgia,serif}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--sun);color:#1b1f4b;align-self:flex-start}
+.why{background:var(--sun);color:#1b1f4b}
+.why .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.why .it{background:#fff7d6;border-radius:20px;padding:20px}
+.why svg{width:44px;height:44px;margin-bottom:8px}
+.plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.plan.hot{border-color:var(--pink);box-shadow:0 10px 0 var(--pink)}
+.plan .p{font:800 38px Alegreya,Georgia,serif}
+.plan ul{padding-left:18px;margin:6px 0 16px}
+.plan .btn{margin-top:auto}
+.tw{overflow-x:auto;margin-top:26px}.tw table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}.tw th,.tw td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}.tw th{font-size:14px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
+.step{border-left:4px solid var(--green);padding:4px 0 4px 14px}
+.parents .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
+form{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:12px}
+label{font-weight:700;font-size:14px;display:grid;gap:4px}
+input,select{font:16px Alegreya,Georgia,serif;min-height:46px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.ok{background:var(--green);color:#fff;border-radius:14px;padding:12px 14px;font-weight:700}
+footer{background:#1b1f4b;color:#cfd2f5}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h3{color:#fff}
+@media(max-width:900px){.hero .wrap,.parents .wrap{grid-template-columns:1fr}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.why .grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:480px){.why .grid,.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.star{animation:tw 2.4s ease-in-out infinite}.star.d{animation-delay:1.2s}@keyframes tw{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+
+
+<header><div class="wrap">
+<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40"><path fill="#ffc42e" d="M20 2l5.3 11.6 12.7 1.3-9.5 8.5 2.8 12.6L20 29.6 8.7 36l2.8-12.6L2 14.9l12.7-1.3z"/></svg>Najmi Kids <span class="ar" style="font-size:18px;color:#ffc42e">نجمي</span></a>
+<nav><a href="#ecrans">Aperçu</a><a href="#niveaux">Niveaux</a><a href="#applis">Applications</a><a href="#tarifs">Tarifs</a><a href="#parents">Commander</a></nav>
+<a class="btn y" href="#parents" style="min-height:42px">Essai gratuit</a>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+<div>
+<div class="ar" dir="rtl">تعلّم، تمرّن، وكن نجم قسمك!</div>
+<h1>Les applis Android qui font briller votre enfant au primaire</h1>
+<p>Cours, exercices et jeux motivants de la 1<sup>re</sup> à la 5<sup>e</sup> année primaire, conformes au programme officiel du ministère de l'Éducation nationale algérien. Fonctionne sans internet, en arabe et en français.</p>
+<div class="cta"><a class="btn y" href="https://github.com/alibadache131-blip/NajmiKids/releases/latest/download/NajmiKids-2AP.apk">Télécharger l'essai 2AP</a><a class="btn w" href="#applis">Voir les applications</a><a class="btn w" href="#tarifs">Tarifs</a></div>
+<div class="badges"><span>Programme algérien</span><span>1AP → 5AP</span><span>Hors ligne</span><span>Sans publicité</span></div>
+</div>
+<svg viewBox="0 0 520 440" aria-label="Un téléphone affichant un exercice de maths, entouré d'étoiles">
+<circle cx="260" cy="230" r="190" fill="#3747e6"/>
+<circle cx="260" cy="230" r="140" fill="#4555f0"/>
+<g class="star"><path fill="#ffc42e" d="M70 90l9 20 22 2-16 15 5 22-20-11-20 11 5-22-16-15 22-2z"/></g>
+<g class="star d"><path fill="#ff5c7a" d="M450 70l7 15 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"/></g>
+<g class="star d"><path fill="#ffc42e" d="M460 330l6 13 14 1-11 10 3 14-12-7-12 7 3-14-11-10 14-1z"/></g>
+<ellipse cx="270" cy="420" rx="120" ry="12" fill="#1c27a8"/>
+<rect x="165" y="40" width="200" height="370" rx="34" fill="#1b1f4b"/>
+<rect x="177" y="58" width="176" height="334" rx="24" fill="#fffdf7"/>
+<rect x="177" y="58" width="176" height="62" rx="24" fill="#ffc42e"/><rect x="177" y="96" width="176" height="24" fill="#ffc42e"/>
+<text x="265" y="96" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="22" fill="#1b1f4b">Maths 2AP</text>
+<text x="265" y="170" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="40" fill="#1b1f4b">7 + 5 = ?</text>
+<rect x="195" y="196" width="66" height="54" rx="14" fill="#e8e6f3"/><text x="228" y="232" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="26" fill="#1b1f4b">11</text>
+<rect x="269" y="196" width="66" height="54" rx="14" fill="#1fb58a"/><text x="302" y="232" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="26" fill="#fff">12</text>
+<rect x="195" y="258" width="66" height="54" rx="14" fill="#e8e6f3"/><text x="228" y="294" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="26" fill="#1b1f4b">13</text>
+<rect x="269" y="258" width="66" height="54" rx="14" fill="#e8e6f3"/><text x="302" y="294" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="26" fill="#1b1f4b">10</text>
+<text x="265" y="346" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-weight="700" font-size="20" fill="#1fb58a">أحسنت! ★★★</text>
+<rect x="215" y="362" width="100" height="10" rx="5" fill="#e8e6f3"/><rect x="215" y="362" width="72" height="10" rx="5" fill="#ff5c7a"/>
+</svg>
+</div></section>
+
+<section class="band screens" id="ecrans"><div class="wrap">
+<h2 style="text-align:center">Un univers fait pour les enfants</h2>
+<p style="color:var(--soft);max-width:40em;margin:0 auto 24px;text-align:center">Des écrans clairs, de grands boutons, des couleurs douces et une mascotte étoile qui encourage l'enfant à chaque réussite.</p>
+<div class="phones" id="phones"></div>
+<h3 style="text-align:center;margin-top:28px">Arrière-plans par matière</h3>
+<div class="themes" id="themes"></div>
+</div></section>
+
+<section class="band dots" id="niveaux"><div class="wrap">
+<h2>Toutes les années du primaire</h2>
+<p style="color:var(--soft);max-width:44em">Chaque application suit les programmes officiels et les manuels du ministère de l'Éducation nationale, chapitre par chapitre. Le français et l'anglais commencent en 3<sup>e</sup> année, comme à l'école.</p>
+<div class="grid levels" id="lv"></div>
+</div></section>
+
+<section class="band" id="applis" style="padding-top:0"><div class="wrap">
+<h2>Nos applications</h2>
+<div class="tabs" id="tabs" role="group" aria-label="Filtrer par année"></div>
+<div class="grid apps" id="apps"></div>
+<p class="note">Catalogue et prix indicatifs, à finaliser au lancement.</p>
+</div></section>
+
+<section class="band why"><div class="wrap">
+<h2>Pourquoi les enfants adorent Najmi Kids</h2>
+<div class="grid" id="why"></div>
+</div></section>
+
+<section class="band" id="tarifs"><div class="wrap">
+<h2>Tarifs simples</h2>
+<div class="grid plans" id="plans" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+<div class="tw" id="grid-t"></div>
+<p class="note">Paiement en dinars algériens. Tarifs indicatifs, à finaliser au lancement.</p>
+</div></section>
+
+<section class="band parents" id="parents" style="padding-top:0"><div class="wrap">
+<div>
+<h2>Comment ça marche</h2>
+<div class="grid steps" id="steps"></div>
+</div>
+<form id="f" novalidate>
+<h3>Demander l'essai gratuit</h3>
+<label for="nom">Nom du parent<input id="nom" required autocomplete="name"></label>
+<label for="tel">Téléphone<input id="tel" type="tel" required inputmode="tel" placeholder="05 / 06 / 07 ..."></label>
+<label for="annee">Année de l'enfant<select id="annee"></select></label>
+<label for="choix">Je veux<select id="choix"><option>Le pack de l'année</option><option>Une matière seulement</option></select></label>
+<label for="wil">Wilaya<input id="wil" placeholder="Alger"></label>
+<button class="btn b" type="submit">Envoyer la demande</button>
+<div id="msg" hidden></div>
+</form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<div><h3>Najmi Kids <span class="ar">نجمي</span></h3><p>Applications éducatives Android pour le primaire, conçues en Algérie, selon le programme algérien.</p></div>
+<div><h3>Contact</h3><p>Téléphone et e-mail à compléter<br>Alger, Algérie</p></div>
+<div><h3>Liens</h3><p><a href="#niveaux">Niveaux</a><br><a href="#applis">Applications</a><br><a href="#tarifs">Tarifs</a></p></div>
+</div></footer>
+
+<script>
+{
+const Y=[["1AP","1re année","#ff5c7a",["Arabe : lecture et écriture","Maths : nombres jusqu'à 100","Éducation islamique"]],
+["2AP","2e année","#ffc42e",["Arabe : lecture, grammaire","Maths : additions, soustractions","Éducation islamique"]],
+["3AP","3e année","#1fb58a",["Arabe","Maths : multiplication","Français et Anglais (début)","Sciences, Éducation civique"]],
+["4AP","4e année","#2b3bd6",["Arabe, Français, Anglais","Maths : division, fractions","Histoire-géographie","Sciences"]],
+["5AP","5e année","#8a4fff",["Préparation à l'examen de fin de cycle","Maths, Arabe, Français","Anglais","Sujets corrigés"]]];
+const lvl=document.getElementById('lv');
+lvl.innerHTML=Y.map(y=>`<div class="lv" style="border-top:8px solid ${y[2]}"><b style="color:${y[2]}">${y[0]}</b><small>${y[1]}</small><ul>${y[3].map(s=>`<li>${s}</li>`).join('')}</ul></div>`).join('');
+const ico={m:'<text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Alegreya,Georgia,serif">+−</text>',a:'<text x="32" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Amiri Quran,Amiri,serif">أ ب</text>',f:'<text x="32" y="43" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" font-family="Alegreya,Georgia,serif">Aa</text>',e:'<text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Alegreya,Georgia,serif">ABC</text>',x:'<path d="M18 46h28M22 46l10-26 10 26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'};
+const SUB={m:["Mathématiques","#1fb58a"],a:["Langue arabe","#ff5c7a"],i:["Éducation islamique","#8a4fff"],f:["Français","#2b3bd6"],e:["Anglais","#ff8a2b"],s:["Sciences et éducation civique","#0e9bb5"],h:["Histoire-géographie et éducation civique","#b5651d"]};
+const ico2={m:ico.m,a:ico.a,f:ico.f,e:ico.e,i:'<path fill="#fff" d="M38 14a18 18 0 1 0 0 36 14 14 0 1 1 0-36z"/>',s:'<circle cx="32" cy="32" r="8" fill="#fff"/><path d="M32 12v8M32 44v8M12 32h8M44 32h8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',h:'<circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="4"/><path d="M15 32h34M32 15c-8 10-8 24 0 34M32 15c8 10 8 24 0 34" stroke="#fff" stroke-width="3" fill="none"/>'};
+const CAT={"1AP":{s:"mai",u:800,p:1900},"2AP":{s:"mai",u:800,p:1900},"3AP":{s:"maifes",u:800,p:3900},"4AP":{s:"maifehs",u:900,p:5000},"5AP":{s:"maifehs",u:1000,p:5500}};
+const da=n=>n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' DA';
+const tabs=document.getElementById('tabs'),apps=document.getElementById('apps');
+const F=Y.map(y=>y[0]);let cur='2AP';
+function draw(){tabs.innerHTML=F.map(t=>`<button type="button" aria-pressed="${t===cur}" data-t="${t}">${t}</button>`).join('');
+const c=CAT[cur],list=[...c.s],full=list.length*c.u;
+apps.innerHTML=`<div class="app" style="grid-column:1/-1;border-color:var(--pink);flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><span class="tag" style="background:var(--pink);color:#fff">Pack ${cur} complet</span><h3 style="margin:8px 0 4px">Toutes les matières de la ${Y.find(y=>y[0]===cur)[1]}</h3><div class="meta">${list.length} applications · au lieu de ${da(full)}, vous économisez ${da(full-c.p)}</div></div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="price" style="font-size:30px">${da(c.p)}</span><a class="btn b" href="#parents">Choisir le pack</a>${cur==='2AP'?'<a class="btn y" href="https://github.com/alibadache131-blip/NajmiKids/releases/latest/download/NajmiKids-2AP.apk">Essai gratuit</a>':'<span class="tag">Bientôt</span>'}</div></div>`+
+list.map(k=>`<div class="app"><div style="display:flex;gap:12px;align-items:center"><svg class="ic" viewBox="0 0 64 64" style="background:${SUB[k][1]}">${ico2[k]}</svg><div><h3 style="margin:0">${SUB[k][0]}</h3><div class="meta">${cur} · application Android</div></div></div><div class="row"><span class="price">${da(c.u)}</span><a class="btn y" href="#parents" style="min-height:44px">Acheter seule</a></div></div>`).join('')}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.t;draw()}});draw();
+const W=[["Étoiles et récompenses","Chaque bonne réponse rapporte des étoiles et débloque des badges.",'<path fill="#ff5c7a" d="M22 2l6 13 14 1-10 10 3 14-13-7-13 7 3-14L2 16l14-1z"/>'],
+["100 % programme algérien","Contenu aligné sur les manuels et la progression officielle.",'<rect x="6" y="6" width="32" height="32" rx="6" fill="#2b3bd6"/><path d="M13 22l6 6 12-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+["Sans internet, sans pub","Une fois installée, l'appli marche partout, en toute sécurité.",'<circle cx="22" cy="22" r="18" fill="#1fb58a"/><path d="M12 32L32 12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'],
+["Suivi des parents","Les parents voient les progrès et les points à revoir.",'<rect x="6" y="24" width="8" height="14" rx="2" fill="#1b1f4b"/><rect x="18" y="16" width="8" height="22" rx="2" fill="#1b1f4b"/><rect x="30" y="6" width="8" height="32" rx="2" fill="#ff5c7a"/>']];
+document.getElementById('why').innerHTML=W.map(w=>`<div class="it"><svg viewBox="0 0 44 44">${w[2]}</svg><h3>${w[0]}</h3><p style="margin:0">${w[1]}</p></div>`).join('');
+const P=[["Une matière","dès 800 DA","paiement unique, par application",["Le parent choisit la matière dont l'enfant a besoin","Mises à jour de l'année incluses","Installation assistée"],""],
+["Pack année complète","dès 1 900 DA","paiement unique, toutes les matières de l'année",["Toutes les applications de l'année choisie","Moins cher que les matières une par une","Suivi parents, examens blancs en 5AP"],"hot"]];
+const TB=F.map(y=>`<tr><td><b>${y}</b></td><td>${[...CAT[y].s].length}</td><td>${da(CAT[y].u)}</td><td><b>${da(CAT[y].p)}</b></td></tr>`).join('');
+document.getElementById('grid-t').innerHTML=`<table><thead><tr><th>Année</th><th>Matières</th><th>Prix par matière</th><th>Pack année</th></tr></thead><tbody>${TB}</tbody></table>`;
+document.getElementById('plans').innerHTML=P.map(p=>`<div class="plan ${p[4]}">${p[4]?'<span class="tag" style="background:var(--pink);color:#fff">Le plus choisi</span>':''}<h3>${p[0]}</h3><div class="p">${p[1]}</div><small style="color:var(--soft)">${p[2]}</small><ul>${p[3].map(l=>`<li>${l}</li>`).join('')}</ul><a class="btn ${p[4]?'b':'y'}" href="#parents">Choisir</a></div>`).join('');
+const S=[["Choisissez","le pack de l'année ou seulement une matière."],["Payez","par BaridiMob, CCP ou à la livraison."],["Recevez","le lien de téléchargement APK par WhatsApp ou SMS."],["Installez","en 2 minutes, on vous aide au téléphone."]];
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="step"><h3>${i+1}. ${s[0]}</h3><p style="margin:0">${s[1]}</p></div>`).join('');
+document.getElementById('annee').innerHTML=Y.map(y=>`<option value="${y[0]}">${y[0]} – ${y[1]}</option>`).join('');
+const star=(x,y,s,c)=>`<path fill="${c}" transform="translate(${x} ${y}) scale(${s})" d="M0-10l3 6.5 7 .7-5.3 4.8 1.6 7-6.3-3.6-6.3 3.6 1.6-7L-10-2.8l7-.7z"/>`;
+const mascot=(x,y)=>`<g transform="translate(${x} ${y})"><path fill="#ffc42e" d="M0-30l8.5 18 20 2-15 13.5 4.4 19.7L0 13 -17.9 23.2-13.5 3.5-28.5-10l20-2z"/><circle cx="-6" cy="-4" r="3" fill="#1b1f4b"/><circle cx="6" cy="-4" r="3" fill="#1b1f4b"/><path d="M-6 4q6 6 12 0" stroke="#1b1f4b" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="-12" cy="2" r="3" fill="#ff5c7a" opacity=".5"/><circle cx="12" cy="2" r="3" fill="#ff5c7a" opacity=".5"/></g>`;
+const ph=(inner,bg)=>`<svg viewBox="0 0 230 440"><rect width="230" height="440" rx="34" fill="#1b1f4b"/><rect x="10" y="14" width="210" height="412" rx="26" fill="${bg}"/><rect x="85" y="20" width="60" height="6" rx="3" fill="#1b1f4b" opacity=".25"/>${inner}</svg>`;
+const t=(x,y,s,c,w,txt,f)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="${w}" fill="${c}" font-family="${f||'Alegreya,Georgia,serif'}">${txt}</text>`;
+const S1=ph(`<rect x="10" y="14" width="210" height="150" rx="26" fill="#2b3bd6"/>${star(40,50,.9,'#ffffff55')}${star(190,60,.7,'#ffffff55')}${mascot(115,78)}${t(115,140,20,'#fff',800,'Salut champion !')}${t(115,158,12,'#dfe3ff',600,'Tu as 24 étoiles ★')}
+${[['Maths','#1fb58a',190],['Arabe','#ff5c7a',250],['Éducation islamique','#8a4fff',310]].map(b=>`<rect x="28" y="${b[2]}" width="174" height="48" rx="16" fill="${b[1]}"/>${t(115,b[2]+30,16,'#fff',700,b[0])}`).join('')}
+<rect x="28" y="374" width="174" height="10" rx="5" fill="#e8e6f3"/><rect x="28" y="374" width="120" height="10" rx="5" fill="#ffc42e"/>${t(115,402,11,'#5a5f8a',600,'Objectif de la semaine : 70 %')}`,'#fffdf7');
+const S2=ph(`<rect x="10" y="14" width="210" height="70" rx="26" fill="#1fb58a"/>${t(115,60,18,'#fff',800,'Maths 2AP · Leçon 7')}
+<g>${[0,1,2,3,4,5,6].map(i=>`<circle cx="${50+i*22}" cy="${130+(i%2)*14}" r="9" fill="#ff5c7a"/>`).join('')}${[0,1,2,3,4].map(i=>`<circle cx="${60+i*24}" cy="${178}" r="9" fill="#2b3bd6"/>`).join('')}</g>
+${t(115,236,34,'#1b1f4b',800,'7 + 5 = ?')}
+${[[28,256,'11',0],[122,256,'12',1],[28,318,'13',0],[122,318,'10',0]].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="80" height="52" rx="16" fill="${b[3]?'#1fb58a':'#eef0fb'}"/>${t(b[0]+40,b[1]+35,24,b[3]?'#fff':'#1b1f4b',800,b[2])}`).join('')}
+${t(115,404,18,'#1fb58a',700,'أحسنت! ★★★','Amiri Quran,Amiri,serif')}`,'#fffdf7');
+const S3=ph(`<rect x="10" y="14" width="210" height="412" rx="26" fill="#ffc42e"/>${star(36,60,1,'#fff')}${star(196,90,.8,'#fff')}${star(40,250,.6,'#fff')}${star(200,230,.9,'#fff')}
+<circle cx="115" cy="140" r="62" fill="#fff4c8"/>${mascot(115,140)}${t(115,236,24,'#1b1f4b',800,'Bravo !')}${t(115,258,13,'#1b1f4b',600,'Nouveau badge débloqué')}
+<rect x="40" y="276" width="150" height="58" rx="18" fill="#fff"/>${t(115,302,15,'#ff5c7a',800,'Champion des')}${t(115,322,15,'#ff5c7a',800,'additions')}
+<rect x="40" y="352" width="150" height="46" rx="23" fill="#2b3bd6"/>${t(115,381,16,'#fff',700,'Continuer')}`,'#ffc42e');
+document.getElementById('phones').innerHTML=[[S1,'Accueil','Les matières de l\'année et les étoiles gagnées'],[S2,'Exercice','Images, grands boutons, correction immédiate'],[S3,'Récompense','Badges et encouragements, sans pression']].map(p=>`<figure>${p[0]}<figcaption>${p[1]}<small>${p[2]}</small></figcaption></figure>`).join('');
+const TH=[['Maths','#1fb58a','#d6f5ea','+ − × ÷'],['Arabe','#ff5c7a','#ffe1e7','أ ب ت'],['Français','#2b3bd6','#e1e5ff','a b c'],['Anglais','#ff8a2b','#ffe9d6','A B C'],['Éducation islamique','#8a4fff','#ece2ff','☾ ★']];
+document.getElementById('themes').innerHTML=TH.map(h=>`<div><svg viewBox="0 0 150 90"><rect width="150" height="90" fill="${h[2]}"/><circle cx="130" cy="10" r="34" fill="${h[1]}" opacity=".25"/><circle cx="14" cy="86" r="26" fill="${h[1]}" opacity=".18"/>${star(28,22,.7,h[1])}${t(75,58,22,h[1],800,h[3],h[0]==='Arabe'?'Amiri Quran,Amiri,serif':'')}</svg>${h[0]}</div>`).join('');
+const f=document.getElementById('f'),m=document.getElementById('msg');
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.nom.value.trim(),t=f.tel.value.trim();
+if(!n||!t){m.hidden=false;m.className='';m.style.color='var(--pink)';m.textContent='Merci d\'indiquer votre nom et votre téléphone.';return}
+m.hidden=false;m.className='ok';m.style.color='';m.textContent='Merci '+n+' ! Votre demande est enregistrée sur cette page. Nous vous rappellerons au '+t+'.';f.reset()});
+}
+</script>
+
+</body>
+</html>
