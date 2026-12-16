@@ -178,14 +178,14 @@ footer h3{color:#fff}
 <label for="annee">Année de l'enfant<select id="annee"></select></label>
 <label for="choix">Je veux<select id="choix"><option>Le pack de l'année</option><option>Une matière seulement</option></select></label>
 <label for="wil">Wilaya<input id="wil" placeholder="Alger"></label>
-<button class="btn b" type="submit">Envoyer la demande</button>
+<button class="btn b" type="submit">Envoyer par WhatsApp</button>
 <div id="msg" hidden></div>
 </form>
 </div></section>
 
 <footer class="band"><div class="wrap">
 <div><h3>Najmi Kids <span class="ar">نجمي</span></h3><p>Applications éducatives Android pour le primaire, conçues en Algérie, selon le programme algérien.</p></div>
-<div><h3>Contact</h3><p>Téléphone et e-mail à compléter<br>Alger, Algérie</p></div>
+<div><h3>Contact</h3><p>Téléphone et WhatsApp : <a href="tel:+213557401836" dir="ltr">+213 557 40 18 36</a><br>E-mail : <a href="mailto:alibadache131@gmail.com">alibadache131@gmail.com</a><br>Alger, Algérie</p></div>
 <div><h3>Liens</h3><p><a href="#niveaux">Niveaux</a><br><a href="#applis">Applications</a><br><a href="#tarifs">Tarifs</a></p></div>
 </div></footer>
 
@@ -245,7 +245,10 @@ document.getElementById('themes').innerHTML=TH.map(h=>`<div><svg viewBox="0 0 15
 const f=document.getElementById('f'),m=document.getElementById('msg');
 f.addEventListener('submit',e=>{e.preventDefault();const n=f.nom.value.trim(),t=f.tel.value.trim();
 if(!n||!t){m.hidden=false;m.className='';m.style.color='var(--pink)';m.textContent='Merci d\'indiquer votre nom et votre téléphone.';return}
-m.hidden=false;m.className='ok';m.style.color='';m.textContent='Merci '+n+' ! Votre demande est enregistrée sur cette page. Nous vous rappellerons au '+t+'.';f.reset()});
+const txt='Bonjour Najmi Kids, je souhaite l\'essai gratuit.\nNom : '+n+'\nTéléphone : '+t+'\nAnnée : '+f.annee.value+'\nChoix : '+f.choix.value+'\nWilaya : '+(f.wil.value.trim()||'-');
+const url='https://wa.me/213557401836?text='+encodeURIComponent(txt);
+m.hidden=false;m.className='ok';m.style.color='';m.innerHTML='Merci ! WhatsApp s\'ouvre avec votre demande, appuyez sur Envoyer. Sinon <a href="'+url+'" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">cliquez ici</a>.';
+try{window.open(url,'_blank')}catch(_){}});
 }
 </script>
 
