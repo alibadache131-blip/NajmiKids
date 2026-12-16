@@ -2,10 +2,14 @@
 
 Applications Android éducatives pour le primaire, selon le programme officiel algérien.
 
+- **1AP** (1re année) : mathématiques (14 leçons), langue arabe (10), éducation islamique (9).
 - **2AP** (2e année) : mathématiques (14 leçons), langue arabe (12), éducation islamique (13).
+- Coran en lecture **Warsh** (texte et police du Complexe du Roi Fahd, KFGQPC).
+- Défis de rapidité chronométrés, modèles d'examen par trimestre avec chrono et correction, statistiques pour les parents, jeu détente toutes les 5 bonnes réponses, interface arabe ou française.
 - Exercices générés à chaque séance, étoiles, badges, coin des parents.
 - Hors ligne, sans publicité, aucune donnée collectée.
 - Deux leçons gratuites par matière ; le reste s'ouvre par un code d'activation lié au téléphone (une matière ou le pack de l'année).
 
-Téléchargement : onglet **Releases** → `NajmiKids-2AP.apk`.
+Téléchargement : onglet **Releases** → `NajmiKids-1AP.apk` ou `NajmiKids-2AP.apk`.
+Structure : code commun dans `app/src/main`, contenu de chaque année dans `app/src/y1`, `app/src/y2`…
 Site vitrine : dossier `docs/` (GitHub Pages).

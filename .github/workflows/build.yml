@@ -1,4 +1,4 @@
-name: Build Najmi Kids 2AP (APK)
+name: Build Najmi Kids (APK 1AP et 2AP)
 on:
   push:
     branches: [main]
@@ -32,14 +32,15 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
           mkdir -p out
-          cp app/build/outputs/apk/release/*.apk out/NajmiKids-2AP.apk
+          cp app/build/outputs/apk/y1/release/*.apk out/NajmiKids-1AP.apk
+          cp app/build/outputs/apk/y2/release/*.apk out/NajmiKids-2AP.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: NajmiKids-2AP-apk
-          path: out/NajmiKids-2AP.apk
+          name: NajmiKids-apk
+          path: out/*.apk
       - name: Numéro de version
         id: ver
-        run: echo "v=2AP-v$(grep -oP 'versionName "\K[^"]+' app/build.gradle)" >> "$GITHUB_OUTPUT"
+        run: echo "v=v$(grep -oP 'versionName "\K[^"]+' app/build.gradle)" >> "$GITHUB_OUTPUT"
       - name: Publier la version téléchargeable
         uses: softprops/action-gh-release@v2
         with:
@@ -47,5 +48,7 @@ jobs:
           name: نجمي Najmi Kids — ${{ steps.ver.outputs.v }}
           target_commitish: ${{ github.sha }}
           make_latest: true
-          body: "حمّل NajmiKids-2AP.apk أدناه وثبّته على هاتف أندرويد. — Téléchargez NajmiKids-2AP.apk ci-dessous."
-          files: out/NajmiKids-2AP.apk
+          body: "السنة الأولى: NajmiKids-1AP.apk — السنة الثانية: NajmiKids-2AP.apk. حمّل الملفّ وثبّته على هاتف أندرويد. — Téléchargez le fichier de l'année ci-dessous."
+          files: |
+            out/NajmiKids-1AP.apk
+            out/NajmiKids-2AP.apk

@@ -116,8 +116,8 @@ footer h3{color:#fff}
 <div>
 <div class="ar" dir="rtl">تعلّم، تمرّن، وكن نجم قسمك!</div>
 <h1 data-t="h1">Les applis Android qui font briller votre enfant au primaire</h1>
-<p data-t="hp">Cours, exercices et jeux motivants de la 1<sup>re</sup> à la 5<sup>e</sup> année primaire, conformes au programme officiel du ministère de l'Éducation nationale algérien. Fonctionne sans internet, en arabe et en français.</p>
-<div class="cta"><a class="btn y" href="https://github.com/alibadache131-blip/NajmiKids/releases/latest/download/NajmiKids-2AP.apk" data-t="dl">Télécharger l'essai 2AP</a><a class="btn w" href="#applis" data-t="voir">Voir les applications</a><a class="btn w" href="#tarifs" data-t="n4">Tarifs</a></div>
+<p data-t="hp">Cours, exercices, défis chronométrés et examens de la 1<sup>re</sup> à la 5<sup>e</sup> année primaire, conformes au programme officiel du ministère de l'Éducation nationale algérien. Fonctionne sans internet, interface en arabe ou en français.</p>
+<div class="cta"><a class="btn y" href="https://github.com/alibadache131-blip/NajmiKids/releases/latest/download/NajmiKids-1AP.apk" data-t="dl1">Essai gratuit 1AP</a><a class="btn y" href="https://github.com/alibadache131-blip/NajmiKids/releases/latest/download/NajmiKids-2AP.apk" data-t="dl">Essai gratuit 2AP</a><a class="btn w" href="#applis" data-t="voir">Voir les applications</a><a class="btn w" href="#tarifs" data-t="n4">Tarifs</a></div>
 <div class="badges"><span data-t="b1">Programme algérien</span><span data-t="b2">1AP → 5AP</span><span data-t="b3">Hors ligne</span><span data-t="b4">Sans publicité</span></div>
 </div>
 <svg viewBox="0 0 520 440" direction="ltr" style="direction:ltr" aria-label="Un téléphone affichant un exercice de maths, entouré d'étoiles" id="herosvg">
@@ -202,8 +202,8 @@ footer h3{color:#fff}
 /* ---------- Textes fixes en arabe (le français est lu dans la page) ---------- */
 const AR={n1:"لمحة",n2:"المستويات",n3:"التطبيقات",n4:"الأسعار",n5:"اطلب الآن",essai:"تجربة مجانية",
 h1:"تطبيقات أندرويد تجعل طفلك يتألّق في الابتدائي",
-hp:"دروس وتمارين وألعاب محفّزة من السنة الأولى إلى السنة الخامسة ابتدائي، مطابقة للمنهاج الرسمي لوزارة التربية الوطنية الجزائرية. تعمل دون إنترنت، بالعربية والفرنسية.",
-dl:"حمّل تجربة السنة الثانية",voir:"شاهد التطبيقات",b1:"المنهاج الجزائري",b2:"من السنة 1 إلى 5",b3:"دون إنترنت",b4:"دون إعلانات",
+hp:"دروس وتمارين وتحدّيات واختبارات بالتوقيت من السنة الأولى إلى السنة الخامسة ابتدائي، مطابقة للمنهاج الرسمي لوزارة التربية الوطنية الجزائرية. تعمل دون إنترنت، والواجهة بالعربية أو بالفرنسية.",
+dl1:"تجربة مجانية — السنة 1",dl:"تجربة مجانية — السنة 2",voir:"شاهد التطبيقات",b1:"المنهاج الجزائري",b2:"من السنة 1 إلى 5",b3:"دون إنترنت",b4:"دون إعلانات",
 s_h:"عالم مصمَّم للأطفال",s_p:"شاشات واضحة، أزرار كبيرة، ألوان هادئة، ونجمة صغيرة تشجّع الطفل عند كل نجاح.",s_t:"خلفيات حسب المادة",
 v_h:"كل سنوات الطور الابتدائي",v_p:"يتبع كل تطبيق المناهج الرسمية وكتب وزارة التربية الوطنية، درسًا بدرس. تبدأ الفرنسية والإنجليزية في السنة الثالثة، كما في المدرسة.",
 a_h:"تطبيقاتنا",a_n:"القائمة والأسعار تقريبية، تُحدَّد نهائيًا عند الإطلاق.",w_h:"لماذا يحبّ الأطفال نجمي",
@@ -212,7 +212,7 @@ c_h:"كيف تتمّ العملية؟",f_h:"اطلب التجربة المجان
 ft:"تطبيقات تعليمية على أندرويد للطور الابتدائي، مصمَّمة في الجزائر وفق المنهاج الجزائري.",ct:"اتصل بنا",ct1:"الهاتف وواتساب:",ct2:"البريد الإلكتروني:",ct3:"الجزائر العاصمة، الجزائر",lk:"روابط"};
 const FR=new Map();document.querySelectorAll('[data-t]').forEach(e=>FR.set(e,e.innerHTML));
 
-const DL='https://github.com/alibadache131-blip/NajmiKids/releases/latest/download/NajmiKids-2AP.apk';
+const DL=y=>'https://github.com/alibadache131-blip/NajmiKids/releases/latest/download/NajmiKids-'+y+'.apk',READY=['1AP','2AP'];
 const COL={"1AP":"#ff5c7a","2AP":"#ffc42e","3AP":"#1fb58a","4AP":"#2b3bd6","5AP":"#8a4fff"};
 const YD={fr:[["1AP","1re année",["Arabe : lecture et écriture","Maths : nombres jusqu'à 100","Éducation islamique"]],
 ["2AP","2e année",["Arabe : lecture, grammaire","Maths : additions, soustractions","Éducation islamique"]],
@@ -234,7 +234,7 @@ const CAT={"1AP":{s:"mai",u:800,p:1900},"2AP":{s:"mai",u:800,p:1900},"3AP":{s:"m
 const fmt=n=>n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
 const TX={
 fr:{da:n=>fmt(n)+' DA',pack:c=>`Pack ${c} complet`,all:y=>`Toutes les matières de la ${y}`,save:(n,f,d)=>`${n} applications · au lieu de ${f}, vous économisez ${d}`,choosePack:"Choisir le pack",trial:"Essai gratuit",soon:"Bientôt",appMeta:c=>`${c} · application Android`,buyOne:"Acheter seule",
-W:[["Étoiles et récompenses","Chaque bonne réponse rapporte des étoiles et débloque des badges."],["100 % programme algérien","Contenu aligné sur les manuels et la progression officielle."],["Sans internet, sans pub","Une fois installée, l'appli marche partout, en toute sécurité."],["Suivi des parents","Les parents voient les progrès et les points à revoir."]],
+W:[["Défis, étoiles et jeux","Défis de rapidité chronométrés, badges, et un petit jeu détente toutes les 5 bonnes réponses."],["100 % programme algérien","Contenu aligné sur les manuels, Coran en lecture Warsh comme à l'école."],["Examens chronométrés","Un modèle d'examen par trimestre, avec chrono et correction, pour apprendre à finir à temps."],["Statistiques pour les parents","Taux de réussite, temps d'apprentissage, activité de la semaine et leçons à revoir."]],
 P:[["Une matière","dès","paiement unique, par application",["Le parent choisit la matière dont l'enfant a besoin","Mises à jour de l'année incluses","Installation assistée"]],["Pack année complète","dès","paiement unique, toutes les matières de l'année",["Toutes les applications de l'année choisie","Moins cher que les matières une par une","Suivi parents, examens blancs en 5AP"]]],
 hot:"Le plus choisi",choose:"Choisir",TH:["Année","Matières","Prix par matière","Pack année"],
 S:[["Choisissez","le pack de l'année ou seulement une matière."],["Payez","par BaridiMob, CCP ou à la livraison."],["Recevez","le lien de téléchargement APK par WhatsApp ou SMS."],["Installez","en 2 minutes, on vous aide au téléphone."]],
@@ -246,7 +246,7 @@ ph:{hi:"Salut champion !",st:"Tu as 24 étoiles ★",b:["Maths","Arabe","Éducat
 cap:[["Accueil","Les matières de l'année et les étoiles gagnées"],["Exercice","Images, grands boutons, correction immédiate"],["Récompense","Badges et encouragements, sans pression"]],th:["Maths","Arabe","Français","Anglais","Éducation islamique"]},
 title:"Najmi Kids",btn:"العربية",btnLang:"ar"},
 ar:{da:n=>fmt(n)+' دج',pack:c=>`باقة ${c} كاملة`,all:y=>`كل مواد ${y}`,save:(n,f,d)=>`${n} تطبيقات · بدلًا من ${f}، توفّر ${d}`,choosePack:"اختر الباقة",trial:"تجربة مجانية",soon:"قريبًا",appMeta:c=>`${c} · تطبيق أندرويد`,buyOne:"شراء منفرد",
-W:[["نجوم ومكافآت","كل إجابة صحيحة تمنح نجومًا وتفتح شارات جديدة."],["منهاج جزائري 100%","محتوى مطابق للكتب المدرسية والتدرّج الرسمي."],["دون إنترنت ودون إعلانات","بعد التثبيت يعمل التطبيق في كل مكان وبأمان."],["متابعة الأولياء","يرى الأولياء تقدّم الطفل والنقاط التي تحتاج إلى مراجعة."]],
+W:[["تحدّيات ونجوم وألعاب","تحدّيات سرعة بالتوقيت، وأوسمة، ولعبة استراحة قصيرة كل 5 إجابات صحيحة."],["منهاج جزائري 100%","محتوى مطابق للكتب المدرسية، والقرآن الكريم برواية ورش كما في المدرسة."],["اختبارات بالتوقيت","نموذج اختبار لكل فصل، مع التوقيت والتصحيح، ليتعلّم الطفل إنهاء الاختبار في وقته."],["إحصائيات للأولياء","نسبة النجاح، ووقت التعلّم، ونشاط الأسبوع، والدروس التي تحتاج مراجعة."]],
 P:[["مادة واحدة","ابتداءً من","دفعة واحدة لكل تطبيق",["يختار الوليّ المادة التي يحتاجها الطفل","تحديثات السنة مشمولة","مساعدة في التثبيت"]],["باقة السنة كاملة","ابتداءً من","دفعة واحدة، كل مواد السنة",["كل تطبيقات السنة المختارة","أرخص من شراء المواد واحدة تلو الأخرى","متابعة الأولياء، وامتحانات تجريبية في السنة الخامسة"]]],
 hot:"الأكثر طلبًا",choose:"اختر",TH:["السنة","المواد","سعر المادة","باقة السنة"],
 S:[["اختر","باقة السنة أو مادة واحدة فقط."],["ادفع","عبر بريدي موب، أو الحساب البريدي الجاري، أو عند الاستلام."],["استلم","رابط تحميل التطبيق عبر واتساب أو رسالة قصيرة."],["ثبّت","في دقيقتين، ونساعدك عبر الهاتف."]],
@@ -258,7 +258,7 @@ ph:{hi:"مرحبًا يا بطل!",st:"لديك 24 نجمة ★",b:["الريا�
 cap:[["الرئيسية","مواد السنة والنجوم المكتسبة"],["تمرين","صور، أزرار كبيرة، وتصحيح فوري"],["مكافأة","شارات وتشجيع دون ضغط"]],th:["الرياضيات","العربية","الفرنسية","الإنجليزية","التربية الإسلامية"]},
 title:"نجمي — Najmi Kids",btn:"Français",btnLang:"fr"}};
 
-let L='fr',cur='2AP';
+let L='fr',cur='1AP';
 const $=id=>document.getElementById(id);
 const UIF={fr:'Alegreya,Georgia,serif',ar:'Tajawal,Segoe UI,Tahoma,sans-serif'};
 const star=(x,y,s,c)=>`<path fill="${c}" transform="translate(${x} ${y}) scale(${s})" d="M0-10l3 6.5 7 .7-5.3 4.8 1.6 7-6.3-3.6-6.3 3.6 1.6-7L-10-2.8l7-.7z"/>`;
@@ -270,7 +270,7 @@ function drawApps(){const T=TX[L],Y=YD[L],C=CODE[L];
 $('tabs').setAttribute('aria-label',T.tabs);
 $('tabs').innerHTML=Y.map(y=>`<button type="button" aria-pressed="${y[0]===cur}" data-t2="${y[0]}">${C(y[0])}</button>`).join('');
 const c=CAT[cur],list=[...c.s],full=list.length*c.u,yn=Y.find(y=>y[0]===cur)[1];
-$('apps').innerHTML=`<div class="app" style="grid-column:1/-1;border-color:var(--pink);flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><span class="tag" style="background:var(--pink);color:#fff">${T.pack(C(cur))}</span><h3 style="margin:8px 0 4px">${T.all(yn)}</h3><div class="meta">${T.save(list.length,T.da(full),T.da(full-c.p))}</div></div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="price" style="font-size:30px">${T.da(c.p)}</span><a class="btn b" href="#parents">${T.choosePack}</a>${cur==='2AP'?`<a class="btn y" href="${DL}">${T.trial}</a>`:`<span class="tag">${T.soon}</span>`}</div></div>`+
+$('apps').innerHTML=`<div class="app" style="grid-column:1/-1;border-color:var(--pink);flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><span class="tag" style="background:var(--pink);color:#fff">${T.pack(C(cur))}</span><h3 style="margin:8px 0 4px">${T.all(yn)}</h3><div class="meta">${T.save(list.length,T.da(full),T.da(full-c.p))}</div></div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="price" style="font-size:30px">${T.da(c.p)}</span><a class="btn b" href="#parents">${T.choosePack}</a>${READY.includes(cur)?`<a class="btn y" href="${DL(cur)}">${T.trial}</a>`:`<span class="tag">${T.soon}</span>`}</div></div>`+
 list.map(k=>`<div class="app"><div style="display:flex;gap:12px;align-items:center"><svg class="ic" viewBox="0 0 64 64" direction="ltr" style="background:${SUBC[k]}">${ico2[k]}</svg><div><h3 style="margin:0">${SUBN[L][k]}</h3><div class="meta">${T.appMeta(C(cur))}</div></div></div><div class="row"><span class="price">${T.da(c.u)}</span><a class="btn y" href="#parents" style="min-height:44px">${T.buyOne}</a></div></div>`).join('')}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.t2;drawApps()}});
 

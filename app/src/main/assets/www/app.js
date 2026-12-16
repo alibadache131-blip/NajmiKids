@@ -1,12 +1,68 @@
-/* نجمي — Najmi Kids : الواجهة */
+/* نجمي — Najmi Kids : الواجهة (مشتركة بين كلّ السّنوات) */
 (function(){
 var KEY='najmi_'+YEAR.id,S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.stars=S.stars||0;S.best=S.best||{};S.codes=S.codes||{};S.badges=S.badges||[];
+S.log=S.log||{};S.att=S.att||{};S.ch=S.ch||{};S.ex=S.ex||{};S.gc=S.gc||0;S.gt=S.gt||0;S.lang=S.lang||'ar';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var A=window.Android||{};
-var $=function(h){document.getElementById('app').innerHTML=h;window.scrollTo(0,0)};
+var TM=null,RAF=null;
+function stopTimers(){if(TM){clearInterval(TM);TM=null}if(RAF){cancelAnimationFrame(RAF);RAF=null}}
+var $=function(h){stopTimers();document.getElementById('app').innerHTML=h;window.scrollTo(0,0)};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var byId=function(i){return document.getElementById(i)};
+
+/* ---------- اللّغة : عربية / فرنسية ---------- */
+var TXT={
+ar:{hello:'مرحبًا يا بطل!',helloN:function(n){return 'مرحبًا '+n+'!'},star:'نجمة',trial:'تجربة',lessons:'درسًا',badgesBtn:'🏅 أوسمتي',parents:'ركن الأولياء',lang:'Français',
+ chalHome:'⚡ تحدّي السّرعة في الرّياضيّات',chalSub:'أجب بسرعة قبل نهاية الوقت!',game:function(n){return '🎮 لعبة الاستراحة ('+n+')'},
+ restTitle:'🔒 باقي الدّروس',restTxt:'الدّرسان الأوّلان مجّانيّان. لفتح كلّ الدّروس، اطلب من وليّك رمز التّفعيل.',locked:'هذا الدّرس مقفل. اطلب رمز التّفعيل من وليّك.',
+ chal:'⚡ تحدّي السّرعة',chalD:function(s){return s+' ثانية · أفضل نتيجة: '},exams:'📝 نماذج الاختبارات',examsD:'اختبار كلّ فصل مع الوقت',
+ good:['أحسنت! ★','ممتاز! ★','رائع يا بطل! ★','بارك الله فيك! ★'],retry:'حاول مرّة أخرى 💪',
+ r3:'ممتاز!',r2:'أحسنت!',r1:'جيّد، واصل!',r0:'لا بأس، نحاول من جديد!',okOf:function(a,b){return a+' إجابات صحيحة من '+b},newBadge:'🏅 وسام جديد: ',
+ again:'أعيد الدّرس',next:'الدّرس التّالي',menu:'القائمة',home:'الرّئيسيّة',playGame:'🎮 لعبة الاستراحة (دقيقتان)',gotGame:'🎮 ربحت لعبة استراحة!',
+ myBadges:'أوسمتي',parentsOnly:'للأولياء فقط',gateQ:'أجيبوا عن السّؤال للدّخول:',wrongAns:'إجابة خاطئة',
+ childName:'اسم الطّفل',namePh:'الاسم',saveB:'حفظ',saved:'تمّ الحفظ',activ:'تفعيل الموادّ',activTxt:'أرسلوا رمز هذا الهاتف إلى Najmi Kids بعد الدّفع، وستصلكم رموز التّفعيل.',
+ sendWa:'إرسال رمز الهاتف عبر واتساب',activate:'تفعيل',activated:'الموادّ المفعّلة',fullPack:'الحزمة الكاملة',on:'مفعّلة ✓',off:'تجربة (درسان)',
+ badCode:'الرّمز غير صحيح. تأكّدوا منه.',packOk:'تمّ تفعيل الحزمة الكاملة ✓',subjOk:function(t){return 'تمّ تفعيل '+t+' ✓'},
+ waMsg:function(y,d){return 'السّلام عليكم، أريد تفعيل Najmi Kids '+y+'. رمز الهاتف: '+d},devCode:'رمز الهاتف: ',
+ statsBtn:'📊 إحصائيّات الطّفل',stats:'إحصائيّات الطّفل',sum:'ملخّص',stars:'مجموع النّجوم',answered:'أسئلة مجابة',rate:'نسبة النّجاح',time:'وقت التّعلّم',days:'أيّام النّشاط',
+ week:'نشاط آخر 7 أيّام (عدد الأسئلة)',done:'دروس منجزة',review:'يحتاج مراجعة: ',bestChal:'أفضل تحدٍّ',examG:'الاختبارات',noData:'لا توجد بيانات بعد. ابدأ أوّل درس!',min:'د',
+ exitApp:'اضغط مرّة أخرى للخروج',chalGo:'ابدأ التّحدّي',chalRules:function(s){return 'أجب عن أكبر عدد من الأسئلة في '+s+' ثانية. الإجابة الخاطئة لا تُحسب.'},
+ score:'النّتيجة',record:'🏆 رقم قياسي جديد!',bestIs:'أفضل نتيجة: ',chalAgain:'أعيد التّحدّي',secs:'ث',
+ trim:function(n){return 'اختبار الفصل '+['الأوّل','الثّاني','الثّالث'][n]},examInfo:function(q,m){return q+' أسئلة · '+m+' دقائق'},examLock:'يُفتح بعد تفعيل المادّة',
+ examStart:'ابدأ الاختبار',examRules:function(q,m){return 'عندك '+m+' دقائق للإجابة عن '+q+' أسئلة. لا تظهر الإجابة الصّحيحة إلّا في النّهاية. ركّز ونظّم وقتك!'},
+ timeUp:'⏰ انتهى الوقت!',grade:'العلامة',usedT:'الوقت المستعمل',correction:'التّصحيح',yourA:'إجابتك: ',rightA:'الصّحيح: ',noA:'لم تُجب',
+ g9:'ممتاز',g7:'جيّد جدًّا',g5:'مقبول',g0:'يحتاج مراجعة',lastG:'آخر علامة: ',
+ gameT:'لعبة الاستراحة',pop:'فرقع الفقاعات!',memo:'لعبة الذّاكرة',popped:'فقاعات: ',pairs:'أزواج: ',gameEnd:'انتهت الاستراحة، عد إلى الدّروس! 🌟',gameWin:'أحسنت! وجدت كلّ الأزواج 🎉',back:'رجوع'},
+fr:{hello:'Salut champion\u00a0!',helloN:function(n){return 'Salut '+n+'\u00a0!'},star:'étoiles',trial:'essai',lessons:'leçons',badgesBtn:'🏅 Mes badges',parents:'Coin des parents',lang:'العربية',
+ chalHome:'⚡ Défi rapidité en maths',chalSub:'Réponds vite avant la fin du temps !',game:function(n){return '🎮 Jeu détente ('+n+')'},
+ restTitle:'🔒 Les autres leçons',restTxt:'Les deux premières leçons sont gratuites. Pour tout ouvrir, demande le code d\'activation à tes parents.',locked:'Leçon verrouillée. Demande le code d\'activation à tes parents.',
+ chal:'⚡ Défi rapidité',chalD:function(s){return s+' secondes · meilleur score : '},exams:'📝 Modèles d\'examen',examsD:'L\'examen de chaque trimestre, chronométré',
+ good:['Bravo ! ★','Excellent ! ★','Super champion ! ★','Très bien ! ★'],retry:'Essaie encore 💪',
+ r3:'Excellent !',r2:'Bravo !',r1:'Bien, continue !',r0:'Pas grave, on recommence !',okOf:function(a,b){return a+' bonnes réponses sur '+b},newBadge:'🏅 Nouveau badge : ',
+ again:'Refaire la leçon',next:'Leçon suivante',menu:'Menu',home:'Accueil',playGame:'🎮 Jeu détente (2 minutes)',gotGame:'🎮 Tu as gagné un jeu détente !',
+ myBadges:'Mes badges',parentsOnly:'Réservé aux parents',gateQ:'Répondez à la question pour entrer :',wrongAns:'Mauvaise réponse',
+ childName:'Prénom de l\'enfant',namePh:'Prénom',saveB:'Enregistrer',saved:'Enregistré',activ:'Activer les matières',activTxt:'Après le paiement, envoyez le code de ce téléphone à Najmi Kids : vous recevrez les codes d\'activation.',
+ sendWa:'Envoyer le code par WhatsApp',activate:'Activer',activated:'Matières activées',fullPack:'Pack complet',on:'activée ✓',off:'essai (2 leçons)',
+ badCode:'Code incorrect. Vérifiez-le.',packOk:'Pack complet activé ✓',subjOk:function(t){return t+' activée ✓'},
+ waMsg:function(y,d){return 'Bonjour, je souhaite activer Najmi Kids '+y+'. Code du téléphone : '+d},devCode:'Code du téléphone : ',
+ statsBtn:'📊 Statistiques de l\'enfant',stats:'Statistiques de l\'enfant',sum:'Résumé',stars:'Étoiles gagnées',answered:'Questions répondues',rate:'Taux de réussite',time:'Temps d\'apprentissage',days:'Jours d\'activité',
+ week:'Activité des 7 derniers jours (questions)',done:'leçons faites',review:'À revoir : ',bestChal:'Meilleur défi',examG:'Examens',noData:'Pas encore de données. Commencez la première leçon !',min:'min',
+ exitApp:'Appuyez encore pour quitter',chalGo:'Commencer le défi',chalRules:function(s){return 'Réponds au plus grand nombre de questions en '+s+' secondes. Une mauvaise réponse ne compte pas.'},
+ score:'Score',record:'🏆 Nouveau record !',bestIs:'Meilleur score : ',chalAgain:'Refaire le défi',secs:'s',
+ trim:function(n){return 'Examen du '+['1er','2e','3e'][n]+' trimestre'},examInfo:function(q,m){return q+' questions · '+m+' minutes'},examLock:'S\'ouvre après activation',
+ examStart:'Commencer l\'examen',examRules:function(q,m){return 'Tu as '+m+' minutes pour '+q+' questions. La correction s\'affiche à la fin. Concentre-toi et gère ton temps !'},
+ timeUp:'⏰ Temps écoulé !',grade:'Note',usedT:'Temps utilisé',correction:'Correction',yourA:'Ta réponse : ',rightA:'Bonne réponse : ',noA:'pas de réponse',
+ g9:'Excellent',g7:'Très bien',g5:'Passable',g0:'À revoir',lastG:'Dernière note : ',
+ gameT:'Jeu détente',pop:'Éclate les bulles !',memo:'Jeu de mémoire',popped:'Bulles : ',pairs:'Paires : ',gameEnd:'Fin de la pause, retour aux leçons ! 🌟',gameWin:'Bravo ! Toutes les paires trouvées 🎉',back:'Retour'}};
+function T(k){return TXT[S.lang][k]}
+function isFr(){return S.lang==='fr'}
+function sName(s){return isFr()?s.tf:s.t}
+function yTitle(){return isFr()?YEAR.titleF:YEAR.title}
+function bk(){return isFr()?'←':'→'}
+function applyLang(){var r=document.documentElement;r.lang=S.lang;r.dir=isFr()?'ltr':'rtl'}
+applyLang();
 
 /* ---------- رمز الجهاز ورموز التفعيل ---------- */
 var SECRET='NJK-26-alibadache-رمز';
@@ -25,110 +81,243 @@ function tryCode(input){var c=input.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.
  for(var i=0;i<prods.length;i++){if(actCode(DEV,YEAR.id+'-'+prods[i])===c){S.codes[YEAR.id+'-'+prods[i]]=c;save();return prods[i]}}return null}
 
 /* ---------- أصوات خفيفة ---------- */
-var AC;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,notes=ok?[660,880]:[300,220];
- notes.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.18,t+i*.12);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.2);o.connect(g);g.connect(AC.destination);o.start(t+i*.12);o.stop(t+i*.12+.22)})}catch(e){}
- if(ok){try{A.vibrate&&A.vibrate()}catch(e){}}}
-function toast(m){var t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(function(){t.hidden=true},2600)}
+var AC;function tone(notes,vol){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;
+ notes.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(vol||.18,t+i*.12);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.2);o.connect(g);g.connect(AC.destination);o.start(t+i*.12);o.stop(t+i*.12+.22)})}catch(e){}}
+function beep(ok){tone(ok?[660,880]:[300,220]);if(ok){try{A.vibrate&&A.vibrate()}catch(e){}}}
+function toast(m){var t=byId('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(function(){t.hidden=true},2600)}
+
+/* ---------- الإحصائيّات ---------- */
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var qT0=0;
+function logAnswer(ok,subjK){var d=today(),L=S.log[d]||(S.log[d]={q:0,ok:0,t:0});L.q++;if(ok)L.ok++;
+ var dt=qT0?Math.min(60,Math.round((Date.now()-qT0)/1000)):0;L.t+=dt;
+ var a=S.att[subjK]||(S.att[subjK]={q:0,ok:0});a.q++;if(ok)a.ok++;
+ var keys=Object.keys(S.log).sort();if(keys.length>120)delete S.log[keys[0]]}
 
 /* ---------- التميمة ---------- */
 function mascot(mood){return '<svg class="m" viewBox="-40 -40 80 80"><path fill="#ffc42e" stroke="#e0a300" stroke-width="2" d="M0-34l9.6 20.4 22.4 2.3-16.9 15.2 4.9 22.1L0 14.7-20 26l4.9-22.1L-32-11.3l22.4-2.3z"/><circle cx="-7" cy="-4" r="3.4" fill="#1b1f4b"/><circle cx="7" cy="-4" r="3.4" fill="#1b1f4b"/>'+
  (mood==='sad'?'<path d="M-6 8q6-5 12 0" stroke="#1b1f4b" stroke-width="2.6" fill="none" stroke-linecap="round"/>':'<path d="M-7 4q7 8 14 0" stroke="#1b1f4b" stroke-width="2.6" fill="none" stroke-linecap="round"/>')+
  '<circle cx="-14" cy="3" r="3.5" fill="#ff5c7a" opacity=".45"/><circle cx="14" cy="3" r="3.5" fill="#ff5c7a" opacity=".45"/></svg>'}
 
-var BADGES=[[10,'نجم صغير'],[50,'نجم لامع'],[100,'بطل القسم'],[250,'نجم المدرسة'],[500,'نجم الجزائر']];
+var BADGES=[[10,'نجم صغير','Petite étoile'],[50,'نجم لامع','Étoile brillante'],[100,'بطل القسم','Champion de la classe'],[250,'نجم المدرسة','Étoile de l\'école'],[500,'نجم الجزائر','Étoile de l\'Algérie']];
+function bName(b){return isFr()?b[2]:b[1]}
 function subjStars(s){var n=0;s.L.forEach(function(l,i){n+=S.best[s.k+i]||0});return n}
+function setCol(c,c2){document.documentElement.style.setProperty('--c',c);document.documentElement.style.setProperty('--c2',c2)}
+function playable(s){var own=owns(s.k);return s.L.map(function(l,j){return j}).filter(function(j){return own||j<YEAR.free})}
+function makeQs(i,lessons,n){var s=YEAR.subjects[i],qs=[],seen={};
+ for(var t=0;qs.length<n&&t<n*30;t++){var j=pick(lessons),q=s.L[j].g(),k=(q.ask||'')+(q.big||'')+(q.bigAr||'')+(q.pic||'')+(q.qv||'')+q.a;if(seen[k]&&t<n*20)continue;seen[k]=1;q.lj=j;qs.push(q)}
+ return qs}
+function mathIdx(){for(var i=0;i<YEAR.subjects.length;i++)if(YEAR.subjects[i].k==='M')return i;return 0}
 
 /* ---------- الشاشات ---------- */
 var view='home',cur=null;
-function home(){view='home';document.documentElement.style.setProperty('--c','#2b3bd6');document.documentElement.style.setProperty('--c2','#e1e5ff');
- var nm=S.name?'مرحبًا '+esc(S.name)+'!':'مرحبًا يا بطل!';
- $('<div class="scr"><div class="hero">'+mascot()+'<div><div class="brand">Najmi Kids</div><h1>'+nm+'</h1><p>'+YEAR.title+'</p><span class="stars">★ '+S.stars+' نجمة</span></div></div>'+
+function home(){view='home';setCol('#2b3bd6','#e1e5ff');
+ var nm=S.name?T('helloN')(esc(S.name)):T('hello');
+ $('<div class="scr"><div class="hero">'+mascot()+'<div style="flex:1"><div class="brand">Najmi Kids</div><h1>'+nm+'</h1><p>'+yTitle()+'</p><span class="stars">★ '+S.stars+' '+T('star')+'</span></div><button class="lg" id="lg">'+T('lang')+'</button></div>'+
+ '<button class="chal-card" id="chm"><b>'+T('chalHome')+'</b><small>'+T('chalSub')+'</small></button>'+
  '<div class="subs">'+YEAR.subjects.map(function(s,i){var tot=s.L.length*3,got=subjStars(s);
-  return '<button class="sub" data-s="'+i+'"><span class="ic" style="background:'+s.c+'">'+s.icon+'</span><span style="flex:1"><b>'+s.t+(owns(s.k)?'':'<span class="lock">تجربة</span>')+'</b><small>'+s.L.length+' درسًا · '+got+' / '+tot+' ★</small><span class="bar"><i style="width:'+Math.round(got/tot*100)+'%"></i></span></span></button>'}).join('')+'</div>'+
- '<div class="foot"><button id="bd">🏅 أوسمتي</button><button id="pa">ركن الأولياء</button></div></div>');
+  return '<button class="sub" data-s="'+i+'"><span class="ic" style="background:'+s.c+'">'+s.icon+'</span><span style="flex:1"><b>'+sName(s)+(owns(s.k)?'':'<span class="lock">'+T('trial')+'</span>')+'</b><small>'+s.L.length+' '+T('lessons')+' · '+got+' / '+tot+' ★</small><span class="bar"><i style="width:'+Math.round(got/tot*100)+'%"></i></span></span></button>'}).join('')+'</div>'+
+ (S.gt>0?'<div class="foot"><button id="gm" class="gm">'+T('game')(S.gt)+'</button></div>':'')+
+ '<div class="foot"><button id="bd">'+T('badgesBtn')+'</button><button id="pa">'+T('parents')+'</button></div></div>');
  document.querySelectorAll('.sub').forEach(function(b){b.onclick=function(){subject(+b.dataset.s)}});
- document.getElementById('pa').onclick=gate;document.getElementById('bd').onclick=badges}
+ byId('pa').onclick=gate;byId('bd').onclick=badges;byId('chm').onclick=function(){chalIntro(mathIdx())};
+ byId('lg').onclick=function(){S.lang=isFr()?'ar':'fr';save();applyLang();home()};
+ if(byId('gm'))byId('gm').onclick=function(){game('home')}}
 
-function subject(i){view='subject';cur={s:i};var s=YEAR.subjects[i];
- document.documentElement.style.setProperty('--c',s.c);document.documentElement.style.setProperty('--c2',s.c2);var own=owns(s.k);
- $('<div class="scr"><div class="top"><button class="ib" id="bk">→</button><h2>'+s.t+'</h2><span class="pill">★ '+subjStars(s)+'</span></div><div class="lessons">'+
+function subject(i){view='subject';cur={s:i};var s=YEAR.subjects[i];setCol(s.c,s.c2);var own=owns(s.k);
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+sName(s)+'</h2><span class="pill">★ '+subjStars(s)+'</span></div>'+
+ '<div class="tools"><button class="tool" id="tc"><b>'+T('chal')+'</b><small>'+T('chalD')(YEAR.chal)+(S.ch[s.k]||0)+'</small></button><button class="tool" id="te"><b>'+T('exams')+'</b><small>'+T('examsD')+'</small></button></div>'+
+ '<div class="lessons">'+
  s.L.map(function(l,j){var off=!own&&j>=YEAR.free,b=S.best[s.k+j]||0;
-  return '<button class="les'+(off?' off':'')+'" data-l="'+j+'"><span class="n">'+(off?'🔒':j+1)+'</span><span class="t"><b>'+l.t+'</b><small>'+l.d+'</small></span><span class="st">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></button>'}).join('')+
- (own?'':'<div class="card" style="margin:6px 0 0"><h3>🔒 باقي الدّروس</h3><p class="small" style="margin:0 0 6px">الدّرسان الأوّلان مجّانيّان. لفتح كلّ الدّروس، اطلب من وليّك رمز التّفعيل.</p><button class="btn y" id="act">ركن الأولياء</button></div>')+
+  return '<button class="les'+(off?' off':'')+'" data-l="'+j+'"><span class="n">'+(off?'🔒':j+1)+'</span><span class="t" dir="rtl"><b>'+l.t+'</b><small>'+l.d+'</small></span><span class="st">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></button>'}).join('')+
+ (own?'':'<div class="card" style="margin:6px 0 0"><h3>'+T('restTitle')+'</h3><p class="small" style="margin:0 0 6px">'+T('restTxt')+'</p><button class="btn y" id="act">'+T('parents')+'</button></div>')+
  '</div></div>');
- document.getElementById('bk').onclick=home;var a=document.getElementById('act');if(a)a.onclick=gate;
- document.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var j=+b.dataset.l;if(!own&&j>=YEAR.free){toast('هذا الدّرس مقفل. اطلب رمز التّفعيل من وليّك.');return}quiz(i,j)}})}
+ byId('bk').onclick=home;var a=byId('act');if(a)a.onclick=gate;
+ byId('tc').onclick=function(){chalIntro(i)};byId('te').onclick=function(){exams(i)};
+ document.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var j=+b.dataset.l;if(!own&&j>=YEAR.free){toast(T('locked'));return}quiz(i,j)}})}
 
-var Q;
-function quiz(i,j){view='quiz';var s=YEAR.subjects[i],l=s.L[j],qs=[],seen={};
- for(var t=0;qs.length<10&&t<200;t++){var q=l.g(),k=(q.ask||'')+(q.big||'')+(q.bigAr||'')+(q.pic||'')+(q.qv||'')+q.a;if(seen[k]&&t<150)continue;seen[k]=1;qs.push(q)}
- Q={i:i,j:j,qs:qs,n:0,ok:0,res:[]};cur={s:i};ask()}
-function ask(){var s=YEAR.subjects[Q.i],q=Q.qs[Q.n];
- var body='';
+/* ---------- عرض السّؤال (مشترك) ---------- */
+function qBody(q){var body='';
  if(q.pic)body+='<div class="pic">'+q.pic+'</div>';
  if(q.svg)body+='<div class="svgq">'+q.svg+'</div>';
  if(q.big!=null)body+='<div class="big">'+esc(q.big)+'</div>';
  if(q.bigAr)body+='<div class="big ar">'+esc(q.bigAr)+'</div>';
  if(q.qv)body+='<div class="qv q">'+esc(q.qv)+'</div>';
  var cls=(q.one||q.qf&&q.ch.some(function(c){return c.length>18}))?'ch one':'ch';
- $('<div class="scr"><div class="top"><button class="ib" id="bk">✕</button><h2>'+s.L[Q.j].t+'</h2><span class="pill">'+(Q.n+1)+' / '+Q.qs.length+'</span></div>'+
- '<div class="prog">'+Q.qs.map(function(x,k){return '<i class="'+(Q.res[k]===1?'ok':Q.res[k]===0?'no':k===Q.n?'cur':'')+'"></i>'}).join('')+'</div>'+
- '<div class="qa"><div class="ask">'+esc(q.ask)+'</div>'+body+'<div class="fb" id="fb"></div><div class="'+cls+'">'+
- q.ch.map(function(c,k){return '<button data-k="'+k+'" class="'+(q.lt?'lt':'')+(q.qf?' qf':'')+'">'+esc(c)+'</button>'}).join('')+'</div></div></div>');
- document.getElementById('bk').onclick=function(){subject(Q.i)};
+ return '<div class="qa" dir="rtl"><div class="ask">'+esc(q.ask)+'</div>'+body+'<div class="fb" id="fb"></div><div class="'+cls+'">'+
+ q.ch.map(function(c,k){return '<button data-k="'+k+'" class="'+(q.lt?'lt':'')+(q.qf?' qf':'')+'">'+esc(c)+'</button>'}).join('')+'</div></div>'}
+
+var Q;
+function quiz(i,j){view='quiz';Q={i:i,j:j,qs:makeQs(i,[j],10),n:0,ok:0,res:[]};cur={s:i};ask()}
+function ask(){var s=YEAR.subjects[Q.i],q=Q.qs[Q.n];
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">✕</button><h2 dir="rtl">'+s.L[Q.j].t+'</h2><span class="pill">'+(Q.n+1)+' / '+Q.qs.length+'</span></div>'+
+ '<div class="prog">'+Q.qs.map(function(x,k){return '<i class="'+(Q.res[k]===1?'ok':Q.res[k]===0?'no':k===Q.n?'cur':'')+'"></i>'}).join('')+'</div>'+qBody(q)+'</div>');
+ byId('bk').onclick=function(){subject(Q.i)};qT0=Date.now();
  var tried=false;
- document.querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){if(b.disabled)return;var c=q.ch[+b.dataset.k],fb=document.getElementById('fb');
-  if(c===q.a){b.className+=' ok';beep(1);if(!tried){Q.ok++;Q.res[Q.n]=1;S.stars++;save()}
-   fb.className='fb ok';fb.textContent=pick(['أحسنت! ★','ممتاز! ★','رائع يا بطل! ★','بارك الله فيك! ★']);
+ document.querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){if(b.disabled)return;var c=q.ch[+b.dataset.k],fb=byId('fb');
+  if(c===q.a){b.className+=' ok';beep(1);if(!tried){Q.ok++;Q.res[Q.n]=1;S.stars++;S.gc++;logAnswer(1,s.k);save()}
+   fb.className='fb ok';fb.textContent=pick(T('good'));
    document.querySelectorAll('.ch button').forEach(function(x){x.disabled=true});setTimeout(next,900)}
-  else{b.className+=' no';b.disabled=true;beep(0);if(!tried){tried=true;Q.res[Q.n]=0}fb.className='fb no';fb.textContent='حاول مرّة أخرى 💪'}}})}
+  else{b.className+=' no';b.disabled=true;beep(0);if(!tried){tried=true;Q.res[Q.n]=0;logAnswer(0,s.k);save()}fb.className='fb no';fb.textContent=T('retry')}}})}
 function next(){Q.n++;if(Q.n<Q.qs.length)ask();else result()}
+function earnGames(){var got=false;while(S.gc>=5){S.gc-=5;if(S.gt<3){S.gt++;got=true}}return got}
 function result(){view='result';var s=YEAR.subjects[Q.i],key=s.k+Q.j,st=Q.ok>=9?3:Q.ok>=7?2:Q.ok>=5?1:0;
  if(st>(S.best[key]||0))S.best[key]=st;
- var nb=null;BADGES.forEach(function(b){if(S.stars>=b[0]&&S.badges.indexOf(b[1])<0){S.badges.push(b[1]);nb=b[1]}});save();
- var msg=st===3?'ممتاز!':st===2?'أحسنت!':st===1?'جيّد، واصل!':'لا بأس، نحاول من جديد!';
- $('<div class="scr"><div class="res">'+mascot(st?'':'sad')+'<h1>'+msg+'</h1><div class="s3">'+'★★★'.slice(0,st)+'<span class="e">'+'★★★'.slice(st)+'</span></div><p style="margin:0;font-size:21px">'+Q.ok+' إجابات صحيحة من '+Q.qs.length+'</p>'+
- (nb?'<div class="badge">🏅 وسام جديد: '+nb+'</div>':'')+
- '<div class="btns"><button class="p" id="ag">أعيد الدّرس</button><button id="nx">الدّرس التّالي</button><button id="hm">القائمة</button></div></div></div>');
+ var nb=null;BADGES.forEach(function(b){if(S.stars>=b[0]&&S.badges.indexOf(b[1])<0){S.badges.push(b[1]);nb=b}});var gg=earnGames();save();
+ var msg=st===3?T('r3'):st===2?T('r2'):st===1?T('r1'):T('r0');
+ $('<div class="scr"><div class="res">'+mascot(st?'':'sad')+'<h1>'+msg+'</h1><div class="s3">'+'★★★'.slice(0,st)+'<span class="e">'+'★★★'.slice(st)+'</span></div><p style="margin:0;font-size:21px">'+T('okOf')(Q.ok,Q.qs.length)+'</p>'+
+ (nb?'<div class="badge">'+T('newBadge')+bName(nb)+'</div>':'')+(gg?'<div class="badge" style="color:var(--blue)">'+T('gotGame')+'</div>':'')+
+ '<div class="btns">'+(S.gt>0?'<button class="p" id="gm" style="background:var(--pink)">'+T('playGame')+'</button>':'')+'<button class="p" id="ag">'+T('again')+'</button><button id="nx">'+T('next')+'</button><button id="hm">'+T('menu')+'</button></div></div></div>');
  if(st)beep(1);
- document.getElementById('ag').onclick=function(){quiz(Q.i,Q.j)};
- document.getElementById('hm').onclick=function(){subject(Q.i)};
- var n=Q.j+1,nx=document.getElementById('nx');if(n>=s.L.length||(!owns(s.k)&&n>=YEAR.free))nx.hidden=true;else nx.onclick=function(){quiz(Q.i,n)}}
+ byId('ag').onclick=function(){quiz(Q.i,Q.j)};
+ byId('hm').onclick=function(){subject(Q.i)};
+ if(byId('gm'))byId('gm').onclick=function(){game('subject')};
+ var n=Q.j+1,nx=byId('nx');if(n>=s.L.length||(!owns(s.k)&&n>=YEAR.free))nx.hidden=true;else nx.onclick=function(){quiz(Q.i,n)}}
 
+/* ---------- ⚡ تحدّي السّرعة ---------- */
+var C;
+function chalIntro(i){view='chalintro';cur={s:i};var s=YEAR.subjects[i];setCol(s.c,s.c2);
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('chal')+' · '+sName(s)+'</h2></div><div class="res" style="background:var(--c2)">'+mascot()+
+ '<h1 style="font-size:30px">⚡ '+YEAR.chal+' '+T('secs')+'</h1><p style="margin:0 12px;font-size:19px">'+T('chalRules')(YEAR.chal)+'</p><p style="margin:0;font-weight:700">'+T('bestIs')+(S.ch[s.k]||0)+'</p>'+
+ '<div class="btns"><button class="p" id="go">'+T('chalGo')+'</button></div></div></div>');
+ byId('bk').onclick=function(){subject(i)};byId('go').onclick=function(){chal(i)}}
+function chal(i){view='chal';var s=YEAR.subjects[i];C={i:i,end:Date.now()+YEAR.chal*1000,ok:0,n:0,pool:playable(s)};chalAsk()}
+function chalAsk(){var s=YEAR.subjects[C.i],q=makeQs(C.i,C.pool,1)[0],left=Math.max(0,C.end-Date.now());
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">✕</button><h2>⚡ '+C.ok+'</h2><span class="pill" id="tl">'+Math.ceil(left/1000)+' '+T('secs')+'</span></div>'+
+ '<div class="tbar"><i id="tb" style="width:'+(left/(YEAR.chal*10))+'%"></i></div>'+qBody(q)+'</div>');
+ byId('bk').onclick=function(){subject(C.i)};qT0=Date.now();
+ TM=setInterval(function(){var l=C.end-Date.now();if(l<=0){chalEnd();return}byId('tl').textContent=Math.ceil(l/1000)+' '+T('secs');byId('tb').style.width=(l/(YEAR.chal*10))+'%';if(l<10000)byId('tb').style.background='var(--pink)'},200);
+ var lock=false;
+ document.querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){if(lock)return;lock=true;var c=q.ch[+b.dataset.k],ok=c===q.a;C.n++;logAnswer(ok,s.k);
+  if(ok){C.ok++;b.className+=' ok';tone([700,940],.12);setTimeout(function(){if(Date.now()<C.end)chalAsk();else chalEnd()},250)}
+  else{b.className+=' no';tone([300,220],.12);document.querySelectorAll('.ch button').forEach(function(x){if(q.ch[+x.dataset.k]===q.a)x.className+=' ok'});setTimeout(function(){if(Date.now()<C.end)chalAsk();else chalEnd()},700)}}})}
+function chalEnd(){view='chalres';var s=YEAR.subjects[C.i],rec=C.ok>(S.ch[s.k]||0);if(rec)S.ch[s.k]=C.ok;var add=Math.floor(C.ok/3);S.stars+=add;save();
+ $('<div class="scr"><div class="res">'+mascot(C.ok?'':'sad')+'<h1>'+T('timeUp')+'</h1><div class="s3" style="font-size:56px;font-family:Alegreya,serif">'+C.ok+'</div><p style="margin:0;font-size:20px">'+T('okOf')(C.ok,C.n)+(add?' · +'+add+' ★':'')+'</p>'+
+ (rec&&C.ok?'<div class="badge">'+T('record')+'</div>':'<p style="margin:0">'+T('bestIs')+(S.ch[s.k]||0)+'</p>')+
+ '<div class="btns"><button class="p" id="ag">'+T('chalAgain')+'</button><button id="hm">'+T('menu')+'</button></div></div></div>');
+ beep(1);byId('ag').onclick=function(){chal(C.i)};byId('hm').onclick=function(){subject(C.i)}}
+
+/* ---------- 📝 نماذج الاختبارات ---------- */
+function trimLessons(s,t){var n=s.L.length,a=Math.floor(n*t/3),b=Math.floor(n*(t+1)/3),r=[];for(var j=a;j<b;j++)r.push(j);return r}
+function examOpen(s,t){return owns(s.k)||t===0}
+function gradeTxt(g){return g>=9?T('g9'):g>=7?T('g7'):g>=5?T('g5'):T('g0')}
+var E;
+function exams(i){view='exams';cur={s:i};var s=YEAR.subjects[i];setCol(s.c,s.c2);
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('exams')+'</h2></div><div class="lessons">'+
+ [0,1,2].map(function(t){var o=examOpen(s,t),r=S.ex[s.k+t];return '<button class="les'+(o?'':' off')+'" data-t="'+t+'"><span class="n">'+(o?'📝':'🔒')+'</span><span class="t"><b>'+T('trim')(t)+'</b><small>'+T('examInfo')(YEAR.exam.n,YEAR.exam.min)+(o?'':' · '+T('examLock'))+'</small></span><span class="st" style="letter-spacing:0;font:700 20px Alegreya,serif;color:var(--c)">'+(r?r.best+'/10':'')+'</span></button>'}).join('')+
+ '</div></div>');
+ byId('bk').onclick=function(){subject(i)};
+ document.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var t=+b.dataset.t;if(!examOpen(s,t)){toast(T('examLock'));return}examIntro(i,t)}})}
+function examIntro(i,t){view='examintro';var s=YEAR.subjects[i],r=S.ex[s.k+t];
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('trim')(t)+'</h2></div><div class="res" style="background:var(--c2)">'+mascot()+
+ '<h1 style="font-size:28px">⏱️ '+YEAR.exam.min+' '+T('min')+'</h1><p style="margin:0 12px;font-size:19px">'+T('examRules')(YEAR.exam.n,YEAR.exam.min)+'</p>'+(r?'<p style="margin:0;font-weight:700">'+T('lastG')+r.last+'/10</p>':'')+
+ '<div class="btns"><button class="p" id="go">'+T('examStart')+'</button></div></div></div>');
+ byId('bk').onclick=function(){exams(i)};byId('go').onclick=function(){exam(i,t)}}
+function exam(i,t){view='exam';var s=YEAR.subjects[i];E={i:i,t:t,qs:makeQs(i,trimLessons(s,t),YEAR.exam.n),n:0,ans:[],t0:Date.now(),end:Date.now()+YEAR.exam.min*60000};examAsk()}
+function mmss(ms){var x=Math.max(0,Math.ceil(ms/1000));return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+function examAsk(){var s=YEAR.subjects[E.i],q=E.qs[E.n];
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">✕</button><h2>📝 '+(E.n+1)+' / '+E.qs.length+'</h2><span class="pill" id="tl" style="direction:ltr">⏱️ '+mmss(E.end-Date.now())+'</span></div>'+
+ '<div class="tbar"><i id="tb" style="width:'+((E.end-Date.now())/(YEAR.exam.min*600))+'%"></i></div>'+qBody(q)+'</div>');
+ byId('bk').onclick=function(){exams(E.i)};qT0=Date.now();
+ TM=setInterval(function(){var l=E.end-Date.now();if(l<=0){examEnd(true);return}byId('tl').textContent='⏱️ '+mmss(l);byId('tb').style.width=(l/(YEAR.exam.min*600))+'%';if(l<60000)byId('tb').style.background='var(--pink)'},250);
+ var lock=false;
+ document.querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){if(lock)return;lock=true;var c=q.ch[+b.dataset.k];E.ans[E.n]=c;logAnswer(c===q.a,s.k);b.className+=' sel';tone([520],.08);
+  setTimeout(function(){E.n++;if(E.n<E.qs.length)examAsk();else examEnd(false)},350)}})}
+function examEnd(timeout){view='examres';var s=YEAR.subjects[E.i],ok=0;E.qs.forEach(function(q,k){if(E.ans[k]===q.a)ok++});
+ var g=Math.round(ok/E.qs.length*100)/10,used=Math.min(Date.now(),E.end)-E.t0,key=s.k+E.t,r=S.ex[key]||{best:0};r.last=g;if(g>r.best)r.best=g;r.time=Math.round(used/1000);S.ex[key]=r;S.stars+=ok>=E.qs.length/2?2:0;save();
+ $('<div class="scr"><div class="res" style="flex:none;padding-bottom:18px">'+mascot(g>=5?'':'sad')+(timeout?'<div class="badge">'+T('timeUp')+'</div>':'')+
+ '<p style="margin:0">'+T('grade')+'</p><div class="s3" style="font:700 56px Alegreya,serif;letter-spacing:0;direction:ltr">'+g+' / 10</div><h1 style="font-size:28px">'+gradeTxt(g)+'</h1>'+
+ '<p style="margin:0">'+T('usedT')+' : <b style="direction:ltr;display:inline-block">'+mmss(used)+'</b></p>'+
+ '<div class="btns"><button class="p" id="ag">'+T('examStart')+'</button><button id="hm">'+T('menu')+'</button></div></div>'+
+ '<div class="card" style="margin-top:14px"><h3>'+T('correction')+'</h3>'+E.qs.map(function(q,k){var a=E.ans[k],ok=a===q.a;
+  return '<div class="corr" dir="rtl"><span class="'+(ok?'ok-t':'no-t2')+'">'+(ok?'✓':'✗')+'</span><div><b>'+(k+1)+'. '+esc(q.ask)+(q.big!=null?' <span class="lat" style="direction:ltr;display:inline-block">'+esc(q.big)+'</span>':'')+(q.bigAr?' '+esc(q.bigAr):'')+(q.qv?'<br><span class="q">'+esc(q.qv)+'</span>':'')+'</b>'+
+  (ok?'':'<div class="small">'+T('yourA')+(a!=null?esc(a):T('noA'))+'</div>')+'<div class="small" style="color:var(--green)">'+T('rightA')+'<span class="'+(q.qf?'q':'')+'">'+esc(q.a)+'</span></div></div></div>'}).join('')+'</div></div>');
+ beep(g>=5);byId('ag').onclick=function(){examIntro(E.i,E.t)};byId('hm').onclick=function(){exams(E.i)}}
+
+/* ---------- 🎮 لعبة الاستراحة (دقيقتان) ---------- */
+var G;
+function game(from){if(S.gt<=0){home();return}S.gt--;save();view='game';G={from:from,end:Date.now()+120000};setCol('#8a4fff','#ece2ff');
+ if(R(0,1))gamePop();else gameMemo()}
+function gameLeave(){if(G.from==='subject'&&cur)subject(cur.s);else home()}
+function gameTop(title,cnt){return '<div class="top"><button class="ib" id="bk">✕</button><h2>'+title+'</h2><span class="pill" id="gc">'+cnt+'</span><span class="pill" id="tl" style="direction:ltr">'+mmss(G.end-Date.now())+'</span></div>'}
+function gameTimer(){TM=setInterval(function(){var l=G.end-Date.now();var e=byId('tl');if(e)e.textContent=mmss(l);if(l<=0){stopTimers();gameOver(T('gameEnd'))}},300)}
+function gameOver(msg){view='gameres';$('<div class="scr"><div class="res">'+mascot()+'<h1 style="font-size:28px">'+msg+'</h1><div class="btns"><button class="p" id="hm">'+T('back')+'</button></div></div></div>');byId('hm').onclick=gameLeave}
+function gamePop(){var n=0;
+ $('<div class="scr">'+gameTop(T('pop'),T('popped')+0)+'<div class="pond" id="pond"></div></div>');byId('bk').onclick=gameLeave;gameTimer();
+ var pond=byId('pond'),B=[],last=0,COL=['#ff5c7a','#ffc42e','#1fb58a','#2b3bd6','#8a4fff','#ff8a2b'],EM=['⭐','🌟','🎈','🍬','🌸','💎','🐟'];
+ function add(){var w=pond.clientWidth,el=document.createElement('button'),sz=R(56,84);el.className='bub';el.style.width=el.style.height=sz+'px';el.style.left=R(0,Math.max(0,w-sz))+'px';el.style.borderColor=pick(COL);el.textContent=pick(EM);
+  var b={el:el,y:B.length<6&&!add.k?R(80,pond.clientHeight):pond.clientHeight,v:R(50,110)/60,dx:Math.random()*2-1};el.style.transform='translateY('+b.y+'px)';
+  if(B.length>=5)add.k=1;el.onpointerdown=function(){if(el.dataset.p)return;el.dataset.p=1;n++;byId('gc').textContent=T('popped')+n;tone([R(600,1000)],.1);el.className+=' popd';setTimeout(function(){el.remove()},250);b.dead=1};pond.appendChild(el);B.push(b)}
+ function step(t){if(view!=='game')return;if(t-last>650){last=t;if(B.length<9)add()}
+  B.forEach(function(b){if(b.dead)return;b.y-=b.v;b.el.style.transform='translateY('+b.y+'px) translateX('+(Math.sin(b.y/40)*10*b.dx)+'px)';if(b.y<-100){b.dead=1;b.el.remove()}});
+  B=B.filter(function(b){return !b.dead});RAF=requestAnimationFrame(step)}
+ RAF=requestAnimationFrame(step)}
+function gameMemo(){var em=shuf(['🍎','🐱','⭐','🚗','🌸','⚽','🐟','🎈']).slice(0,6),cards=shuf(em.concat(em)),open=[],found=0,busy=false;
+ $('<div class="scr">'+gameTop(T('memo'),T('pairs')+'0 / 6')+'<div class="memo">'+cards.map(function(e,k){return '<button class="mc" data-k="'+k+'"><span>'+e+'</span></button>'}).join('')+'</div></div>');
+ byId('bk').onclick=gameLeave;gameTimer();
+ document.querySelectorAll('.mc').forEach(function(b){b.onclick=function(){if(busy||b.classList.contains('up'))return;b.classList.add('up');tone([620],.08);open.push(b);
+  if(open.length===2){busy=true;var a=open[0],c=open[1];if(cards[+a.dataset.k]===cards[+c.dataset.k]){found++;byId('gc').textContent=T('pairs')+found+' / 6';setTimeout(function(){a.classList.add('done');c.classList.add('done');tone([660,880,1100],.12);open=[];busy=false;if(found===6){stopTimers();setTimeout(function(){gameOver(T('gameWin'))},500)}},300)}
+   else setTimeout(function(){a.classList.remove('up');c.classList.remove('up');open=[];busy=false},800)}}})}
+
+/* ---------- الأوسمة ---------- */
 function badges(){view='badges';
- $('<div class="scr"><div class="top"><button class="ib" id="bk">→</button><h2>أوسمتي</h2><span class="pill">★ '+S.stars+'</span></div><div class="pad" style="text-align:center">'+mascot()+'</div>'+
- '<div class="card"><div class="bdg">'+BADGES.map(function(b){var on=S.stars>=b[0];return '<span class="'+(on?'':'off')+'">'+(on?'🏅 ':'🔒 ')+b[1]+' · '+b[0]+' ★</span>'}).join('')+'</div></div>'+
- YEAR.subjects.map(function(s){return '<div class="card"><h3 style="color:'+s.c+'">'+s.t+'</h3>'+s.L.map(function(l,j){var b=S.best[s.k+j]||0;return '<div class="row"><span>'+l.t+'</span><span style="color:#e0a300">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></div>'}).join('')+'</div>'}).join('')+'</div>');
- document.getElementById('bk').onclick=home}
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('myBadges')+'</h2><span class="pill">★ '+S.stars+'</span></div><div class="pad" style="text-align:center">'+mascot()+'</div>'+
+ '<div class="card"><div class="bdg">'+BADGES.map(function(b){var on=S.stars>=b[0];return '<span class="'+(on?'':'off')+'">'+(on?'🏅 ':'🔒 ')+bName(b)+' · '+b[0]+' ★</span>'}).join('')+'</div></div>'+
+ YEAR.subjects.map(function(s){return '<div class="card"><h3 style="color:'+s.c+'">'+sName(s)+'</h3>'+s.L.map(function(l,j){var b=S.best[s.k+j]||0;return '<div class="row"><span dir="rtl">'+l.t+'</span><span style="color:#e0a300">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></div>'}).join('')+'</div>'}).join('')+'</div>');
+ byId('bk').onclick=home}
 
 /* بوّابة الأولياء : سؤال حساب بسيط لا يعرفه الطفل الصّغير */
 function gate(){view='gate';var a=R(6,9),b=R(6,9),ans=a*b,opts=shuf([ans,ans+a,ans-b,ans+1,ans-2,ans+10]).slice(0,5);if(opts.indexOf(ans)<0)opts[0]=ans;opts=shuf(opts.concat([ans+b])).slice(0,6);if(opts.indexOf(ans)<0)opts[R(0,5)]=ans;
- $('<div class="scr"><div class="top"><button class="ib" id="bk">→</button><h2>ركن الأولياء</h2></div><div class="card" style="margin-top:16px"><h3>للأولياء فقط</h3><p class="small">أجيبوا عن السّؤال للدّخول:</p><div class="big">'+a+' × '+b+' = ?</div><div class="gate">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div></div></div>');
- document.getElementById('bk').onclick=home;
- document.querySelectorAll('.gate button').forEach(function(x){x.onclick=function(){if(+x.textContent===ans)parents();else{toast('إجابة خاطئة');home()}}})}
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('parents')+'</h2></div><div class="card" style="margin-top:16px"><h3>'+T('parentsOnly')+'</h3><p class="small">'+T('gateQ')+'</p><div class="big">'+a+' × '+b+' = ?</div><div class="gate">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div></div></div>');
+ byId('bk').onclick=home;
+ document.querySelectorAll('.gate button').forEach(function(x){x.onclick=function(){if(+x.textContent===ans)parents();else{toast(T('wrongAns'));home()}}})}
 
-function parents(){view='parents';
- $('<div class="scr"><div class="top"><button class="ib" id="bk">→</button><h2>ركن الأولياء</h2></div><div style="height:14px"></div>'+
- '<div class="card"><h3>اسم الطّفل</h3><input id="nm" style="direction:rtl;font-family:Hafs,Amiri,serif;letter-spacing:0;text-transform:none" maxlength="20" placeholder="الاسم" value="'+esc(S.name||'')+'"><button class="btn" id="svn">حفظ</button></div>'+
- '<div class="card"><h3>تفعيل الموادّ</h3><p class="small" style="margin:0 0 6px">أرسلوا رمز هذا الهاتف إلى Najmi Kids بعد الدّفع، وستصلكم رموز التّفعيل.</p><div class="code" id="dv">'+DEV+'</div>'+
- '<button class="btn y" id="sh">إرسال رمز الهاتف عبر واتساب</button>'+
- '<div style="margin-top:14px"><input id="cd" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off"><button class="btn" id="ok">تفعيل</button></div></div>'+
- '<div class="card"><h3>الموادّ المفعّلة</h3>'+(S.codes[YEAR.id+'-ALL']?'<div class="row"><span>الحزمة الكاملة — '+YEAR.title+'</span><span class="ok-t">مفعّلة ✓</span></div>':'')+
- YEAR.subjects.map(function(s){return '<div class="row"><span>'+s.t+'</span>'+(owns(s.k)?'<span class="ok-t">مفعّلة ✓</span>':'<span class="no-t">تجربة (درسان)</span>')+'</div>'}).join('')+'</div>'+
- '<div class="card"><h3>تقدّم الطّفل</h3><div class="row"><span>مجموع النّجوم</span><b>'+S.stars+' ★</b></div>'+
- YEAR.subjects.map(function(s){var d=0,w=[];s.L.forEach(function(l,j){var b=S.best[s.k+j];if(b)d++;if(b!=null&&b<2)w.push(l.t)});
-  return '<div class="row"><span>'+s.t+'</span><span>'+d+' / '+s.L.length+' درس</span></div>'+(w.length?'<p class="small" style="margin:2px 0 8px">يحتاج مراجعة: '+w.map(esc).join('، ')+'</p>':'')}).join('')+'</div>'+
- '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+(window.APPV||'1.0')+'</p></div>');
- document.getElementById('bk').onclick=home;
- document.getElementById('svn').onclick=function(){S.name=document.getElementById('nm').value.trim().slice(0,20);save();toast('تمّ الحفظ')};
- document.getElementById('sh').onclick=function(){var t='السّلام عليكم، أريد تفعيل Najmi Kids '+YEAR.id+'. رمز الهاتف: '+DEV;try{if(A.openUrl){A.openUrl('https://wa.me/?text='+encodeURIComponent(t));return}}catch(e){}toast('رمز الهاتف: '+DEV)};
- var cd=document.getElementById('cd');cd.oninput=function(){var v=cd.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);cd.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v};
- document.getElementById('ok').onclick=function(){var p=tryCode(cd.value);if(!p){toast('الرّمز غير صحيح. تأكّدوا منه.');return}
-  toast(p==='ALL'?'تمّ تفعيل الحزمة الكاملة ✓':'تمّ تفعيل '+YEAR.subjects.filter(function(s){return s.k===p})[0].t+' ✓');beep(1);parents()}}
+function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('parents')+'</h2><button class="lg" id="lg" style="margin:0">'+T('lang')+'</button></div><div style="height:14px"></div>'+
+ '<div class="card"><button class="btn" id="st" style="margin:0;background:var(--green)">'+T('statsBtn')+'</button></div>'+
+ '<div class="card"><h3>'+T('childName')+'</h3><input id="nm" style="direction:rtl;font-family:Hafs,Alegreya,Amiri,serif;letter-spacing:0;text-transform:none" maxlength="20" placeholder="'+T('namePh')+'" value="'+esc(S.name||'')+'"><button class="btn" id="svn">'+T('saveB')+'</button></div>'+
+ '<div class="card"><h3>'+T('activ')+'</h3><p class="small" style="margin:0 0 6px">'+T('activTxt')+'</p><div class="code" id="dv">'+DEV+'</div>'+
+ '<button class="btn y" id="sh">'+T('sendWa')+'</button>'+
+ '<div style="margin-top:14px"><input id="cd" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off"><button class="btn" id="ok">'+T('activate')+'</button></div></div>'+
+ '<div class="card"><h3>'+T('activated')+'</h3>'+(S.codes[YEAR.id+'-ALL']?'<div class="row"><span>'+T('fullPack')+' — '+yTitle()+'</span><span class="ok-t">'+T('on')+'</span></div>':'')+
+ YEAR.subjects.map(function(s){return '<div class="row"><span>'+sName(s)+'</span>'+(owns(s.k)?'<span class="ok-t">'+T('on')+'</span>':'<span class="no-t">'+T('off')+'</span>')+'</div>'}).join('')+'</div>'+
+ '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+(window.APPV||'1.2')+'</p></div>');
+ byId('bk').onclick=home;byId('st').onclick=stats;
+ byId('lg').onclick=function(){S.lang=isFr()?'ar':'fr';save();applyLang();parents()};
+ byId('svn').onclick=function(){S.name=byId('nm').value.trim().slice(0,20);save();toast(T('saved'))};
+ byId('sh').onclick=function(){var t=T('waMsg')(YEAR.id,DEV);try{if(A.openUrl){A.openUrl('https://wa.me/?text='+encodeURIComponent(t));return}}catch(e){}toast(T('devCode')+DEV)};
+ var cd=byId('cd');cd.oninput=function(){var v=cd.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);cd.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v};
+ byId('ok').onclick=function(){var p=tryCode(cd.value);if(!p){toast(T('badCode'));return}
+  toast(p==='ALL'?T('packOk'):T('subjOk')(sName(YEAR.subjects.filter(function(s){return s.k===p})[0])));beep(1);parents()}}
+
+/* ---------- 📊 إحصائيّات الطّفل ---------- */
+function stats(){view='stats';var q=0,ok=0,t=0,days=0;Object.keys(S.log).forEach(function(d){var L=S.log[d];q+=L.q;ok+=L.ok;t+=L.t;if(L.q)days++});
+ var rate=q?Math.round(ok/q*100):0,D=[],mx=1,now=new Date();
+ for(var i=6;i>=0;i--){var d=new Date(now.getTime()-i*864e5),k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),L=S.log[k]||{q:0,ok:0};D.push([d,L]);if(L.q>mx)mx=L.q}
+ var dn=isFr()?['D','L','M','M','J','V','S']:['أح','إث','ثل','أر','خم','جم','سب'];
+ var tile=function(v,l){return '<div class="tile"><b>'+v+'</b><small>'+l+'</small></div>'};
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('stats')+'</h2></div><div style="height:14px"></div>'+
+ (q?'':'<div class="card"><p class="small" style="margin:0">'+T('noData')+'</p></div>')+
+ '<div class="card"><h3>'+T('sum')+'</h3><div class="tiles">'+tile(S.stars+' ★',T('stars'))+tile(q,T('answered'))+tile(rate+'%',T('rate'))+tile(Math.round(t/60)+' '+T('min'),T('time'))+tile(days,T('days'))+'</div></div>'+
+ '<div class="card"><h3>'+T('week')+'</h3><div class="wk">'+D.map(function(x){var L=x[1],h=Math.round(L.q/mx*100),g=L.q?Math.round(L.ok/L.q*100):0;return '<div><span class="v">'+(L.q||'')+'</span><i style="height:'+Math.max(h,3)+'%;background:'+(g>=70?'var(--green)':g>=50?'var(--sun)':L.q?'var(--pink)':'var(--line)')+'"></i><small>'+dn[x[0].getDay()]+'</small></div>'}).join('')+'</div></div>'+
+ YEAR.subjects.map(function(s){var a=S.att[s.k]||{q:0,ok:0},r=a.q?Math.round(a.ok/a.q*100):0,dd=0,w=[];s.L.forEach(function(l,j){var b=S.best[s.k+j];if(b)dd++;if(b!=null&&b<2)w.push(l.t)});
+  return '<div class="card"><h3 style="color:'+s.c+'">'+sName(s)+'</h3>'+
+  '<div class="row"><span>'+T('done')+'</span><b>'+dd+' / '+s.L.length+'</b></div>'+
+  '<div class="row"><span>'+T('rate')+'</span><b>'+(a.q?r+'% ('+a.ok+'/'+a.q+')':'—')+'</b></div><div class="bar" style="margin:0 0 6px"><i style="width:'+r+'%;background:'+s.c+'"></i></div>'+
+  '<div class="row"><span>'+T('bestChal')+'</span><b>'+(S.ch[s.k]?'⚡ '+S.ch[s.k]:'—')+'</b></div>'+
+  '<div class="row"><span>'+T('examG')+'</span><b style="direction:ltr">'+[0,1,2].map(function(x){var e=S.ex[s.k+x];return e?e.best+'/10':'—'}).join(' · ')+'</b></div>'+
+  (w.length?'<p class="small" style="margin:6px 0 0" dir="rtl">'+T('review')+w.map(esc).join('، ')+'</p>':'')+'</div>'}).join('')+
+ '<div style="height:10px"></div></div>');
+ byId('bk').onclick=parents}
 
 /* زرّ الرّجوع في أندرويد */
-window.appBack=function(){if(view==='home'){if(Date.now()-(window._bk||0)<2000)return 'exit';window._bk=Date.now();toast('اضغط مرّة أخرى للخروج');return 'stay'}
- if(view==='quiz'||view==='result'){subject(Q.i);return 'stay'}home();return 'stay'};
+window.appBack=function(){if(view==='home'){if(Date.now()-(window._bk||0)<2000)return 'exit';window._bk=Date.now();toast(T('exitApp'));return 'stay'}
+ if(view==='quiz'||view==='result'){subject(Q.i);return 'stay'}
+ if(['chalintro','chal','chalres','exams'].indexOf(view)>=0&&cur){subject(cur.s);return 'stay'}
+ if(['examintro','exam','examres'].indexOf(view)>=0&&cur){exams(cur.s);return 'stay'}
+ if(view==='game'||view==='gameres'){gameLeave();return 'stay'}
+ if(view==='stats'){parents();return 'stay'}
+ home();return 'stay'};
 window.NAJMI={actCode:actCode,dev:function(){return DEV}};
 home();
 })();
