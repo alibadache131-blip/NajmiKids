@@ -231,7 +231,7 @@ const SUBC={m:"#1fb58a",a:"#ff5c7a",i:"#8a4fff",f:"#2b3bd6",e:"#ff8a2b",s:"#0e9b
 const SUBN={fr:{m:"Mathématiques",a:"Langue arabe",i:"Éducation islamique",f:"Français",e:"Anglais",s:"Sciences et éducation civique",h:"Histoire-géographie et éducation civique"},
 ar:{m:"الرياضيات",a:"اللغة العربية",i:"التربية الإسلامية",f:"اللغة الفرنسية",e:"اللغة الإنجليزية",s:"العلوم والتربية المدنية",h:"التاريخ والجغرافيا والتربية المدنية"}};
 const CAT={"1AP":{s:"mai",u:800,p:1900},"2AP":{s:"mai",u:800,p:1900},"3AP":{s:"maifes",u:800,p:3900},"4AP":{s:"maifehs",u:900,p:5000},"5AP":{s:"maifehs",u:1000,p:5500}};
-const fmt=n=>n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
+const fmt=n=>'\u2066'+n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,'\u00a0')+'\u2069';
 const TX={
 fr:{da:n=>fmt(n)+' DA',pack:c=>`Pack ${c} complet`,all:y=>`Toutes les matières de la ${y}`,save:(n,f,d)=>`${n} applications · au lieu de ${f}, vous économisez ${d}`,choosePack:"Choisir le pack",trial:"Essai gratuit",soon:"Bientôt",appMeta:c=>`${c} · application Android`,buyOne:"Acheter seule",
 W:[["Défis, étoiles et jeux","Défis de rapidité chronométrés, badges, et un petit jeu détente toutes les 5 bonnes réponses."],["100 % programme algérien","Contenu aligné sur les manuels, Coran en lecture Warsh comme à l'école."],["Examens chronométrés","Un modèle d'examen par trimestre, avec chrono et correction, pour apprendre à finir à temps."],["Statistiques pour les parents","Taux de réussite, temps d'apprentissage, activité de la semaine et leçons à revoir."]],
