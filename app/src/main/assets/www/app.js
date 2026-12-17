@@ -24,7 +24,7 @@ ar:{hello:'مرحبًا يا بطل!',helloN:function(n){return 'مرحبًا '+
  myBadges:'أوسمتي',parentsOnly:'للأولياء فقط',gateQ:'أجيبوا عن السّؤال للدّخول:',wrongAns:'إجابة خاطئة',
  childName:'اسم الطّفل',namePh:'الاسم',saveB:'حفظ',saved:'تمّ الحفظ',activ:'تفعيل الموادّ',activTxt:'أرسلوا رمز هذا الهاتف إلى Najmi Kids بعد الدّفع، وستصلكم رموز التّفعيل.',
  sendWa:'إرسال رمز الهاتف عبر واتساب',activate:'تفعيل',activated:'الموادّ المفعّلة',fullPack:'الحزمة الكاملة',on:'مفعّلة ✓',off:'تجربة (درسان)',
- badCode:'الرّمز غير صحيح. تأكّدوا منه.',packOk:'تمّ تفعيل الحزمة الكاملة ✓',subjOk:function(t){return 'تمّ تفعيل '+t+' ✓'},
+ badCode:'الرّمز غير صحيح. الصقوه كاملًا كما وصلكم.',codePh:'الصقوا رمز التّفعيل هنا',packOk:'تمّ تفعيل الحزمة الكاملة ✓',subjOk:function(t){return 'تمّ تفعيل '+t+' ✓'},
  waMsg:function(y,d){return 'السّلام عليكم، أريد تفعيل Najmi Kids '+y+'. رمز الهاتف: '+d},devCode:'رمز الهاتف: ',
  statsBtn:'📊 إحصائيّات الطّفل',stats:'إحصائيّات الطّفل',sum:'ملخّص',stars:'مجموع النّجوم',answered:'أسئلة مجابة',rate:'نسبة النّجاح',time:'وقت التّعلّم',days:'أيّام النّشاط',
  week:'نشاط آخر 7 أيّام (عدد الأسئلة)',done:'دروس منجزة',review:'يحتاج مراجعة: ',bestChal:'أفضل تحدٍّ',examG:'الاختبارات',noData:'لا توجد بيانات بعد. ابدأ أوّل درس!',min:'د',
@@ -45,7 +45,7 @@ fr:{hello:'Salut champion\u00a0!',helloN:function(n){return 'Salut '+n+'\u00a0!'
  myBadges:'Mes badges',parentsOnly:'Réservé aux parents',gateQ:'Répondez à la question pour entrer :',wrongAns:'Mauvaise réponse',
  childName:'Prénom de l\'enfant',namePh:'Prénom',saveB:'Enregistrer',saved:'Enregistré',activ:'Activer les matières',activTxt:'Après le paiement, envoyez le code de ce téléphone à Najmi Kids : vous recevrez les codes d\'activation.',
  sendWa:'Envoyer le code par WhatsApp',activate:'Activer',activated:'Matières activées',fullPack:'Pack complet',on:'activée ✓',off:'essai (2 leçons)',
- badCode:'Code incorrect. Vérifiez-le.',packOk:'Pack complet activé ✓',subjOk:function(t){return t+' activée ✓'},
+ badCode:'Code incorrect. Collez-le en entier tel que reçu.',codePh:'Collez le code d\'activation ici',packOk:'Pack complet activé ✓',subjOk:function(t){return t+' activée ✓'},
  waMsg:function(y,d){return 'Bonjour, je souhaite activer Najmi Kids '+y+'. Code du téléphone : '+d},devCode:'Code du téléphone : ',
  statsBtn:'📊 Statistiques de l\'enfant',stats:'Statistiques de l\'enfant',sum:'Résumé',stars:'Étoiles gagnées',answered:'Questions répondues',rate:'Taux de réussite',time:'Temps d\'apprentissage',days:'Jours d\'activité',
  week:'Activité des 7 derniers jours (questions)',done:'leçons faites',review:'À revoir : ',bestChal:'Meilleur défi',examG:'Examens',noData:'Pas encore de données. Commencez la première leçon !',min:'min',
@@ -64,8 +64,11 @@ function bk(){return isFr()?'←':'→'}
 function applyLang(){var r=document.documentElement;r.lang=S.lang;r.dir=isFr()?'ltr':'rtl'}
 applyLang();
 
-/* ---------- رمز الجهاز ورموز التفعيل ---------- */
-var SECRET='NJK-26-alibadache-رمز';
+/* ---------- رمز الجهاز وتفعيل الرّخصة (توقيع رقميّ) ----------
+ * الرّخصة موقّعة بمفتاح خاصّ لا يوجد إلّا في صفحة «رموز Najmi Kids».
+ * التّطبيق لا يحمل إلّا المفتاح العموميّ، فهو يتحقّق من التّوقيع ولا يصنعه:
+ * قراءة ملفّ APK لا تمكّن من توليد ولا رمز واحد. */
+var PUBKEY='MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECzNK0ruTJmUAhTqrW3s1t4S54id/15WltUmCkJqP5A8rZjPm5fQR7m+Hcm0aBqaGrv8g9sXg4v79lwQS9kDW7w==';
 var AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function h53(str,seed){var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
@@ -73,12 +76,23 @@ function enc(n,len){var s='';for(var i=0;i<len;i++){s+=AB[n%32];n=Math.floor(n/3
 function devCode(){var raw='';try{raw=A.deviceId?A.deviceId():''}catch(e){}
  if(!raw){raw=S.rid;if(!raw){raw=String(Date.now())+Math.random();S.rid=raw;save()}}
  var c=enc(h53('dev|'+raw,7),8);return c.slice(0,4)+'-'+c.slice(4)}
-function actCode(dev,prod){var c=enc(h53(SECRET+'|'+dev+'|'+prod,11),8);return c.slice(0,4)+'-'+c.slice(4)}
 var DEV=devCode();
+function b64bytes(b64){var s=atob(b64),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+var _pub=null;
+function pubKey(){return _pub||(_pub=crypto.subtle.importKey('spki',b64bytes(PUBKEY),{name:'ECDSA',namedCurve:'P-256'},false,['verify']))}
+function verifySig(prod,code){/* يتحقّق أنّ «code» توقيع صحيح للرّخصة prod على هذا الهاتف */
+ var licId=YEAR.id+'-'+prod;
+ try{if(A&&A.verifyLicense)return Promise.resolve(!!A.verifyLicense(DEV,licId,code));/* التّحقّق في Java (التّطبيق) */
+  var sig=b64bytes(code.replace(/-/g,'+').replace(/_/g,'/'));if(sig.length!==64)return Promise.resolve(false);/* احتياط للمعاينة في المتصفّح */
+  var msg=new TextEncoder().encode(DEV+'|'+licId);
+  return pubKey().then(function(k){return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,sig,msg)}).catch(function(){return false})}
+ catch(e){return Promise.resolve(false)}}
 function owns(k){return !!(S.codes[YEAR.id+'-'+k]||S.codes[YEAR.id+'-ALL'])}
-function tryCode(input){var c=input.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==8)return null;c=c.slice(0,4)+'-'+c.slice(4);
+function tryCode(input){/* يُرجع وعدًا بالرّخصة المفعّلة أو null */
+ var c=(input||'').replace(/\s/g,'');if(c.length<80)return Promise.resolve(null);
  var prods=['ALL'].concat(YEAR.subjects.map(function(s){return s.k}));
- for(var i=0;i<prods.length;i++){if(actCode(DEV,YEAR.id+'-'+prods[i])===c){S.codes[YEAR.id+'-'+prods[i]]=c;save();return prods[i]}}return null}
+ return prods.reduce(function(chain,p){return chain.then(function(found){if(found)return found;
+   return verifySig(p,c).then(function(ok){if(ok){S.codes[YEAR.id+'-'+p]=c;save();return p}return null})})},Promise.resolve(null))}
 
 /* ---------- أصوات خفيفة ---------- */
 var AC;function tone(notes,vol){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;
@@ -278,17 +292,19 @@ function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');
  '<div class="card"><h3>'+T('childName')+'</h3><input id="nm" style="direction:rtl;font-family:Hafs,Alegreya,Amiri,serif;letter-spacing:0;text-transform:none" maxlength="20" placeholder="'+T('namePh')+'" value="'+esc(S.name||'')+'"><button class="btn" id="svn">'+T('saveB')+'</button></div>'+
  '<div class="card"><h3>'+T('activ')+'</h3><p class="small" style="margin:0 0 6px">'+T('activTxt')+'</p><div class="code" id="dv">'+DEV+'</div>'+
  '<button class="btn y" id="sh">'+T('sendWa')+'</button>'+
- '<div style="margin-top:14px"><input id="cd" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off"><button class="btn" id="ok">'+T('activate')+'</button></div></div>'+
+ '<div style="margin-top:14px"><input id="cd" placeholder="'+T('codePh')+'" autocomplete="off" autocapitalize="off" spellcheck="false" style="direction:ltr;font-family:Alegreya,monospace;letter-spacing:0"><button class="btn" id="ok">'+T('activate')+'</button></div></div>'+
  '<div class="card"><h3>'+T('activated')+'</h3>'+(S.codes[YEAR.id+'-ALL']?'<div class="row"><span>'+T('fullPack')+' — '+yTitle()+'</span><span class="ok-t">'+T('on')+'</span></div>':'')+
  YEAR.subjects.map(function(s){return '<div class="row"><span>'+sName(s)+'</span>'+(owns(s.k)?'<span class="ok-t">'+T('on')+'</span>':'<span class="no-t">'+T('off')+'</span>')+'</div>'}).join('')+'</div>'+
- '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+(window.APPV||'1.2')+'</p></div>');
+ '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+(window.APPV||'1.4')+'</p></div>');
  byId('bk').onclick=home;byId('st').onclick=stats;
  byId('lg').onclick=function(){S.lang=isFr()?'ar':'fr';save();applyLang();parents()};
  byId('svn').onclick=function(){S.name=byId('nm').value.trim().slice(0,20);save();toast(T('saved'))};
  byId('sh').onclick=function(){var t=T('waMsg')(YEAR.id,DEV);try{if(A.openUrl){A.openUrl('https://wa.me/?text='+encodeURIComponent(t));return}}catch(e){}toast(T('devCode')+DEV)};
- var cd=byId('cd');cd.oninput=function(){var v=cd.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);cd.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v};
- byId('ok').onclick=function(){var p=tryCode(cd.value);if(!p){toast(T('badCode'));return}
-  toast(p==='ALL'?T('packOk'):T('subjOk')(sName(YEAR.subjects.filter(function(s){return s.k===p})[0])));beep(1);parents()}}
+ var cd=byId('cd'),okb=byId('ok');
+ okb.onclick=function(){if(okb.disabled)return;okb.disabled=true;
+  tryCode(cd.value).then(function(p){okb.disabled=false;if(!p){toast(T('badCode'));return}
+   toast(p==='ALL'?T('packOk'):T('subjOk')(sName(YEAR.subjects.filter(function(s){return s.k===p})[0])));beep(1);parents()})
+  .catch(function(){okb.disabled=false;toast(T('badCode'))})}}
 
 /* ---------- 📊 إحصائيّات الطّفل ---------- */
 function stats(){view='stats';var q=0,ok=0,t=0,days=0;Object.keys(S.log).forEach(function(d){var L=S.log[d];q+=L.q;ok+=L.ok;t+=L.t;if(L.q)days++});
