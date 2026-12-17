@@ -92,6 +92,7 @@ nav a:hover{opacity:1;text-decoration:underline}
 .parents .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
 form{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:12px}
 label{font-weight:700;font-size:14px;display:grid;gap:4px}
+textarea{font:16px var(--f);min-height:110px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 input,select{font:16px var(--f);min-height:46px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .ok{background:var(--green);color:#fff;border-radius:14px;padding:12px 14px;font-weight:700}
 footer{background:#1b1f4b;color:#cfd2f5}
@@ -107,7 +108,7 @@ footer h3{color:#fff}
 
 <header><div class="wrap">
 <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40"><path fill="#ffc42e" d="M20 2l5.3 11.6 12.7 1.3-9.5 8.5 2.8 12.6L20 29.6 8.7 36l2.8-12.6L2 14.9l12.7-1.3z"/></svg>Najmi Kids <span class="ar" style="font-size:18px;color:#ffc42e">نجمي</span></a>
-<nav><a href="#ecrans" data-t="n1">Aperçu</a><a href="#niveaux" data-t="n2">Niveaux</a><a href="#applis" data-t="n3">Applications</a><a href="#tarifs" data-t="n4">Tarifs</a><a href="#parents" data-t="n5">Commander</a></nav>
+<nav><a href="#ecrans" data-t="n1">Aperçu</a><a href="#niveaux" data-t="n2">Niveaux</a><a href="#applis" data-t="n3">Applications</a><a href="#tarifs" data-t="n4">Tarifs</a><a href="#parents" data-t="n5">Commander</a><a href="#avis" data-t="n6">Avis</a></nav>
 <button class="lang" id="lang" type="button" lang="ar">العربية</button>
 <a class="btn y" href="#parents" style="min-height:42px" data-t="essai">Essai gratuit</a>
 </div></header>
@@ -191,6 +192,19 @@ footer h3{color:#fff}
 </form>
 </div></section>
 
+<section class="band dots" id="avis"><div class="wrap" style="max-width:760px">
+<h2 data-t="r_h">Vos remarques et suggestions</h2>
+<p style="color:var(--soft)" data-t="r_p">Une idée, une erreur dans une leçon, un problème d'installation ? Écrivez-nous : chaque message est lu et nous aide à améliorer Najmi Kids.</p>
+<form id="fr" novalidate>
+<label for="rnom"><span data-t="r1">Votre nom (facultatif)</span><input id="rnom" autocomplete="name"></label>
+<label for="rtype"><span data-t="r2">Type de message</span><select id="rtype"></select></label>
+<label for="rmsg"><span data-t="r3">Votre message</span><textarea id="rmsg" required></textarea></label>
+<button class="btn b" type="submit" data-t="r_b">Envoyer par WhatsApp</button>
+<p class="note" style="margin:0"><span data-t="r_m">Ou par e-mail :</span> <a href="mailto:alibadache131@gmail.com?subject=Najmi%20Kids">alibadache131@gmail.com</a></p>
+<div id="rres" hidden></div>
+</form>
+</div></section>
+
 <footer class="band"><div class="wrap">
 <div><h3>Najmi Kids <span class="ar">نجمي</span></h3><p data-t="ft">Applications éducatives Android pour le primaire, conçues en Algérie, selon le programme algérien.</p></div>
 <div><h3 data-t="ct">Contact</h3><p><span data-t="ct1">Téléphone et WhatsApp :</span> <a href="tel:+213557401836" dir="ltr">+213 557 40 18 36</a><br><span data-t="ct2">E-mail :</span> <a href="mailto:alibadache131@gmail.com">alibadache131@gmail.com</a><br><span data-t="ct3">Alger, Algérie</span></p></div>
@@ -209,7 +223,7 @@ v_h:"كل سنوات الطور الابتدائي",v_p:"يتبع كل تطبي�
 a_h:"تطبيقاتنا",a_n:"القائمة والأسعار تقريبية، تُحدَّد نهائيًا عند الإطلاق.",w_h:"لماذا يحبّ الأطفال نجمي",
 t_h:"أسعار بسيطة",t_n:"الدفع بالدينار الجزائري. الأسعار تقريبية، تُحدَّد نهائيًا عند الإطلاق.",
 c_h:"كيف تتمّ العملية؟",f_h:"اطلب التجربة المجانية",f1:"اسم الوليّ",f2:"رقم الهاتف",f3:"سنة الطفل",f4:"أريد",f5:"الولاية",f_b:"أرسل عبر واتساب",
-ft:"تطبيقات تعليمية على أندرويد للطور الابتدائي، مصمَّمة في الجزائر وفق المنهاج الجزائري.",ct:"اتصل بنا",ct1:"الهاتف وواتساب:",ct2:"البريد الإلكتروني:",ct3:"الجزائر العاصمة، الجزائر",lk:"روابط"};
+ft:"تطبيقات تعليمية على أندرويد للطور الابتدائي، مصمَّمة في الجزائر وفق المنهاج الجزائري.",ct:"اتصل بنا",ct1:"الهاتف وواتساب:",ct2:"البريد الإلكتروني:",ct3:"الجزائر العاصمة، الجزائر",lk:"روابط",n6:"آراؤكم",r_h:"ملاحظاتكم واقتراحاتكم",r_p:"فكرة، خطأ في درس، مشكلة في التثبيت؟ اكتبوا لنا: نقرأ كل رسالة، وهي تساعدنا على تحسين نجمي.",r1:"الاسم (اختياري)",r2:"نوع الرسالة",r3:"رسالتكم",r_b:"أرسل عبر واتساب",r_m:"أو عبر البريد الإلكتروني:"};
 const FR=new Map();document.querySelectorAll('[data-t]').forEach(e=>FR.set(e,e.innerHTML));
 
 const DL=y=>'https://github.com/alibadache131-blip/NajmiKids/releases/latest/download/NajmiKids-'+y+'.apk',READY=['1AP','2AP','3AP','4AP','5AP'];
@@ -258,6 +272,8 @@ ph:{hi:"مرحبًا يا بطل!",st:"لديك 24 نجمة ★",b:["الريا�
 cap:[["الرئيسية","مواد السنة والنجوم المكتسبة"],["تمرين","صور، أزرار كبيرة، وتصحيح فوري"],["مكافأة","شارات وتشجيع دون ضغط"]],th:["الرياضيات","العربية","الفرنسية","الإنجليزية","التربية الإسلامية"]},
 title:"نجمي — Najmi Kids",btn:"Français",btnLang:"fr"}};
 
+const RV={fr:{types:["Suggestion","Remarque sur une leçon","Problème technique","Autre"],err:"Merci d'écrire votre message.",ok:u=>`Merci ! WhatsApp s'ouvre avec votre message, appuyez sur Envoyer. Sinon <a href="${u}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">cliquez ici</a>.`,wa:(n,t,m)=>`Najmi Kids — ${t}\nNom : ${n}\n\n${m}`},
+ar:{types:["اقتراح","ملاحظة على درس","مشكلة تقنية","أخرى"],err:"يرجى كتابة رسالتكم.",ok:u=>`شكرًا! سيفتح واتساب مع رسالتكم، اضغطوا على «إرسال». وإلا <a href="${u}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">اضغطوا هنا</a>.`,wa:(n,t,m)=>`نجمي — ${t}\nالاسم: ${n}\n\n${m}`}};
 let L='fr',cur='1AP';
 const $=id=>document.getElementById(id);
 const UIF={fr:'Alegreya,Georgia,serif',ar:'Tajawal,Segoe UI,Tahoma,sans-serif'};
@@ -290,6 +306,7 @@ $('steps').innerHTML=T.S.map((s,i)=>`<div class="step"><h3>${i+1}. ${s[0]}</h3><
 const an=$('annee'),av=an.value;an.innerHTML=Y.map(y=>`<option value="${y[0]}">${C(y[0])} – ${y[1]}</option>`).join('');if(av)an.value=av;
 const ch=$('choix'),ci=ch.selectedIndex;ch.innerHTML=T.choix.map(o=>`<option>${o}</option>`).join('');if(ci>0)ch.selectedIndex=ci;
 $('wil').placeholder=T.wil;$('msg').hidden=true;
+const rt=$('rtype'),ri=rt.selectedIndex;rt.innerHTML=RV[L].types.map(o=>`<option>${o}</option>`).join('');if(ri>0)rt.selectedIndex=ri;$('rres').hidden=true;
 const S1=ph(`<rect x="10" y="14" width="210" height="150" rx="26" fill="#2b3bd6"/>${star(40,50,.9,'#ffffff55')}${star(190,60,.7,'#ffffff55')}${mascot(115,78)}${t(115,140,20,'#fff',800,P.hi)}${t(115,158,12,'#dfe3ff',600,P.st)}
 ${[['#1fb58a',190],['#ff5c7a',250],['#8a4fff',310]].map((b,i)=>`<rect x="28" y="${b[1]}" width="174" height="48" rx="16" fill="${b[0]}"/>${t(115,b[1]+30,16,'#fff',700,P.b[i])}`).join('')}
 <rect x="28" y="374" width="174" height="10" rx="5" fill="#e8e6f3"/><rect ${L==='ar'?'x="82"':'x="28"'} y="374" width="120" height="10" rx="5" fill="#ffc42e"/>${t(115,402,11,'#5a5f8a',600,P.goal)}`,'#fffdf7');
@@ -315,6 +332,11 @@ let start='fr';
 try{const q=new URLSearchParams(location.search).get('lang');if(q)start=q;else start=localStorage.getItem('najmi-lang')||'fr'}catch(_){}
 setLang(start,false);
 
+const fr=$('fr'),rr=$('rres');
+fr.addEventListener('submit',e=>{e.preventDefault();const V=RV[L],msg=$('rmsg').value.trim();
+if(!msg){rr.hidden=false;rr.className='';rr.style.color='var(--pink)';rr.textContent=V.err;return}
+const url='https://wa.me/213557401836?text='+encodeURIComponent(V.wa($('rnom').value.trim()||'-',$('rtype').value,msg));
+rr.hidden=false;rr.className='ok';rr.style.color='';rr.innerHTML=V.ok(url);try{window.open(url,'_blank')}catch(_){}});
 const f=$('f'),m=$('msg');
 f.addEventListener('submit',e=>{e.preventDefault();const T=TX[L],n=f.nom.value.trim(),tel=f.tel.value.trim();
 if(!n||!tel){m.hidden=false;m.className='';m.style.color='var(--pink)';m.textContent=T.err;return}
