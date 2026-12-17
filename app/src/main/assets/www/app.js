@@ -295,7 +295,7 @@ function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');
  '<div style="margin-top:14px"><input id="cd" placeholder="'+T('codePh')+'" autocomplete="off" autocapitalize="off" spellcheck="false" style="direction:ltr;font-family:Alegreya,monospace;letter-spacing:0"><button class="btn" id="ok">'+T('activate')+'</button></div></div>'+
  '<div class="card"><h3>'+T('activated')+'</h3>'+(S.codes[YEAR.id+'-ALL']?'<div class="row"><span>'+T('fullPack')+' — '+yTitle()+'</span><span class="ok-t">'+T('on')+'</span></div>':'')+
  YEAR.subjects.map(function(s){return '<div class="row"><span>'+sName(s)+'</span>'+(owns(s.k)?'<span class="ok-t">'+T('on')+'</span>':'<span class="no-t">'+T('off')+'</span>')+'</div>'}).join('')+'</div>'+
- '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+(window.APPV||'1.4')+'</p></div>');
+ '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+(window.APPV||'1.5')+'</p></div>');
  byId('bk').onclick=home;byId('st').onclick=stats;
  byId('lg').onclick=function(){S.lang=isFr()?'ar':'fr';save();applyLang();parents()};
  byId('svn').onclick=function(){S.name=byId('nm').value.trim().slice(0,20);save();toast(T('saved'))};

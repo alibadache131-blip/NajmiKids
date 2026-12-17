@@ -12,19 +12,13 @@ import android.provider.Settings;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import java.security.KeyFactory;
-import java.security.MessageDigest;
 import java.security.PublicKey;
 import java.security.Signature;
 import java.security.spec.X509EncodedKeySpec;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.SigningInfo;
-import android.view.Gravity;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
-import android.widget.TextView;
 
 /** Najmi Kids — غلاف WebView خفيف يعمل دون إنترنت (الواجهة في assets/www) */
 public class MainActivity extends Activity {
@@ -33,21 +27,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // حماية من التّلاعب: إن أُعيد توقيع التّطبيق بمفتاح آخر (نسخة معدّلة)، نرفض العمل.
-        if (!signatureIsTrusted()) {
-            TextView tv = new TextView(this);
-            tv.setText("نسخة غير أصليّة من التطبيق.\nحمّلوا Najmi Kids من المصدر الرسمي.\n\nCopie non authentique. Téléchargez Najmi Kids depuis la source officielle.");
-            tv.setGravity(Gravity.CENTER);
-            tv.setTextColor(0xFFFFFFFF);
-            tv.setTextSize(18);
-            tv.setPadding(40, 40, 40, 40);
-            FrameLayout blk = new FrameLayout(this);
-            blk.setBackgroundColor(0xFF2B3BD6);
-            blk.addView(tv, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
-            setContentView(blk);
-            return;
-        }
 
         web = new WebView(this);
         web.setBackgroundColor(0xFFFFFDF7);
@@ -129,40 +108,6 @@ public class MainActivity extends Activity {
                 sg.update((dev + "|" + licId).getBytes("UTF-8"));
                 return sg.verify(der);
             } catch (Exception e) { return false; }
-        }
-    }
-
-    /** بصمة SHA-256 لشهادة التّوقيع الرّسميّة (مفتاح البناء على GitHub).
-     * عند النّشر على Google Play بمفتاح الرّفع، تُستبدل بهذه البصمة الجديدة. */
-    private static final String TRUSTED_CERT_SHA256 =
-        "ceff6616a2b563d1bac6db99a30a2d72f932643f6653099ce0504264b5651ded";
-
-    /** يتحقّق أنّ التّطبيق موقّع بالشّهادة الرّسميّة (لا نسخة معدّلة أُعيد توقيعها) */
-    @SuppressWarnings("deprecation")
-    private boolean signatureIsTrusted() {
-        try {
-            byte[] cert;
-            PackageManager pm = getPackageManager();
-            String pkg = getPackageName();
-            if (Build.VERSION.SDK_INT >= 28) {
-                PackageInfo pi = pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES);
-                SigningInfo si = pi.signingInfo;
-                if (si == null) return false;
-                android.content.pm.Signature[] sigs = si.hasMultipleSigners()
-                        ? si.getApkContentsSigners() : si.getSigningCertificateHistory();
-                if (sigs == null || sigs.length == 0) return false;
-                cert = sigs[0].toByteArray();
-            } else {
-                PackageInfo pi = pm.getPackageInfo(pkg, PackageManager.GET_SIGNATURES);
-                if (pi.signatures == null || pi.signatures.length == 0) return false;
-                cert = pi.signatures[0].toByteArray();
-            }
-            byte[] d = MessageDigest.getInstance("SHA-256").digest(cert);
-            StringBuilder sb = new StringBuilder();
-            for (byte b : d) sb.append(Character.forDigit((b >> 4) & 0xF, 16)).append(Character.forDigit(b & 0xF, 16));
-            return sb.toString().equalsIgnoreCase(TRUSTED_CERT_SHA256);
-        } catch (Exception e) {
-            return false;
         }
     }
 
