@@ -1,5 +1,8 @@
 /* نجمي — Najmi Kids : الواجهة (مشتركة بين كلّ السّنوات) */
 (function(){
+/* رقم واتساب البائع: يُفتح مباشرة عند الضّغط على «إرسال الرّمز». لتغييره لاحقًا، عدّل السّطرين التّاليين فقط. */
+var SELLER_WA='213557401836';   /* صيغة دوليّة بدون + ولا أصفار البداية (للرّابط wa.me) */
+var SELLER_TEL='0557401836';    /* الصّيغة المحليّة المعروضة للعميل */
 var KEY='najmi_'+YEAR.id,S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.stars=S.stars||0;S.best=S.best||{};S.codes=S.codes||{};S.badges=S.badges||[];
@@ -295,11 +298,11 @@ function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');
  '<div style="margin-top:14px"><input id="cd" placeholder="'+T('codePh')+'" autocomplete="off" autocapitalize="off" spellcheck="false" style="direction:ltr;font-family:Alegreya,monospace;letter-spacing:0"><button class="btn" id="ok">'+T('activate')+'</button></div></div>'+
  '<div class="card"><h3>'+T('activated')+'</h3>'+(S.codes[YEAR.id+'-ALL']?'<div class="row"><span>'+T('fullPack')+' — '+yTitle()+'</span><span class="ok-t">'+T('on')+'</span></div>':'')+
  YEAR.subjects.map(function(s){return '<div class="row"><span>'+sName(s)+'</span>'+(owns(s.k)?'<span class="ok-t">'+T('on')+'</span>':'<span class="no-t">'+T('off')+'</span>')+'</div>'}).join('')+'</div>'+
- '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+(window.APPV||'1.6')+'</p></div>');
+ '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+(window.APPV||'1.7')+'</p></div>');
  byId('bk').onclick=home;byId('st').onclick=stats;
  byId('lg').onclick=function(){S.lang=isFr()?'ar':'fr';save();applyLang();parents()};
  byId('svn').onclick=function(){S.name=byId('nm').value.trim().slice(0,20);save();toast(T('saved'))};
- byId('sh').onclick=function(){var t=T('waMsg')(YEAR.id,DEV);try{if(A.openUrl){A.openUrl('https://wa.me/?text='+encodeURIComponent(t));return}}catch(e){}toast(T('devCode')+DEV)};
+ byId('sh').onclick=function(){var t=T('waMsg')(YEAR.id,DEV);try{if(A.openUrl){A.openUrl('https://wa.me/'+SELLER_WA+'?text='+encodeURIComponent(t));return}}catch(e){}toast(T('devCode')+DEV+' — '+SELLER_TEL)};
  var cd=byId('cd'),okb=byId('ok');
  okb.onclick=function(){if(okb.disabled)return;okb.disabled=true;
   tryCode(cd.value).then(function(p){okb.disabled=false;if(!p){toast(T('badCode'));return}
