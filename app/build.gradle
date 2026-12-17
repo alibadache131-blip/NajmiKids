@@ -10,8 +10,8 @@ android {
     defaultConfig {
         minSdk 24
         targetSdk 36
-        versionCode 6
-        versionName "1.5"
+        versionCode 7
+        versionName "1.6"
     }
     // Une application par année : même code, contenu propre à chaque année (src/y1, src/y2…)
     flavorDimensions "annee"
