@@ -135,3 +135,7 @@ input{font:500 24px Alegreya,serif;direction:ltr;text-align:center;letter-spacin
 .mc.done{background:#d6f5ea;border-color:var(--green);box-shadow:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .sub .ic,.tool b,.chal-card b{unicode-bidi:isolate}.sub .ic{direction:ltr}
+
+/* موادّ بالحروف اللاتينيّة (الفرنسيّة والإنجليزيّة) */
+.qa[dir=ltr] .ask,.qa[dir=ltr] .big.ar,.qa[dir=ltr] .ch button,.les .t[dir=ltr],h2[dir=ltr],.corr[dir=ltr],.row span[dir=ltr]{font-family:Alegreya,Georgia,serif}
+.qa[dir=ltr] .big.ar{direction:ltr}

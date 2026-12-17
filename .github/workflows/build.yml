@@ -1,4 +1,4 @@
-name: Build Najmi Kids (APK 1AP et 2AP)
+name: Build Najmi Kids (APK 1AP à 5AP)
 on:
   push:
     branches: [main]
@@ -34,6 +34,9 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/y1/release/*.apk out/NajmiKids-1AP.apk
           cp app/build/outputs/apk/y2/release/*.apk out/NajmiKids-2AP.apk
+          cp app/build/outputs/apk/y3/release/*.apk out/NajmiKids-3AP.apk
+          cp app/build/outputs/apk/y4/release/*.apk out/NajmiKids-4AP.apk
+          cp app/build/outputs/apk/y5/release/*.apk out/NajmiKids-5AP.apk
       - uses: actions/upload-artifact@v4
         with:
           name: NajmiKids-apk
@@ -48,7 +51,10 @@ jobs:
           name: نجمي Najmi Kids — ${{ steps.ver.outputs.v }}
           target_commitish: ${{ github.sha }}
           make_latest: true
-          body: "السنة الأولى: NajmiKids-1AP.apk — السنة الثانية: NajmiKids-2AP.apk. حمّل الملفّ وثبّته على هاتف أندرويد. — Téléchargez le fichier de l'année ci-dessous."
+          body: "من السنة الأولى إلى الخامسة: NajmiKids-1AP.apk … NajmiKids-5AP.apk. حمّل الملفّ وثبّته على هاتف أندرويد. — Téléchargez le fichier de l'année ci-dessous."
           files: |
             out/NajmiKids-1AP.apk
             out/NajmiKids-2AP.apk
+            out/NajmiKids-3AP.apk
+            out/NajmiKids-4AP.apk
+            out/NajmiKids-5AP.apk

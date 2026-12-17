@@ -10,14 +10,17 @@ android {
     defaultConfig {
         minSdk 24
         targetSdk 36
-        versionCode 3
-        versionName "1.2"
+        versionCode 4
+        versionName "1.3"
     }
     // Une application par année : même code, contenu propre à chaque année (src/y1, src/y2…)
     flavorDimensions "annee"
     productFlavors {
         y1 { dimension "annee"; applicationId "com.alibadache.najmikids.y1" }
         y2 { dimension "annee"; applicationId "com.alibadache.najmikids.y2" }
+        y3 { dimension "annee"; applicationId "com.alibadache.najmikids.y3" }
+        y4 { dimension "annee"; applicationId "com.alibadache.najmikids.y4" }
+        y5 { dimension "annee"; applicationId "com.alibadache.najmikids.y5" }
     }
     signingConfigs {
         // Clé de TEST fixe (non secrète) : les APK GitHub gardent la même signature d'une version à l'autre

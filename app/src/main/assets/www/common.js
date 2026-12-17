@@ -35,3 +35,12 @@ function suraGen(name){return function(){var v=SURAS[name],k=R(0,2);
   var wi=R(0,ws.length-1),ans=ws[wi],pool=[];v.forEach(function(x){x.split(' ').forEach(function(w){var t=ws.slice();t[wi]=w;if(w!==ans&&pool.indexOf(w)<0&&v.indexOf(t.join(' '))<0)pool.push(w)})});
   var shown=ws.slice();shown[wi]='......';var q2=mc({ask:'أكمل الآية الكريمة',qv:shown.join(' ')},ans,shuf(pool));q2.qf=1;return q2}}
 function isBank(l){var x=pick(l);return mc({ask:x[0]},x[1],x[2])}
+
+/* بنك أسئلة عامّ : [السّؤال، الجواب، [بدائل]، (تعليمة اختياريّة)] — «___» = فراغ يُملأ */
+function bq(l,fillAsk){return function(){var x=pick(l),fill=x[0].indexOf('___')>=0;
+ var o=fill?{ask:x[3]||fillAsk||'اختر الكلمة المناسبة',bigAr:x[0]}:{ask:x[0]};if(x[2].length>2)o.n=Math.min(4,x[2].length+1);return mc(o,x[1],x[2])}}
+/* أدوات حساب للسّنوات 3 إلى 5 */
+function sp(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function opQ(a,op,b,res,extra){return mc({ask:'احسب',big:sp(a)+' '+op+' '+sp(b)+' = ؟',lt:1},sp(res),(extra||[]).concat(numWrong(res,1e9)).map(sp))}
+function dec(x,d){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.',',')}
+function fracSvg(n,d){var w=200/d,s='';for(var i=0;i<d;i++)s+='<rect x="'+(i*w+2)+'" y="40" width="'+(w-4)+'" height="60" rx="6" fill="'+(i<n?'#ff5c7a':'#eef0fb')+'" stroke="#1b1f4b" stroke-width="2"/>';return '<svg viewBox="0 0 204 140" direction="ltr">'+s+'</svg>'}

@@ -105,7 +105,7 @@ function subjStars(s){var n=0;s.L.forEach(function(l,i){n+=S.best[s.k+i]||0});re
 function setCol(c,c2){document.documentElement.style.setProperty('--c',c);document.documentElement.style.setProperty('--c2',c2)}
 function playable(s){var own=owns(s.k);return s.L.map(function(l,j){return j}).filter(function(j){return own||j<YEAR.free})}
 function makeQs(i,lessons,n){var s=YEAR.subjects[i],qs=[],seen={};
- for(var t=0;qs.length<n&&t<n*30;t++){var j=pick(lessons),q=s.L[j].g(),k=(q.ask||'')+(q.big||'')+(q.bigAr||'')+(q.pic||'')+(q.qv||'')+q.a;if(seen[k]&&t<n*20)continue;seen[k]=1;q.lj=j;qs.push(q)}
+ for(var t=0;qs.length<n&&t<n*30;t++){var j=pick(lessons),q=s.L[j].g(),k=(q.ask||'')+(q.big||'')+(q.bigAr||'')+(q.pic||'')+(q.qv||'')+q.a;if(seen[k]&&t<n*20)continue;seen[k]=1;q.lj=j;if(s.dir)q.dir=s.dir;qs.push(q)}
  return qs}
 function mathIdx(){for(var i=0;i<YEAR.subjects.length;i++)if(YEAR.subjects[i].k==='M')return i;return 0}
 
@@ -129,7 +129,7 @@ function subject(i){view='subject';cur={s:i};var s=YEAR.subjects[i];setCol(s.c,s
  '<div class="tools"><button class="tool" id="tc"><b>'+T('chal')+'</b><small>'+T('chalD')(YEAR.chal)+(S.ch[s.k]||0)+'</small></button><button class="tool" id="te"><b>'+T('exams')+'</b><small>'+T('examsD')+'</small></button></div>'+
  '<div class="lessons">'+
  s.L.map(function(l,j){var off=!own&&j>=YEAR.free,b=S.best[s.k+j]||0;
-  return '<button class="les'+(off?' off':'')+'" data-l="'+j+'"><span class="n">'+(off?'🔒':j+1)+'</span><span class="t" dir="rtl"><b>'+l.t+'</b><small>'+l.d+'</small></span><span class="st">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></button>'}).join('')+
+  return '<button class="les'+(off?' off':'')+'" data-l="'+j+'"><span class="n">'+(off?'🔒':j+1)+'</span><span class="t" dir="'+(s.dir||'rtl')+'"><b>'+l.t+'</b><small>'+l.d+'</small></span><span class="st">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></button>'}).join('')+
  (own?'':'<div class="card" style="margin:6px 0 0"><h3>'+T('restTitle')+'</h3><p class="small" style="margin:0 0 6px">'+T('restTxt')+'</p><button class="btn y" id="act">'+T('parents')+'</button></div>')+
  '</div></div>');
  byId('bk').onclick=home;var a=byId('act');if(a)a.onclick=gate;
@@ -144,13 +144,13 @@ function qBody(q){var body='';
  if(q.bigAr)body+='<div class="big ar">'+esc(q.bigAr)+'</div>';
  if(q.qv)body+='<div class="qv q">'+esc(q.qv)+'</div>';
  var cls=(q.one||q.qf&&q.ch.some(function(c){return c.length>18}))?'ch one':'ch';
- return '<div class="qa" dir="rtl"><div class="ask">'+esc(q.ask)+'</div>'+body+'<div class="fb" id="fb"></div><div class="'+cls+'">'+
+ return '<div class="qa" dir="'+(q.dir||'rtl')+'"><div class="ask">'+esc(q.ask)+'</div>'+body+'<div class="fb" id="fb"></div><div class="'+cls+'">'+
  q.ch.map(function(c,k){return '<button data-k="'+k+'" class="'+(q.lt?'lt':'')+(q.qf?' qf':'')+'">'+esc(c)+'</button>'}).join('')+'</div></div>'}
 
 var Q;
 function quiz(i,j){view='quiz';Q={i:i,j:j,qs:makeQs(i,[j],10),n:0,ok:0,res:[]};cur={s:i};ask()}
 function ask(){var s=YEAR.subjects[Q.i],q=Q.qs[Q.n];
- $('<div class="scr"><div class="top"><button class="ib" id="bk">✕</button><h2 dir="rtl">'+s.L[Q.j].t+'</h2><span class="pill">'+(Q.n+1)+' / '+Q.qs.length+'</span></div>'+
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">✕</button><h2 dir="'+(s.dir||'rtl')+'">'+s.L[Q.j].t+'</h2><span class="pill">'+(Q.n+1)+' / '+Q.qs.length+'</span></div>'+
  '<div class="prog">'+Q.qs.map(function(x,k){return '<i class="'+(Q.res[k]===1?'ok':Q.res[k]===0?'no':k===Q.n?'cur':'')+'"></i>'}).join('')+'</div>'+qBody(q)+'</div>');
  byId('bk').onclick=function(){subject(Q.i)};qT0=Date.now();
  var tried=false;
@@ -230,7 +230,7 @@ function examEnd(timeout){view='examres';var s=YEAR.subjects[E.i],ok=0;E.qs.forE
  '<p style="margin:0">'+T('usedT')+' : <b style="direction:ltr;display:inline-block">'+mmss(used)+'</b></p>'+
  '<div class="btns"><button class="p" id="ag">'+T('examStart')+'</button><button id="hm">'+T('menu')+'</button></div></div>'+
  '<div class="card" style="margin-top:14px"><h3>'+T('correction')+'</h3>'+E.qs.map(function(q,k){var a=E.ans[k],ok=a===q.a;
-  return '<div class="corr" dir="rtl"><span class="'+(ok?'ok-t':'no-t2')+'">'+(ok?'✓':'✗')+'</span><div><b>'+(k+1)+'. '+esc(q.ask)+(q.big!=null?' <span class="lat" style="direction:ltr;display:inline-block">'+esc(q.big)+'</span>':'')+(q.bigAr?' '+esc(q.bigAr):'')+(q.qv?'<br><span class="q">'+esc(q.qv)+'</span>':'')+'</b>'+
+  return '<div class="corr" dir="'+(q.dir||'rtl')+'"><span class="'+(ok?'ok-t':'no-t2')+'">'+(ok?'✓':'✗')+'</span><div><b>'+(k+1)+'. '+esc(q.ask)+(q.big!=null?' <span class="lat" style="direction:ltr;display:inline-block">'+esc(q.big)+'</span>':'')+(q.bigAr?' '+esc(q.bigAr):'')+(q.qv?'<br><span class="q">'+esc(q.qv)+'</span>':'')+'</b>'+
   (ok?'':'<div class="small">'+T('yourA')+(a!=null?esc(a):T('noA'))+'</div>')+'<div class="small" style="color:var(--green)">'+T('rightA')+'<span class="'+(q.qf?'q':'')+'">'+esc(q.a)+'</span></div></div></div>'}).join('')+'</div></div>');
  beep(g>=5);byId('ag').onclick=function(){examIntro(E.i,E.t)};byId('hm').onclick=function(){exams(E.i)}}
 
@@ -263,7 +263,7 @@ function gameMemo(){var em=shuf(['🍎','🐱','⭐','🚗','🌸','⚽','🐟',
 function badges(){view='badges';
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('myBadges')+'</h2><span class="pill">★ '+S.stars+'</span></div><div class="pad" style="text-align:center">'+mascot()+'</div>'+
  '<div class="card"><div class="bdg">'+BADGES.map(function(b){var on=S.stars>=b[0];return '<span class="'+(on?'':'off')+'">'+(on?'🏅 ':'🔒 ')+bName(b)+' · '+b[0]+' ★</span>'}).join('')+'</div></div>'+
- YEAR.subjects.map(function(s){return '<div class="card"><h3 style="color:'+s.c+'">'+sName(s)+'</h3>'+s.L.map(function(l,j){var b=S.best[s.k+j]||0;return '<div class="row"><span dir="rtl">'+l.t+'</span><span style="color:#e0a300">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></div>'}).join('')+'</div>'}).join('')+'</div>');
+ YEAR.subjects.map(function(s){return '<div class="card"><h3 style="color:'+s.c+'">'+sName(s)+'</h3>'+s.L.map(function(l,j){var b=S.best[s.k+j]||0;return '<div class="row"><span dir="'+(s.dir||'rtl')+'">'+l.t+'</span><span style="color:#e0a300">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></div>'}).join('')+'</div>'}).join('')+'</div>');
  byId('bk').onclick=home}
 
 /* بوّابة الأولياء : سؤال حساب بسيط لا يعرفه الطفل الصّغير */
