@@ -9,3 +9,5 @@
 # Rappelé par le WebView par réflexion
 -keepattributes JavascriptInterface
 -keep class android.webkit.** { *; }
+
+# build v1.4
