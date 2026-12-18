@@ -5,9 +5,28 @@ var SELLER_WA='213557401836';   /* صيغة دوليّة بدون + ولا أص�
 var SELLER_TEL='0557401836';    /* الصّيغة المحليّة المعروضة للعميل */
 var KEY='najmi_'+YEAR.id,S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.stars=S.stars||0;S.best=S.best||{};S.codes=S.codes||{};S.badges=S.badges||[];
-S.log=S.log||{};S.att=S.att||{};S.ch=S.ch||{};S.ex=S.ex||{};S.gc=S.gc||0;S.gt=S.gt||0;S.lang=S.lang||'ar';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* مشترك للجهاز كلّه: الرّموز المفعّلة واللّغة ووتيرة التّحدّي ورمز الأولياء */
+S.codes=S.codes||{};S.lang=S.lang||'ar';S.speed=S.speed||'slow';
+/* حقول التّقدّم الخاصّة بكلّ طفل (تُحفظ داخل ملفّه) */
+var LIVE=['stars','best','badges','log','att','ch','ex','gc','gt'];
+function defLive(){S.stars=S.stars||0;S.best=S.best||{};S.badges=S.badges||[];S.log=S.log||{};S.att=S.att||{};S.ch=S.ch||{};S.ex=S.ex||{};S.gc=S.gc||0;S.gt=S.gt||0}
+defLive();
+function snapshot(){var p=S.profiles&&S.profiles[S.active];if(!p)return;p.name=S.name||'';var d=p.data||(p.data={});LIVE.forEach(function(k){d[k]=S[k]})}
+function loadLive(i){S.active=i;var p=S.profiles[i],d=p.data||{};S.name=p.name||'';LIVE.forEach(function(k){S[k]=d[k]});defLive();save()}
+/* ترحيل: عند أوّل تشغيل بعد التّحديث، نحوّل التّقدّم القديم إلى ملفّ طفل أوّل */
+if(!S.profiles||!S.profiles.length){S.profiles=[{id:'p'+Date.now(),name:S.name||'',avatar:0,pic:null,data:{}}];S.active=0;var d0=S.profiles[0].data;LIVE.forEach(function(k){d0[k]=S[k]})}
+if(S.active==null||S.active>=S.profiles.length)S.active=0;
+function save(){try{snapshot();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+loadLive(S.active);
+/* صور الأفاتار وصور قفل الأطفال */
+var AVA=['🦁','🐯','🐸','🦊','🐱','🐼','🐰','🐥','🦄','🐧','🐢','🐠'];
+var PICIMG=['🌸','🎈','🏰','🚲','⭐','🍎','🐱','⚽','🌙','🚗','🐟','🌳'];
+/* ====== العروض والأسعار (مكان واحد لتعديلها) ====== */
+var CUR='DA';
+var LEVELS=[{id:'1AP',ar:'السّنة الأولى',fr:'1re année',price:1500},{id:'2AP',ar:'السّنة الثّانية',fr:'2e année',price:1500},{id:'3AP',ar:'السّنة الثّالثة',fr:'3e année',price:2900},{id:'4AP',ar:'السّنة الرّابعة',fr:'4e année',price:3900},{id:'5AP',ar:'السّنة الخامسة',fr:'5e année',price:4500}];
+var PACKS=[{ar:'باقة سنتين (حسب اختياركم)',fr:'Pack 2 niveaux au choix',arS:'تخفيض 15٪',frS:'\u2212 15\u00a0%'},{ar:'باقة 3 سنوات فأكثر',fr:'Pack 3 niveaux et +',arS:'تخفيض 20٪',frS:'\u2212 20\u00a0%'},{ar:'كامل المرحلة الابتدائيّة (5 سنوات)',fr:'Toute la primaire (1→5\u00a0AP)',arS:'تخفيض 30٪',frS:'\u2212 30\u00a0%'}];
+function chalSecs(){return Math.round(YEAR.chal*({slow:1.6,normal:1,fast:.75}[S.speed]||1.6))}
+var offersFrom='home';
 var A=window.Android||{};
 var TM=null,RAF=null;
 function stopTimers(){if(TM){clearInterval(TM);TM=null}if(RAF){cancelAnimationFrame(RAF);RAF=null}}
@@ -59,6 +78,18 @@ fr:{hello:'Salut champion\u00a0!',helloN:function(n){return 'Salut '+n+'\u00a0!'
  timeUp:'⏰ Temps écoulé !',grade:'Note',usedT:'Temps utilisé',correction:'Correction',yourA:'Ta réponse : ',rightA:'Bonne réponse : ',noA:'pas de réponse',
  g9:'Excellent',g7:'Très bien',g5:'Passable',g0:'À revoir',lastG:'Dernière note : ',
  gameT:'Jeu détente',pop:'Éclate les bulles !',memo:'Jeu de mémoire',popped:'Bulles : ',pairs:'Paires : ',gameEnd:'Fin de la pause, retour aux leçons ! 🌟',gameWin:'Bravo ! Toutes les paires trouvées 🎉',back:'Retour'}};
+var TXT2={
+ar:{who:'من يستعمل التّطبيق؟',offersBtn:'🛒 عروضنا',offersTitle:'العروض والأسعار',offersIntro:'اختاروا السّنة أو الباقة واطلبوا رمز التّفعيل عبر واتساب.',order:'اطلب عبر واتساب',thisApp:'هذه السّنة',packsTitle:'باقات العائلة',active:'نشط',
+ speedTitle:'⚡ وتيرة تحدّي السّرعة',speedHint:'اختاروها حسب مستوى الطّفل في القراءة. الدّروس العاديّة بدون وقت.',speedSlow:'مبتدئ (وقت أكثر)',speedNormal:'متوسّط',speedFast:'سريع (وقت أقلّ)',
+ pinSet:'اختاروا رمزًا سرّيًّا من 4 أرقام',pinConfirm:'أعيدوا إدخال الرّمز نفسه',pinEnter:'أدخلوا رمز الأولياء',pinWrong:'رمز خاطئ',pinNoMatch:'الرّمزان غير متطابقين',pinForgot:'نسيتم الرّمز؟',pinChange:'🔑 تغيير رمز الأولياء',pinSaved:'تمّ حفظ الرّمز ✓',
+ profilesTitle:'👧👦 ملفّات الأطفال',addChild:'➕ إضافة طفل',switchChild:'🔄 تبديل الطّفل',editChild:'تعديل الملفّ',delChild:'حذف هذا الملفّ',delConfirm:'اضغطوا مرّة أخرى للحذف نهائيًّا',avatar:'الصّورة',
+ picLock:'🔒 قفل بالصّور',picLockOn:'مفعّل ✓ — يطلب 3 صور عند الدّخول',picLockOff:'غير مفعّل — الدّخول مباشر',setPic:'اختاروا 3 صور مع الطّفل',picAgain:'أعيدوا الصّور الثّلاث نفسها',picNoMatch:'الصّور غير متطابقة، أعيدوا من جديد.',picWrong:'صور خاطئة، حاولوا مرّة أخرى',picEnter:'اضغطوا على صوركم الثّلاث بالتّرتيب',picClear:'مسح',picRemove:'إزالة القفل',askParent:'اطلب من وليّك',childSaved:'تمّ الحفظ ✓',newChild:'طفل جديد'},
+fr:{who:'Qui utilise l\'application\u00a0?',offersBtn:'🛒 Nos offres',offersTitle:'Offres & tarifs',offersIntro:'Choisissez un niveau ou un pack et commandez le code par WhatsApp.',order:'Commander',thisApp:'Ce niveau',packsTitle:'Packs famille',active:'actif',
+ speedTitle:'⚡ Vitesse du défi',speedHint:'Réglez selon le niveau de lecture de l\'enfant. Les leçons normales ne sont pas chronométrées.',speedSlow:'Débutant (plus de temps)',speedNormal:'Moyen',speedFast:'Rapide (moins de temps)',
+ pinSet:'Choisissez un code secret à 4 chiffres',pinConfirm:'Saisissez le même code à nouveau',pinEnter:'Entrez le code parents',pinWrong:'Code incorrect',pinNoMatch:'Les deux codes ne correspondent pas',pinForgot:'Code oublié\u00a0?',pinChange:'🔑 Changer le code parents',pinSaved:'Code enregistré ✓',
+ profilesTitle:'👧👦 Profils enfants',addChild:'➕ Ajouter un enfant',switchChild:'🔄 Changer d\'enfant',editChild:'Modifier le profil',delChild:'Supprimer ce profil',delConfirm:'Appuyez encore pour supprimer définitivement',avatar:'Avatar',
+ picLock:'🔒 Verrou par images',picLockOn:'activé ✓ — 3 images demandées à l\'entrée',picLockOff:'désactivé — entrée directe',setPic:'Choisissez 3 images avec l\'enfant',picAgain:'Refaites la même suite de 3 images',picNoMatch:'Les images ne correspondent pas, recommencez.',picWrong:'Images incorrectes, réessayez',picEnter:'Appuyez sur vos 3 images dans l\'ordre',picClear:'Effacer',picRemove:'Retirer le verrou',askParent:'Demander à un parent',childSaved:'Enregistré ✓',newChild:'Nouvel enfant'}};
+Object.keys(TXT2).forEach(function(l){for(var k in TXT2[l])TXT[l][k]=TXT2[l][k]});
 function T(k){return TXT[S.lang][k]}
 function isFr(){return S.lang==='fr'}
 function sName(s){return isFr()?s.tf:s.t}
@@ -135,15 +166,16 @@ function home(){view='home';setCol('#2b3bd6','#e1e5ff');
  '<div class="subs">'+YEAR.subjects.map(function(s,i){var tot=s.L.length*3,got=subjStars(s);
   return '<button class="sub" data-s="'+i+'"><span class="ic" style="background:'+s.c+'">'+s.icon+'</span><span style="flex:1"><b>'+sName(s)+(owns(s.k)?'':'<span class="lock">'+T('trial')+'</span>')+'</b><small>'+s.L.length+' '+T('lessons')+' · '+got+' / '+tot+' ★</small><span class="bar"><i style="width:'+Math.round(got/tot*100)+'%"></i></span></span></button>'}).join('')+'</div>'+
  (S.gt>0?'<div class="foot"><button id="gm" class="gm">'+T('game')(S.gt)+'</button></div>':'')+
- '<div class="foot"><button id="bd">'+T('badgesBtn')+'</button><button id="pa">'+T('parents')+'</button></div></div>');
+ '<div class="foot"><button id="bd">'+T('badgesBtn')+'</button><button id="of">'+T('offersBtn')+'</button>'+(S.profiles.length>1?'<button id="sw">'+T('switchChild')+'</button>':'')+'<button id="pa">'+T('parents')+'</button></div></div>');
  document.querySelectorAll('.sub').forEach(function(b){b.onclick=function(){subject(+b.dataset.s)}});
  byId('pa').onclick=gate;byId('bd').onclick=badges;byId('chm').onclick=function(){chalIntro(mathIdx())};
+ byId('of').onclick=function(){offers('home')};if(byId('sw'))byId('sw').onclick=who;
  byId('lg').onclick=function(){S.lang=isFr()?'ar':'fr';save();applyLang();home()};
  if(byId('gm'))byId('gm').onclick=function(){game('home')}}
 
 function subject(i){view='subject';cur={s:i};var s=YEAR.subjects[i];setCol(s.c,s.c2);var own=owns(s.k);
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+sName(s)+'</h2><span class="pill">★ '+subjStars(s)+'</span></div>'+
- '<div class="tools"><button class="tool" id="tc"><b>'+T('chal')+'</b><small>'+T('chalD')(YEAR.chal)+(S.ch[s.k]||0)+'</small></button><button class="tool" id="te"><b>'+T('exams')+'</b><small>'+T('examsD')+'</small></button></div>'+
+ '<div class="tools"><button class="tool" id="tc"><b>'+T('chal')+'</b><small>'+T('chalD')(chalSecs())+(S.ch[s.k]||0)+'</small></button><button class="tool" id="te"><b>'+T('exams')+'</b><small>'+T('examsD')+'</small></button></div>'+
  '<div class="lessons">'+
  s.L.map(function(l,j){var off=!own&&j>=YEAR.free,b=S.best[s.k+j]||0;
   return '<button class="les'+(off?' off':'')+'" data-l="'+j+'"><span class="n">'+(off?'🔒':j+1)+'</span><span class="t" dir="'+(s.dir||'rtl')+'"><b>'+l.t+'</b><small>'+l.d+'</small></span><span class="st">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></button>'}).join('')+
@@ -193,17 +225,17 @@ function result(){view='result';var s=YEAR.subjects[Q.i],key=s.k+Q.j,st=Q.ok>=9?
 
 /* ---------- ⚡ تحدّي السّرعة ---------- */
 var C;
-function chalIntro(i){view='chalintro';cur={s:i};var s=YEAR.subjects[i];setCol(s.c,s.c2);
+function chalIntro(i){view='chalintro';cur={s:i};var s=YEAR.subjects[i];setCol(s.c,s.c2);var cs=chalSecs();
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('chal')+' · '+sName(s)+'</h2></div><div class="res" style="background:var(--c2)">'+mascot()+
- '<h1 style="font-size:30px">⚡ '+YEAR.chal+' '+T('secs')+'</h1><p style="margin:0 12px;font-size:19px">'+T('chalRules')(YEAR.chal)+'</p><p style="margin:0;font-weight:700">'+T('bestIs')+(S.ch[s.k]||0)+'</p>'+
+ '<h1 style="font-size:30px">⚡ '+cs+' '+T('secs')+'</h1><p style="margin:0 12px;font-size:19px">'+T('chalRules')(cs)+'</p><p style="margin:0;font-weight:700">'+T('bestIs')+(S.ch[s.k]||0)+'</p>'+
  '<div class="btns"><button class="p" id="go">'+T('chalGo')+'</button></div></div></div>');
  byId('bk').onclick=function(){subject(i)};byId('go').onclick=function(){chal(i)}}
-function chal(i){view='chal';var s=YEAR.subjects[i];C={i:i,end:Date.now()+YEAR.chal*1000,ok:0,n:0,pool:playable(s)};chalAsk()}
+function chal(i){view='chal';var s=YEAR.subjects[i],cs=chalSecs();C={i:i,secs:cs,end:Date.now()+cs*1000,ok:0,n:0,pool:playable(s)};chalAsk()}
 function chalAsk(){var s=YEAR.subjects[C.i],q=makeQs(C.i,C.pool,1)[0],left=Math.max(0,C.end-Date.now());
  $('<div class="scr"><div class="top"><button class="ib" id="bk">✕</button><h2>⚡ '+C.ok+'</h2><span class="pill" id="tl">'+Math.ceil(left/1000)+' '+T('secs')+'</span></div>'+
- '<div class="tbar"><i id="tb" style="width:'+(left/(YEAR.chal*10))+'%"></i></div>'+qBody(q)+'</div>');
+ '<div class="tbar"><i id="tb" style="width:'+(left/(C.secs*10))+'%"></i></div>'+qBody(q)+'</div>');
  byId('bk').onclick=function(){subject(C.i)};qT0=Date.now();
- TM=setInterval(function(){var l=C.end-Date.now();if(l<=0){chalEnd();return}byId('tl').textContent=Math.ceil(l/1000)+' '+T('secs');byId('tb').style.width=(l/(YEAR.chal*10))+'%';if(l<10000)byId('tb').style.background='var(--pink)'},200);
+ TM=setInterval(function(){var l=C.end-Date.now();if(l<=0){chalEnd();return}byId('tl').textContent=Math.ceil(l/1000)+' '+T('secs');byId('tb').style.width=(l/(C.secs*10))+'%';if(l<10000)byId('tb').style.background='var(--pink)'},200);
  var lock=false;
  document.querySelectorAll('.ch button').forEach(function(b){b.onclick=function(){if(lock)return;lock=true;var c=q.ch[+b.dataset.k],ok=c===q.a;C.n++;logAnswer(ok,s.k);
   if(ok){C.ok++;b.className+=' ok';tone([700,940],.12);setTimeout(function(){if(Date.now()<C.end)chalAsk();else chalEnd()},250)}
@@ -283,25 +315,103 @@ function badges(){view='badges';
  YEAR.subjects.map(function(s){return '<div class="card"><h3 style="color:'+s.c+'">'+sName(s)+'</h3>'+s.L.map(function(l,j){var b=S.best[s.k+j]||0;return '<div class="row"><span dir="'+(s.dir||'rtl')+'">'+l.t+'</span><span style="color:#e0a300">'+'★★★'.slice(0,b)+'<span style="opacity:.25">'+'★★★'.slice(b)+'</span></span></div>'}).join('')+'</div>'}).join('')+'</div>');
  byId('bk').onclick=home}
 
-/* بوّابة الأولياء : سؤال حساب بسيط لا يعرفه الطفل الصّغير */
-function gate(){view='gate';var a=R(6,9),b=R(6,9),ans=a*b,opts=shuf([ans,ans+a,ans-b,ans+1,ans-2,ans+10]).slice(0,5);if(opts.indexOf(ans)<0)opts[0]=ans;opts=shuf(opts.concat([ans+b])).slice(0,6);if(opts.indexOf(ans)<0)opts[R(0,5)]=ans;
- $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('parents')+'</h2></div><div class="card" style="margin-top:16px"><h3>'+T('parentsOnly')+'</h3><p class="small">'+T('gateQ')+'</p><div class="big">'+a+' × '+b+' = ?</div><div class="gate">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div></div></div>');
- byId('bk').onclick=home;
- document.querySelectorAll('.gate button').forEach(function(x){x.onclick=function(){if(+x.textContent===ans)parents();else{toast(T('wrongAns'));home()}}})}
+/* ---------- اختيار الطّفل وقفل الصّور ---------- */
+function start(){if(S.profiles.length>1){who();return}var p=S.profiles[S.active];if(p&&p.pic){picLogin(S.active);return}home()}
+function who(){view='who';setCol('#2b3bd6','#e1e5ff');
+ $('<div class="scr"><div class="hero">'+mascot()+'<div style="flex:1"><div class="brand">Najmi Kids</div><h1>'+T('who')+'</h1><p>'+yTitle()+'</p></div></div>'+
+ '<div class="who">'+S.profiles.map(function(p,i){return '<button data-i="'+i+'"><span class="av">'+(AVA[p.avatar]||AVA[0])+'</span><span>'+(esc(p.name)||'★')+(p.pic?' 🔒':'')+'</span></button>'}).join('')+'</div>'+
+ '<div class="foot"><button id="pa">'+T('parents')+'</button></div></div>');
+ document.querySelectorAll('.who button[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(S.profiles[i].pic)picLogin(i);else{loadLive(i);home()}}});
+ byId('pa').onclick=gate}
+function picGrid(title,hint,onDone,onBack,extraBtn){var seq=[];
+ function render(){var dots='';for(var k=0;k<3;k++)dots+='<i class="'+(k<seq.length?'f':'')+'">'+(k<seq.length?PICIMG[seq[k]]:'')+'</i>';
+  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+esc(title)+'</h2></div><div class="pad"><p class="small" style="text-align:center;margin:0 0 4px">'+esc(hint)+'</p><div class="pdots">'+dots+'</div><div class="pgrid">'+PICIMG.map(function(e,k){return '<button data-k="'+k+'">'+e+'</button>'}).join('')+'</div>'+(extraBtn||'')+'</div></div>');
+  byId('bk').onclick=onBack;
+  var cl=byId('clr');if(cl)cl.onclick=function(){seq=[];render()};
+  var ap=byId('ap');if(ap)ap.onclick=gate;
+  document.querySelectorAll('.pgrid button').forEach(function(b){b.onclick=function(){if(seq.length>=3)return;seq.push(+b.dataset.k);if(seq.length===3)setTimeout(function(){onDone(seq.slice(),render,function(){seq=[]})},180);else render()}})}
+ render()}
+function picLogin(i){view='piclogin';var p=S.profiles[i];setCol('#2b3bd6','#e1e5ff');
+ picGrid(esc(p.name)||T('parents'),T('picEnter'),function(seq,redraw,reset){if(seq.join(',')===(p.pic||[]).join(',')){loadLive(i);home()}else{toast(T('picWrong'));beep(0);reset();redraw()}},function(){S.profiles.length>1?who():start()},'<button class="link" id="ap">'+T('askParent')+'</button>')}
+function setPicFlow(i){view='setpic';
+ picGrid(T('setPic'),T('setPic'),function(s1){
+  picGrid(T('picAgain'),T('picAgain'),function(s2,redraw,reset){if(s1.join(',')===s2.join(',')){S.profiles[i].pic=s1;save();toast(T('childSaved'));editChild(i)}else{toast(T('picNoMatch'));reset();redraw()}},function(){editChild(i)},'<button class="link" id="clr">'+T('picClear')+'</button>')
+ },function(){editChild(i)},'<button class="link" id="clr">'+T('picClear')+'</button>')}
 
-function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');
+/* ---------- ملفّات الأطفال ---------- */
+function editChild(i){view='editchild';var isNew=(i<0),p=isNew?{name:'',avatar:0,pic:null}:S.profiles[i],selAv=p.avatar||0;
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+(isNew?T('addChild'):T('editChild'))+'</h2></div><div style="height:12px"></div>'+
+ '<div class="card"><h3>'+T('childName')+'</h3><input id="nm" style="direction:rtl;font-family:Hafs,Alegreya,Amiri,serif;letter-spacing:0;text-transform:none" maxlength="20" placeholder="'+T('namePh')+'" value="'+esc(p.name||'')+'"></div>'+
+ '<div class="card"><h3>'+T('avatar')+'</h3><div class="pgrid" id="avg">'+AVA.map(function(a,k){return '<button data-k="'+k+'" class="'+(k===selAv?'sel':'')+'">'+a+'</button>'}).join('')+'</div></div>'+
+ (isNew?'':'<div class="card"><h3>'+T('picLock')+'</h3><p class="small" style="margin:0 0 8px">'+(p.pic?T('picLockOn'):T('picLockOff'))+'</p><button class="btn y" id="sp">'+T('setPic')+'</button>'+(p.pic?'<button class="btn" id="rp" style="background:var(--soft)">'+T('picRemove')+'</button>':'')+'</div>')+
+ '<div class="card"><button class="btn" id="sv">'+T('saveB')+'</button>'+(!isNew&&S.profiles.length>1?'<button class="btn" id="del" style="background:var(--pink)">'+T('delChild')+'</button>':'')+'</div><div style="height:10px"></div></div>');
+ byId('bk').onclick=parents;
+ document.querySelectorAll('#avg button').forEach(function(b){b.onclick=function(){selAv=+b.dataset.k;document.querySelectorAll('#avg button').forEach(function(x){x.className=''});b.className='sel'}});
+ if(byId('sp'))byId('sp').onclick=function(){p.name=byId('nm').value.trim().slice(0,20);p.avatar=selAv;save();setPicFlow(i)};
+ if(byId('rp'))byId('rp').onclick=function(){S.profiles[i].pic=null;save();toast(T('childSaved'));editChild(i)};
+ byId('sv').onclick=function(){var nm=byId('nm').value.trim().slice(0,20);if(isNew){S.profiles.push({id:'p'+Date.now(),name:nm||T('newChild'),avatar:selAv,pic:null,data:{}});save();toast(T('childSaved'));parents()}else{p.name=nm;p.avatar=selAv;save();toast(T('childSaved'));parents()}};
+ var db=byId('del');if(db){var dc=false;db.onclick=function(){if(!dc){dc=true;db.textContent=T('delConfirm');return}delChild(i)}}}
+function delChild(i){S.profiles.splice(i,1);if(S.active>=S.profiles.length)S.active=S.profiles.length-1;if(S.active<0)S.active=0;loadLive(S.active);parents()}
+
+/* ---------- 🛒 العروض ---------- */
+function offers(from){view='offers';offersFrom=from||'home';setCol('#1fb58a','#d6f5ea');
+ var waMsgL=function(id){return isFr()?('Bonjour, je souhaite acheter Najmi Kids '+id+'. Code de mon téléphone : '+DEV):('السّلام عليكم، أريد شراء Najmi Kids '+id+'. رمز هاتفي: '+DEV)};
+ var waMsgP=function(name){return isFr()?('Bonjour, je souhaite le '+name+' (Najmi Kids). Code de mon téléphone : '+DEV):('السّلام عليكم، أريد '+name+' (Najmi Kids). رمز هاتفي: '+DEV)};
+ var order=function(txt){try{if(A.openUrl){A.openUrl('https://wa.me/'+SELLER_WA+'?text='+encodeURIComponent(txt));return}}catch(e){}toast(T('devCode')+DEV+' — '+SELLER_TEL)};
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('offersTitle')+'</h2></div><div style="height:12px"></div>'+
+ '<p class="small" style="padding:0 16px 8px;text-align:center">'+T('offersIntro')+'</p>'+
+ LEVELS.map(function(l){var here=l.id===YEAR.id;return '<div class="offer'+(here?' here':'')+'"><span class="ol"><b>'+(isFr()?l.fr:l.ar)+' ('+l.id+')'+(here?' <span class="tag">'+T('thisApp')+'</span>':'')+'</b><small class="small">'+T('fullPack')+'</small></span><span class="price">'+l.price+' '+CUR+'</span><button class="ob" data-id="'+l.id+'">'+T('order')+'</button></div>'}).join('')+
+ '<h3 style="margin:6px 16px 10px">'+T('packsTitle')+'</h3>'+
+ PACKS.map(function(p,i){return '<div class="offer"><span class="ol"><b>'+(isFr()?p.fr:p.ar)+'</b><small class="small">'+(isFr()?p.frS:p.arS)+'</small></span><button class="ob" data-p="'+i+'">'+T('order')+'</button></div>'}).join('')+
+ '<p class="small" style="padding:4px 16px 24px;text-align:center">'+T('devCode')+DEV+'</p></div>');
+ byId('bk').onclick=function(){offersFrom==='parents'?parents():home()};
+ document.querySelectorAll('.offer [data-id]').forEach(function(b){b.onclick=function(){order(waMsgL(b.dataset.id))}});
+ document.querySelectorAll('.offer [data-p]').forEach(function(b){var p=PACKS[+b.dataset.p];b.onclick=function(){order(waMsgP(isFr()?p.fr:p.ar))}})}
+
+/* ---------- بوّابة الأولياء : رمز PIN من 4 أرقام ---------- */
+function pinPad(title,hint,cb,opts){opts=opts||{};view='pin';var code='';
+ var dots='';for(var i=0;i<4;i++)dots+='<i></i>';
+ var keys='';[1,2,3,4,5,6,7,8,9].forEach(function(d){keys+='<button data-d="'+d+'">'+d+'</button>'});
+ keys+='<button class="kb" id="clr">⌫</button><button class="k0" data-d="0">0</button><button class="kb"></button>';
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+esc(title)+'</h2></div><div class="pad" style="flex:1"><p class="small" style="text-align:center">'+esc(hint||'')+'</p><div class="dots4">'+dots+'</div><div class="keypad">'+keys+'</div>'+(opts.forgot?'<button class="link" id="fg">'+T('pinForgot')+'</button>':'')+'</div></div>');
+ byId('bk').onclick=opts.back||start;
+ function upd(){var ds=document.querySelectorAll('.dots4 i');for(var i=0;i<4;i++)ds[i].className=(i<code.length?'f':'')}
+ function reset(){code='';upd()}
+ document.querySelectorAll('.keypad button[data-d]').forEach(function(b){b.onclick=function(){if(code.length>=4)return;code+=b.dataset.d;upd();if(code.length===4)setTimeout(function(){cb(code,reset)},140)}});
+ byId('clr').onclick=function(){if(code.length)code=code.slice(0,-1);upd()};
+ if(opts.forgot&&byId('fg'))byId('fg').onclick=mathGate}
+function gate(){if(!S.pin)pinSetup(start);else pinPad(T('parents'),T('pinEnter'),function(code,reset){if(code===S.pin)parents();else{toast(T('pinWrong'));beep(0);reset()}},{forgot:true,back:start})}
+function pinSetup(back){pinPad(T('pinChange'),T('pinSet'),function(c1){pinPad(T('pinChange'),T('pinConfirm'),function(c2,reset){if(c1===c2){S.pin=c1;save();toast(T('pinSaved'));parents()}else{toast(T('pinNoMatch'));reset()}},{back:gate})},{back:back||parents})}
+function mathGate(){view='gate';var a=R(6,9),b=R(6,9),ans=a*b,opts=shuf([ans,ans+a,ans-b,ans+1,ans-2,ans+10,ans+b]).slice(0,6);if(opts.indexOf(ans)<0)opts[R(0,5)]=ans;
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('parents')+'</h2></div><div class="card" style="margin-top:16px"><h3>'+T('parentsOnly')+'</h3><p class="small">'+T('gateQ')+'</p><div class="big">'+a+' × '+b+' = ?</div><div class="gate">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div></div></div>');
+ byId('bk').onclick=start;
+ document.querySelectorAll('.gate button').forEach(function(x){x.onclick=function(){if(+x.textContent===ans)parents();else{toast(T('wrongAns'));start()}}})}
+
+function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');var sp=S.speed||'slow';
+ var ver=(A&&A.appVersion&&A.appVersion())||window.APPV||'1.8';
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('parents')+'</h2><button class="lg" id="lg" style="margin:0">'+T('lang')+'</button></div><div style="height:14px"></div>'+
- '<div class="card"><button class="btn" id="st" style="margin:0;background:var(--green)">'+T('statsBtn')+'</button></div>'+
- '<div class="card"><h3>'+T('childName')+'</h3><input id="nm" style="direction:rtl;font-family:Hafs,Alegreya,Amiri,serif;letter-spacing:0;text-transform:none" maxlength="20" placeholder="'+T('namePh')+'" value="'+esc(S.name||'')+'"><button class="btn" id="svn">'+T('saveB')+'</button></div>'+
+ '<div class="card"><button class="btn y" id="of" style="margin:0">'+T('offersBtn')+'</button><button class="btn" id="st" style="background:var(--green)">'+T('statsBtn')+'</button></div>'+
+ /* ملفّات الأطفال */
+ '<div class="card"><h3>'+T('profilesTitle')+'</h3><div class="plist">'+S.profiles.map(function(p,i){return '<div class="row"><span>'+(AVA[p.avatar]||AVA[0])+' '+(esc(p.name)||'★')+(i===S.active?' <span class="tag">'+T('active')+'</span>':'')+(p.pic?' 🔒':'')+'</span><button class="ib" data-e="'+i+'" style="background:var(--c2);color:var(--c);width:40px;height:40px;font-size:18px">✎</button></div>'}).join('')+'</div>'+
+ '<button class="btn" id="add">'+T('addChild')+'</button>'+(S.profiles.length>1?'<button class="btn y" id="sw">'+T('switchChild')+'</button>':'')+'</div>'+
+ /* وتيرة التّحدّي */
+ '<div class="card"><h3>'+T('speedTitle')+'</h3><p class="small" style="margin:0 0 8px">'+T('speedHint')+'</p><div class="seg">'+
+  [['slow',T('speedSlow')],['normal',T('speedNormal')],['fast',T('speedFast')]].map(function(o){return '<button data-sp="'+o[0]+'" class="'+(sp===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
+ /* رمز الأولياء */
+ '<div class="card"><button class="btn" id="pin" style="margin:0;background:var(--soft)">'+T('pinChange')+'</button></div>'+
+ /* التّفعيل */
  '<div class="card"><h3>'+T('activ')+'</h3><p class="small" style="margin:0 0 6px">'+T('activTxt')+'</p><div class="code" id="dv">'+DEV+'</div>'+
  '<button class="btn y" id="sh">'+T('sendWa')+'</button>'+
  '<div style="margin-top:14px"><input id="cd" placeholder="'+T('codePh')+'" autocomplete="off" autocapitalize="off" spellcheck="false" style="direction:ltr;font-family:Alegreya,monospace;letter-spacing:0"><button class="btn" id="ok">'+T('activate')+'</button></div></div>'+
  '<div class="card"><h3>'+T('activated')+'</h3>'+(S.codes[YEAR.id+'-ALL']?'<div class="row"><span>'+T('fullPack')+' — '+yTitle()+'</span><span class="ok-t">'+T('on')+'</span></div>':'')+
  YEAR.subjects.map(function(s){return '<div class="row"><span>'+sName(s)+'</span>'+(owns(s.k)?'<span class="ok-t">'+T('on')+'</span>':'<span class="no-t">'+T('off')+'</span>')+'</div>'}).join('')+'</div>'+
- '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+(window.APPV||'1.7')+'</p></div>');
- byId('bk').onclick=home;byId('st').onclick=stats;
+ '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+ver+'</p></div>');
+ byId('bk').onclick=home;byId('st').onclick=stats;byId('of').onclick=function(){offers('parents')};
  byId('lg').onclick=function(){S.lang=isFr()?'ar':'fr';save();applyLang();parents()};
- byId('svn').onclick=function(){S.name=byId('nm').value.trim().slice(0,20);save();toast(T('saved'))};
+ document.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){editChild(+b.dataset.e)}});
+ byId('add').onclick=function(){editChild(-1)};if(byId('sw'))byId('sw').onclick=who;
+ document.querySelectorAll('[data-sp]').forEach(function(b){b.onclick=function(){S.speed=b.dataset.sp;save();document.querySelectorAll('[data-sp]').forEach(function(x){x.className=''});b.className='on'}});
+ byId('pin').onclick=function(){pinSetup(parents)};
  byId('sh').onclick=function(){var t=T('waMsg')(YEAR.id,DEV);try{if(A.openUrl){A.openUrl('https://wa.me/'+SELLER_WA+'?text='+encodeURIComponent(t));return}}catch(e){}toast(T('devCode')+DEV+' — '+SELLER_TEL)};
  var cd=byId('cd'),okb=byId('ok');
  okb.onclick=function(){if(okb.disabled)return;okb.disabled=true;
@@ -330,13 +440,16 @@ function stats(){view='stats';var q=0,ok=0,t=0,days=0;Object.keys(S.log).forEach
  byId('bk').onclick=parents}
 
 /* زرّ الرّجوع في أندرويد */
-window.appBack=function(){if(view==='home'){if(Date.now()-(window._bk||0)<2000)return 'exit';window._bk=Date.now();toast(T('exitApp'));return 'stay'}
+window.appBack=function(){if(view==='home'||view==='who'||view==='piclogin'){if(Date.now()-(window._bk||0)<2000)return 'exit';window._bk=Date.now();toast(T('exitApp'));return 'stay'}
  if(view==='quiz'||view==='result'){subject(Q.i);return 'stay'}
  if(['chalintro','chal','chalres','exams'].indexOf(view)>=0&&cur){subject(cur.s);return 'stay'}
  if(['examintro','exam','examres'].indexOf(view)>=0&&cur){exams(cur.s);return 'stay'}
  if(view==='game'||view==='gameres'){gameLeave();return 'stay'}
  if(view==='stats'){parents();return 'stay'}
+ if(view==='offers'){offersFrom==='parents'?parents():home();return 'stay'}
+ if(view==='editchild'||view==='setpic'){parents();return 'stay'}
+ if(view==='gate'||view==='pin'){start();return 'stay'}
  home();return 'stay'};
 window.NAJMI={dev:function(){return DEV}};
-home();
+start();
 })();

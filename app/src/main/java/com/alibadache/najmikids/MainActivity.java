@@ -91,6 +91,13 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** اسم النّسخة المثبّتة فعلًا (يُعرض في ركن الأولياء) */
+        @JavascriptInterface
+        public String appVersion() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
+            catch (Exception e) { return ""; }
+        }
+
         /** يتحقّق من رخصة موقّعة بالمفتاح الخاصّ (الموجود وحده في صفحة الرّموز).
          * التّطبيق يحمل المفتاح العموميّ فقط: لا يمكن توليد رمز انطلاقًا من ملفّ APK.
          * الرّسالة الموقّعة: dev + "|" + licId (مثل "ABCD-EFGH|3AP-ALL").
