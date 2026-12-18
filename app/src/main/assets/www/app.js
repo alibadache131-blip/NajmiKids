@@ -25,8 +25,11 @@ var PICIMG=['🌸','🎈','🏰','🚲','⭐','🍎','🐱','⚽','🌙','🚗',
 var CUR='DA';
 var LEVELS=[{id:'1AP',ar:'السّنة الأولى',fr:'1re année',price:1500},{id:'2AP',ar:'السّنة الثّانية',fr:'2e année',price:1500},{id:'3AP',ar:'السّنة الثّالثة',fr:'3e année',price:2900},{id:'4AP',ar:'السّنة الرّابعة',fr:'4e année',price:3900},{id:'5AP',ar:'السّنة الخامسة',fr:'5e année',price:4500}];
 var PACKS=[{ar:'باقة سنتين (حسب اختياركم)',fr:'Pack 2 niveaux au choix',arS:'تخفيض 15٪',frS:'\u2212 15\u00a0%'},{ar:'باقة 3 سنوات فأكثر',fr:'Pack 3 niveaux et +',arS:'تخفيض 20٪',frS:'\u2212 20\u00a0%'},{ar:'كامل المرحلة الابتدائيّة (5 سنوات)',fr:'Toute la primaire (1→5\u00a0AP)',arS:'تخفيض 30٪',frS:'\u2212 30\u00a0%'}];
+var _M=['M','الرّياضيّات','Mathématiques'],_A=['A','اللّغة العربيّة','Langue arabe'],_I=['I','التّربية الإسلاميّة','Éducation islamique'],_F=['F','اللّغة الفرنسيّة','Français'],_E=['E','اللّغة الإنجليزيّة','Anglais'],_S3=['S','التّربية العلميّة والمدنيّة','Sciences et éduc. civique'],_S=['S','التّربية العلميّة','Sciences'],_H=['H','التّاريخ والجغرافيا والتّربية المدنيّة','Histoire-géo et éduc. civique'];
+var SUBS={'1AP':[_M,_A,_I],'2AP':[_M,_A,_I],'3AP':[_M,_A,_I,_F,_E,_S3],'4AP':[_M,_A,_I,_F,_E,_H,_S],'5AP':[_M,_A,_I,_F,_E,_H,_S]};
 function chalSecs(){return Math.round(YEAR.chal*({slow:1.6,normal:1,fast:.75}[S.speed]||1.6))}
 var offersFrom='home';
+function waOrder(txt){try{if(A.openUrl){A.openUrl('https://wa.me/'+SELLER_WA+'?text='+encodeURIComponent(txt));return}}catch(e){}toast(T('devCode')+DEV+' — '+SELLER_TEL)}
 var A=window.Android||{};
 var TM=null,RAF=null;
 function stopTimers(){if(TM){clearInterval(TM);TM=null}if(RAF){cancelAnimationFrame(RAF);RAF=null}}
@@ -79,12 +82,12 @@ fr:{hello:'Salut champion\u00a0!',helloN:function(n){return 'Salut '+n+'\u00a0!'
  g9:'Excellent',g7:'Très bien',g5:'Passable',g0:'À revoir',lastG:'Dernière note : ',
  gameT:'Jeu détente',pop:'Éclate les bulles !',memo:'Jeu de mémoire',popped:'Bulles : ',pairs:'Paires : ',gameEnd:'Fin de la pause, retour aux leçons ! 🌟',gameWin:'Bravo ! Toutes les paires trouvées 🎉',back:'Retour'}};
 var TXT2={
-ar:{who:'من يستعمل التّطبيق؟',offersBtn:'🛒 عروضنا',offersTitle:'العروض والأسعار',offersIntro:'اختاروا السّنة أو الباقة واطلبوا رمز التّفعيل عبر واتساب.',order:'اطلب عبر واتساب',thisApp:'هذه السّنة',packsTitle:'باقات العائلة',active:'نشط',
+ar:{who:'من يستعمل التّطبيق؟',offersBtn:'🛒 عروضنا',offersTitle:'العروض والأسعار',offersIntro:'اختاروا السّنة أو الباقة واطلبوا رمز التّفعيل عبر واتساب.',order:'اطلب عبر واتساب',choose:'اختيار',packFull:'الحزمة الكاملة (كلّ الموادّ)',orMatiere:'أو مادّة واحدة:',matNote:'سعر المادّة الواحدة: بالاتّصال عبر واتساب.',thisApp:'هذه السّنة',packsTitle:'باقات العائلة',active:'نشط',
  speedTitle:'⚡ وتيرة تحدّي السّرعة',speedHint:'اختاروها حسب مستوى الطّفل في القراءة. الدّروس العاديّة بدون وقت.',speedSlow:'مبتدئ (وقت أكثر)',speedNormal:'متوسّط',speedFast:'سريع (وقت أقلّ)',
  pinSet:'اختاروا رمزًا سرّيًّا من 4 أرقام',pinConfirm:'أعيدوا إدخال الرّمز نفسه',pinEnter:'أدخلوا رمز الأولياء',pinWrong:'رمز خاطئ',pinNoMatch:'الرّمزان غير متطابقين',pinForgot:'نسيتم الرّمز؟',pinChange:'🔑 تغيير رمز الأولياء',pinSaved:'تمّ حفظ الرّمز ✓',
  profilesTitle:'👧👦 ملفّات الأطفال',addChild:'➕ إضافة طفل',switchChild:'🔄 تبديل الطّفل',editChild:'تعديل الملفّ',delChild:'حذف هذا الملفّ',delConfirm:'اضغطوا مرّة أخرى للحذف نهائيًّا',avatar:'الصّورة',
  picLock:'🔒 قفل بالصّور',picLockOn:'مفعّل ✓ — يطلب 3 صور عند الدّخول',picLockOff:'غير مفعّل — الدّخول مباشر',setPic:'اختاروا 3 صور مع الطّفل',picAgain:'أعيدوا الصّور الثّلاث نفسها',picNoMatch:'الصّور غير متطابقة، أعيدوا من جديد.',picWrong:'صور خاطئة، حاولوا مرّة أخرى',picEnter:'اضغطوا على صوركم الثّلاث بالتّرتيب',picClear:'مسح',picRemove:'إزالة القفل',askParent:'اطلب من وليّك',childSaved:'تمّ الحفظ ✓',newChild:'طفل جديد'},
-fr:{who:'Qui utilise l\'application\u00a0?',offersBtn:'🛒 Nos offres',offersTitle:'Offres & tarifs',offersIntro:'Choisissez un niveau ou un pack et commandez le code par WhatsApp.',order:'Commander',thisApp:'Ce niveau',packsTitle:'Packs famille',active:'actif',
+fr:{who:'Qui utilise l\'application\u00a0?',offersBtn:'🛒 Nos offres',offersTitle:'Offres & tarifs',offersIntro:'Choisissez un niveau ou un pack et commandez le code par WhatsApp.',order:'Commander',choose:'Choisir',packFull:'Pack complet (toutes les matières)',orMatiere:'ou une seule matière :',matNote:'Prix d\'une matière seule : à demander par WhatsApp.',thisApp:'Ce niveau',packsTitle:'Packs famille',active:'actif',
  speedTitle:'⚡ Vitesse du défi',speedHint:'Réglez selon le niveau de lecture de l\'enfant. Les leçons normales ne sont pas chronométrées.',speedSlow:'Débutant (plus de temps)',speedNormal:'Moyen',speedFast:'Rapide (moins de temps)',
  pinSet:'Choisissez un code secret à 4 chiffres',pinConfirm:'Saisissez le même code à nouveau',pinEnter:'Entrez le code parents',pinWrong:'Code incorrect',pinNoMatch:'Les deux codes ne correspondent pas',pinForgot:'Code oublié\u00a0?',pinChange:'🔑 Changer le code parents',pinSaved:'Code enregistré ✓',
  profilesTitle:'👧👦 Profils enfants',addChild:'➕ Ajouter un enfant',switchChild:'🔄 Changer d\'enfant',editChild:'Modifier le profil',delChild:'Supprimer ce profil',delConfirm:'Appuyez encore pour supprimer définitivement',avatar:'Avatar',
@@ -355,18 +358,28 @@ function delChild(i){S.profiles.splice(i,1);if(S.active>=S.profiles.length)S.act
 
 /* ---------- 🛒 العروض ---------- */
 function offers(from){view='offers';offersFrom=from||'home';setCol('#1fb58a','#d6f5ea');
- var waMsgL=function(id){return isFr()?('Bonjour, je souhaite acheter Najmi Kids '+id+'. Code de mon téléphone : '+DEV):('السّلام عليكم، أريد شراء Najmi Kids '+id+'. رمز هاتفي: '+DEV)};
  var waMsgP=function(name){return isFr()?('Bonjour, je souhaite le '+name+' (Najmi Kids). Code de mon téléphone : '+DEV):('السّلام عليكم، أريد '+name+' (Najmi Kids). رمز هاتفي: '+DEV)};
- var order=function(txt){try{if(A.openUrl){A.openUrl('https://wa.me/'+SELLER_WA+'?text='+encodeURIComponent(txt));return}}catch(e){}toast(T('devCode')+DEV+' — '+SELLER_TEL)};
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('offersTitle')+'</h2></div><div style="height:12px"></div>'+
  '<p class="small" style="padding:0 16px 8px;text-align:center">'+T('offersIntro')+'</p>'+
- LEVELS.map(function(l){var here=l.id===YEAR.id;return '<div class="offer'+(here?' here':'')+'"><span class="ol"><b>'+(isFr()?l.fr:l.ar)+' ('+l.id+')'+(here?' <span class="tag">'+T('thisApp')+'</span>':'')+'</b><small class="small">'+T('fullPack')+'</small></span><span class="price">'+l.price+' '+CUR+'</span><button class="ob" data-id="'+l.id+'">'+T('order')+'</button></div>'}).join('')+
+ LEVELS.map(function(l){var here=l.id===YEAR.id;return '<div class="offer'+(here?' here':'')+'"><span class="ol"><b>'+(isFr()?l.fr:l.ar)+' ('+l.id+')'+(here?' <span class="tag">'+T('thisApp')+'</span>':'')+'</b><small class="small">'+T('fullPack')+' · '+l.price+' '+CUR+'</small></span><button class="ob" data-id="'+l.id+'">'+T('choose')+'</button></div>'}).join('')+
  '<h3 style="margin:6px 16px 10px">'+T('packsTitle')+'</h3>'+
  PACKS.map(function(p,i){return '<div class="offer"><span class="ol"><b>'+(isFr()?p.fr:p.ar)+'</b><small class="small">'+(isFr()?p.frS:p.arS)+'</small></span><button class="ob" data-p="'+i+'">'+T('order')+'</button></div>'}).join('')+
  '<p class="small" style="padding:4px 16px 24px;text-align:center">'+T('devCode')+DEV+'</p></div>');
  byId('bk').onclick=function(){offersFrom==='parents'?parents():home()};
- document.querySelectorAll('.offer [data-id]').forEach(function(b){b.onclick=function(){order(waMsgL(b.dataset.id))}});
- document.querySelectorAll('.offer [data-p]').forEach(function(b){var p=PACKS[+b.dataset.p];b.onclick=function(){order(waMsgP(isFr()?p.fr:p.ar))}})}
+ document.querySelectorAll('.offer [data-id]').forEach(function(b){b.onclick=function(){offerLevel(b.dataset.id)}});
+ document.querySelectorAll('.offer [data-p]').forEach(function(b){var p=PACKS[+b.dataset.p];b.onclick=function(){waOrder(waMsgP(isFr()?p.fr:p.ar))}})}
+function offerLevel(id){view='offerlvl';var L=null;LEVELS.forEach(function(x){if(x.id===id)L=x});var subs=SUBS[id]||[],nm=isFr()?L.fr:L.ar;setCol('#1fb58a','#d6f5ea');
+ var waPack=isFr()?('Bonjour, je souhaite le PACK COMPLET de Najmi Kids '+id+' ('+nm+'). Code de mon téléphone : '+DEV):('السّلام عليكم، أريد الحزمة الكاملة Najmi Kids '+id+' ('+nm+'). رمز هاتفي: '+DEV);
+ var waSub=function(s){var sn=isFr()?s[2]:s[1];return isFr()?('Bonjour, je souhaite la matière « '+sn+' » de Najmi Kids '+id+'. Code de mon téléphone : '+DEV):('السّلام عليكم، أريد مادّة «'+sn+'» من Najmi Kids '+id+'. رمز هاتفي: '+DEV)};
+ $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+nm+' ('+id+')</h2></div><div style="height:12px"></div>'+
+ '<div class="offer here"><span class="ol"><b>'+T('packFull')+'</b><small class="small">'+T('fullPack')+'</small></span><span class="price">'+L.price+' '+CUR+'</span><button class="ob" id="opk">'+T('order')+'</button></div>'+
+ '<h3 style="margin:6px 16px 10px">'+T('orMatiere')+'</h3>'+
+ subs.map(function(s,i){return '<div class="offer"><span class="ol"><b>'+(isFr()?s[2]:s[1])+'</b></span><button class="ob" data-si="'+i+'">'+T('order')+'</button></div>'}).join('')+
+ '<p class="small" style="padding:2px 16px 6px;text-align:center">'+T('matNote')+'</p>'+
+ '<p class="small" style="padding:0 16px 24px;text-align:center">'+T('devCode')+DEV+'</p></div>');
+ byId('bk').onclick=function(){offers(offersFrom)};
+ byId('opk').onclick=function(){waOrder(waPack)};
+ document.querySelectorAll('.offer [data-si]').forEach(function(b){b.onclick=function(){waOrder(waSub(subs[+b.dataset.si]))}})}
 
 /* ---------- بوّابة الأولياء : رمز PIN من 4 أرقام ---------- */
 function pinPad(title,hint,cb,opts){opts=opts||{};view='pin';var code='';
@@ -388,7 +401,7 @@ function mathGate(){view='gate';var a=R(6,9),b=R(6,9),ans=a*b,opts=shuf([ans,ans
  document.querySelectorAll('.gate button').forEach(function(x){x.onclick=function(){if(+x.textContent===ans)parents();else{toast(T('wrongAns'));start()}}})}
 
 function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');var sp=S.speed||'slow';
- var ver=(A&&A.appVersion&&A.appVersion())||window.APPV||'1.8';
+ var ver=(A&&A.appVersion&&A.appVersion())||window.APPV||'1.9';
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('parents')+'</h2><button class="lg" id="lg" style="margin:0">'+T('lang')+'</button></div><div style="height:14px"></div>'+
  '<div class="card"><button class="btn y" id="of" style="margin:0">'+T('offersBtn')+'</button><button class="btn" id="st" style="background:var(--green)">'+T('statsBtn')+'</button></div>'+
  /* ملفّات الأطفال */
@@ -446,6 +459,7 @@ window.appBack=function(){if(view==='home'||view==='who'||view==='piclogin'){if(
  if(['examintro','exam','examres'].indexOf(view)>=0&&cur){exams(cur.s);return 'stay'}
  if(view==='game'||view==='gameres'){gameLeave();return 'stay'}
  if(view==='stats'){parents();return 'stay'}
+ if(view==='offerlvl'){offers(offersFrom);return 'stay'}
  if(view==='offers'){offersFrom==='parents'?parents():home();return 'stay'}
  if(view==='editchild'||view==='setpic'){parents();return 'stay'}
  if(view==='gate'||view==='pin'){start();return 'stay'}
