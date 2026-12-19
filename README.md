@@ -2,8 +2,8 @@
 
 Applications Android éducatives pour le primaire, selon le programme officiel algérien.
 
-- **1AP** (1re année) : mathématiques (14 leçons), langue arabe (10), éducation islamique (9).
-- **2AP** (2e année) : mathématiques (14 leçons), langue arabe (12), éducation islamique (13).
+- Leçons de maths, arabe et éducation islamique classées selon les **المخططات السنوية الوزارية** (1AP, 3AP, 4AP, 5AP : édition 2024-2025), avec les examens calés sur les vrais trimestres.
+- **1AP** : maths (25 leçons), arabe (19), islamique (16). **2AP** : 17, 16, 18. **3AP** : 21, 21, 19. **4AP** : 24, 19, 17. **5AP** : 25, 18, 15.
 - Coran en lecture **Warsh** (texte et police du Complexe du Roi Fahd, KFGQPC).
 - Défis de rapidité chronométrés, modèles d'examen par trimestre avec chrono et correction, statistiques pour les parents, jeu détente toutes les 5 bonnes réponses, interface arabe ou française.
 - Exercices générés à chaque séance, étoiles, badges, coin des parents.

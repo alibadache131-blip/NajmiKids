@@ -21,6 +21,9 @@ function loadLive(i){S.active=i;var p=S.profiles[i],d=p.data||{};S.name=p.name||
 /* ترحيل: عند أوّل تشغيل بعد التّحديث، نحوّل التّقدّم القديم إلى ملفّ طفل أوّل */
 if(!S.profiles||!S.profiles.length){S.profiles=[{id:'p'+Date.now(),name:S.name||'',avatar:0,pic:null,data:{}}];S.active=0;var d0=S.profiles[0].data;LIVE.forEach(function(k){d0[k]=S[k]})}
 if(S.active==null||S.active>=S.profiles.length)S.active=0;
+/* ترحيل المحتوى (2.5) : رُتّبت الدّروس حسب المخطّطات الوزاريّة، فننقل نجوم كلّ طفل من الرّقم القديم (o) إلى الجديد */
+if((S.cv||1)<2){S.profiles.forEach(function(p){var d=p.data||(p.data={}),b=d.best||{},n={};
+ YEAR.subjects.forEach(function(s){var re=s.L.some(function(l){return l.f});s.L.forEach(function(l,j){var o=re?l.o:j;if(o!=null&&b[s.k+o]!=null)n[s.k+j]=b[s.k+o]})});d.best=n});S.cv=2}
 function save(){try{snapshot();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 loadLive(S.active);
 /* صور الأفاتار وصور قفل الأطفال */
@@ -162,7 +165,8 @@ function bName(b){return isFr()?b[2]:b[1]}
 function subjStars(s){var n=0;s.L.forEach(function(l,i){n+=S.best[s.k+i]||0});return n}
 function setCol(c,c2){document.documentElement.style.setProperty('--c',c);document.documentElement.style.setProperty('--c2',c2)}
 function playable(s){var own=owns(s.k);return s.L.map(function(l,j){return j}).filter(function(j){return own||j<YEAR.free})}
-function qSig(q){return (q.ask||'')+'|'+(q.big||'')+'|'+(q.bigAr||'')+'|'+(q.pic||'')+'|'+(q.qv||'')+'|'+(q.a||'')}
+function hs(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h}
+function qSig(q){return (q.svg?hs(q.svg):'')+'|'+(q.ask||'')+'|'+(q.big||'')+'|'+(q.bigAr||'')+'|'+(q.pic||'')+'|'+(q.qv||'')+'|'+(q.a||'')}
 function makeQs(i,lessons,n){var s=YEAR.subjects[i],qs=[],seen={};
  var rk='rq_'+s.k,useR=(n>=5),recent={};
  if(useR){S[rk]=S[rk]||[];S[rk].forEach(function(k){recent[k]=1})}
@@ -227,7 +231,7 @@ function ask(){var s=YEAR.subjects[Q.i],q=Q.qs[Q.n];
   else{b.className+=' no';b.disabled=true;beep(0);if(!tried){tried=true;Q.res[Q.n]=0;logAnswer(0,s.k);save()}fb.className='fb no';fb.textContent=T('retry')}}})}
 function next(){Q.n++;if(Q.n<Q.qs.length)ask();else result()}
 function earnGames(){var got=false;while(S.gc>=5){S.gc-=5;if(S.gt<3){S.gt++;got=true}}return got}
-function result(){view='result';var s=YEAR.subjects[Q.i],key=s.k+Q.j,st=Q.ok>=9?3:Q.ok>=7?2:Q.ok>=5?1:0;
+function result(){view='result';var s=YEAR.subjects[Q.i],key=s.k+Q.j,rt=Q.ok/(Q.qs.length||1),st=rt>=.9?3:rt>=.7?2:rt>=.5?1:0;
  if(st>(S.best[key]||0))S.best[key]=st;
  var nb=null;BADGES.forEach(function(b){if(S.stars>=b[0]&&S.badges.indexOf(b[1])<0){S.badges.push(b[1]);nb=b}});var gg=earnGames();save();
  var msg=st===3?T('r3'):st===2?T('r2'):st===1?T('r1'):T('r0');
@@ -264,7 +268,8 @@ function chalEnd(){view='chalres';var s=YEAR.subjects[C.i],rec=C.ok>(S.ch[s.k]||
  beep(1);byId('ag').onclick=function(){chal(C.i)};byId('hm').onclick=function(){subject(C.i)}}
 
 /* ---------- 📝 نماذج الاختبارات ---------- */
-function trimLessons(s,t){var n=s.L.length,a=Math.floor(n*t/3),b=Math.floor(n*(t+1)/3),r=[];for(var j=a;j<b;j++)r.push(j);return r}
+function trimLessons(s,t){var fs=[];s.L.forEach(function(l,j){if(l.f===t+1)fs.push(j)});if(fs.length)return fs;
+ var n=s.L.length,a=Math.floor(n*t/3),b=Math.floor(n*(t+1)/3),r=[];for(var j=a;j<b;j++)r.push(j);return r}
 function examOpen(s,t){return owns(s.k)||t===0}
 function gradeTxt(g){return g>=9?T('g9'):g>=7?T('g7'):g>=5?T('g5'):T('g0')}
 var E;
@@ -424,7 +429,7 @@ function mathGate(){view='gate';var a=R(6,9),b=R(6,9),ans=a*b,opts=shuf([ans,ans
  document.querySelectorAll('.gate button').forEach(function(x){x.onclick=function(){if(+x.textContent===ans)parents();else{toast(T('wrongAns'));start()}}})}
 
 function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');var sp=S.speed||'slow';
- var ver=(A&&A.appVersion&&A.appVersion())||window.APPV||'2.4';
+ var ver=(A&&A.appVersion&&A.appVersion())||window.APPV||'2.5';
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('parents')+'</h2><button class="lg" id="lg" style="margin:0">'+T('lang')+'</button></div><div style="height:14px"></div>'+
  '<div class="card"><button class="btn y" id="of" style="margin:0">'+T('offersBtn')+'</button><button class="btn" id="st" style="background:var(--green)">'+T('statsBtn')+'</button></div>'+
  /* ملفّات الأطفال */

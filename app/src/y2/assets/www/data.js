@@ -196,7 +196,9 @@ var ISLAMIC=[
  {t:'الوضوء',d:'أتوضّأ كما علّمنا الرّسول ﷺ',g:function(){return isBank(IS_BANK.wudu)}},
  {t:'الصّلاة',d:'الصّلوات الخمس وعدد الرّكعات',g:function(){return isBank(IS_BANK.salat)}},
  {t:'الأنبياء والرّسل',d:'قصص الأنبياء وسيرة النّبيّ ﷺ',g:function(){return isBank(IS_BANK.anbiya)}},
- {t:'الآداب الإسلاميّة',d:'الأكل والسّلام وبرّ الوالدين',g:function(){return isBank(IS_BANK.adab)}}
+ {t:'الآداب الإسلاميّة',d:'الأكل والسّلام وبرّ الوالدين',g:function(){return isBank(IS_BANK.adab)}},
+ {t:'سورة قريش',d:'نحفظ ونكمل',g:suraGen('قريش')},
+ {t:'سورة الفيل',d:'نحفظ ونكمل',g:suraGen('الفيل')}
 ];
 
 var YEAR={id:'2AP',title:'السّنة الثّانية ابتدائي',titleF:'2e année primaire',chal:60,exam:{n:10,min:10},free:2,
