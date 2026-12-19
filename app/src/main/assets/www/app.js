@@ -162,8 +162,15 @@ function bName(b){return isFr()?b[2]:b[1]}
 function subjStars(s){var n=0;s.L.forEach(function(l,i){n+=S.best[s.k+i]||0});return n}
 function setCol(c,c2){document.documentElement.style.setProperty('--c',c);document.documentElement.style.setProperty('--c2',c2)}
 function playable(s){var own=owns(s.k);return s.L.map(function(l,j){return j}).filter(function(j){return own||j<YEAR.free})}
+function qSig(q){return (q.ask||'')+'|'+(q.big||'')+'|'+(q.bigAr||'')+'|'+(q.pic||'')+'|'+(q.qv||'')+'|'+(q.a||'')}
 function makeQs(i,lessons,n){var s=YEAR.subjects[i],qs=[],seen={};
- for(var t=0;qs.length<n&&t<n*30;t++){var j=pick(lessons),q=s.L[j].g(),k=(q.ask||'')+(q.big||'')+(q.bigAr||'')+(q.pic||'')+(q.qv||'')+q.a;if(seen[k]&&t<n*20)continue;seen[k]=1;q.lj=j;if(s.dir)q.dir=s.dir;qs.push(q)}
+ var rk='rq_'+s.k,useR=(n>=5),recent={};
+ if(useR){S[rk]=S[rk]||[];S[rk].forEach(function(k){recent[k]=1})}
+ for(var t=0;qs.length<n&&t<n*40;t++){var j=pick(lessons),q=s.L[j].g(),k=qSig(q);
+  if(seen[k])continue;                      /* jamais de doublon exact dans la série */
+  if(useR&&recent[k]&&t<n*25)continue;       /* éviter les questions vues récemment */
+  seen[k]=1;q.lj=j;if(s.dir)q.dir=s.dir;qs.push(q)}
+ if(useR){var ks=qs.map(qSig).concat(S[rk]);S[rk]=ks.filter(function(x,idx){return ks.indexOf(x)===idx}).slice(0,80);save()}
  return qs}
 function mathIdx(){for(var i=0;i<YEAR.subjects.length;i++)if(YEAR.subjects[i].k==='M')return i;return 0}
 
@@ -417,7 +424,7 @@ function mathGate(){view='gate';var a=R(6,9),b=R(6,9),ans=a*b,opts=shuf([ans,ans
  document.querySelectorAll('.gate button').forEach(function(x){x.onclick=function(){if(+x.textContent===ans)parents();else{toast(T('wrongAns'));start()}}})}
 
 function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');var sp=S.speed||'slow';
- var ver=(A&&A.appVersion&&A.appVersion())||window.APPV||'2.0';
+ var ver=(A&&A.appVersion&&A.appVersion())||window.APPV||'2.1';
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('parents')+'</h2><button class="lg" id="lg" style="margin:0">'+T('lang')+'</button></div><div style="height:14px"></div>'+
  '<div class="card"><button class="btn y" id="of" style="margin:0">'+T('offersBtn')+'</button><button class="btn" id="st" style="background:var(--green)">'+T('statsBtn')+'</button></div>'+
  /* ملفّات الأطفال */
