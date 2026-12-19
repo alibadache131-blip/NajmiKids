@@ -424,7 +424,7 @@ function mathGate(){view='gate';var a=R(6,9),b=R(6,9),ans=a*b,opts=shuf([ans,ans
  document.querySelectorAll('.gate button').forEach(function(x){x.onclick=function(){if(+x.textContent===ans)parents();else{toast(T('wrongAns'));start()}}})}
 
 function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');var sp=S.speed||'slow';
- var ver=(A&&A.appVersion&&A.appVersion())||window.APPV||'2.3';
+ var ver=(A&&A.appVersion&&A.appVersion())||window.APPV||'2.4';
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('parents')+'</h2><button class="lg" id="lg" style="margin:0">'+T('lang')+'</button></div><div style="height:14px"></div>'+
  '<div class="card"><button class="btn y" id="of" style="margin:0">'+T('offersBtn')+'</button><button class="btn" id="st" style="background:var(--green)">'+T('statsBtn')+'</button></div>'+
  /* ملفّات الأطفال */
