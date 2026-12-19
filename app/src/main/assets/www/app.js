@@ -37,7 +37,11 @@ var _M=['M','الرّياضيّات','Mathématiques'],_A=['A','اللّغة ا�
 var SUBS={'1AP':[_M,_A,_I],'2AP':[_M,_A,_I],'3AP':[_M,_A,_I,_F,_E,_S3],'4AP':[_M,_A,_I,_F,_E,_H,_S],'5AP':[_M,_A,_I,_F,_E,_H,_S]};
 function chalSecs(){return Math.round(YEAR.chal*({slow:1.6,normal:1,fast:.75}[S.speed]||1.6))}
 var offersFrom='home';
-function waOrder(txt){try{if(A.openUrl){A.openUrl('https://wa.me/'+SELLER_WA+'?text='+encodeURIComponent(txt));return}}catch(e){}toast(T('devCode')+DEV+' — '+SELLER_TEL)}
+/* 🛒 صفحة الطّلب: رمز الهاتف والسّنة والمادّة مملوءة مسبقًا. الرّابط الوسيط commander.html في موقعنا يحوّل إلى المنصّة */
+function cmdUrl(y,p){return SITE.replace(/\/+$/,'')+'/commander.html?dev='+encodeURIComponent(DEV)+'&y='+encodeURIComponent(y||YEAR.id)+(p?'&p='+p:'')+'&lang='+(isFr()?'fr':'ar')}
+function commander(y,p){try{if(A.openUrl){A.openUrl(cmdUrl(y,p));return true}}catch(e){}toast(T('devCode')+DEV+' — '+SELLER_TEL);return false}
+/* «عروضنا»: مباشرة إلى صفحة الطّلب */
+function goOffers(from){if(A.openUrl)commander();else offers(from)}
 var A=window.Android||{};
 var TM=null,RAF=null;
 function stopTimers(){if(TM){clearInterval(TM);TM=null}if(RAF){cancelAnimationFrame(RAF);RAF=null}}
@@ -55,8 +59,8 @@ ar:{hello:'مرحبًا يا بطل!',helloN:function(n){return 'مرحبًا '+
  r3:'ممتاز!',r2:'أحسنت!',r1:'جيّد، واصل!',r0:'لا بأس، نحاول من جديد!',okOf:function(a,b){return a+' إجابات صحيحة من '+b},newBadge:'🏅 وسام جديد: ',
  again:'أعيد الدّرس',next:'الدّرس التّالي',menu:'القائمة',home:'الرّئيسيّة',playGame:'🎮 لعبة الاستراحة (دقيقتان)',gotGame:'🎮 ربحت لعبة استراحة!',
  myBadges:'أوسمتي',parentsOnly:'للأولياء فقط',gateQ:'أجيبوا عن السّؤال للدّخول:',wrongAns:'إجابة خاطئة',
- childName:'اسم الطّفل',namePh:'الاسم',saveB:'حفظ',saved:'تمّ الحفظ',activ:'تفعيل الموادّ',activTxt:'أرسلوا رمز هذا الهاتف إلى Najmi Kids بعد الدّفع، وستصلكم رموز التّفعيل.',
- sendWa:'إرسال رمز الهاتف عبر واتساب',activate:'تفعيل',activated:'الموادّ المفعّلة',fullPack:'الحزمة الكاملة',on:'مفعّلة ✓',off:'تجربة (درسان)',
+ childName:'اسم الطّفل',namePh:'الاسم',saveB:'حفظ',saved:'تمّ الحفظ',activ:'تفعيل الموادّ',orderCode:'اطلبوا رمز التّفعيل',activTxt:'اضغطوا الزّرّ: تُفتح صفحة الطّلب ورمز هاتفكم مملوء فيها. بعد تأكيد الدّفع، الصقوا رمز التّفعيل هنا.',
+ sendWa:'مساعدة عبر واتساب',activate:'تفعيل',activated:'الموادّ المفعّلة',fullPack:'الحزمة الكاملة',on:'مفعّلة ✓',off:'تجربة (درسان)',
  badCode:'الرّمز غير صحيح. الصقوه كاملًا كما وصلكم.',codePh:'الصقوا رمز التّفعيل هنا',packOk:'تمّ تفعيل الحزمة الكاملة ✓',subjOk:function(t){return 'تمّ تفعيل '+t+' ✓'},
  waMsg:function(y,d){return 'السّلام عليكم، أريد تفعيل Najmi Kids '+y+'. رمز الهاتف: '+d},devCode:'رمز الهاتف: ',
  statsBtn:'📊 إحصائيّات الطّفل',stats:'إحصائيّات الطّفل',sum:'ملخّص',stars:'مجموع النّجوم',answered:'أسئلة مجابة',rate:'نسبة النّجاح',time:'وقت التّعلّم',days:'أيّام النّشاط',
@@ -76,8 +80,8 @@ fr:{hello:'Salut champion\u00a0!',helloN:function(n){return 'Salut '+n+'\u00a0!'
  r3:'Excellent !',r2:'Bravo !',r1:'Bien, continue !',r0:'Pas grave, on recommence !',okOf:function(a,b){return a+' bonnes réponses sur '+b},newBadge:'🏅 Nouveau badge : ',
  again:'Refaire la leçon',next:'Leçon suivante',menu:'Menu',home:'Accueil',playGame:'🎮 Jeu détente (2 minutes)',gotGame:'🎮 Tu as gagné un jeu détente !',
  myBadges:'Mes badges',parentsOnly:'Réservé aux parents',gateQ:'Répondez à la question pour entrer :',wrongAns:'Mauvaise réponse',
- childName:'Prénom de l\'enfant',namePh:'Prénom',saveB:'Enregistrer',saved:'Enregistré',activ:'Activer les matières',activTxt:'Après le paiement, envoyez le code de ce téléphone à Najmi Kids : vous recevrez les codes d\'activation.',
- sendWa:'Envoyer le code par WhatsApp',activate:'Activer',activated:'Matières activées',fullPack:'Pack complet',on:'activée ✓',off:'essai (2 leçons)',
+ childName:'Prénom de l\'enfant',namePh:'Prénom',saveB:'Enregistrer',saved:'Enregistré',activ:'Activer les matières',orderCode:'Commander le code d\'activation',activTxt:'Appuyez sur le bouton : la page de commande s\'ouvre, le code de ce téléphone est déjà rempli. Une fois le paiement confirmé, collez ici le code reçu.',
+ sendWa:'Besoin d\'aide ? WhatsApp',activate:'Activer',activated:'Matières activées',fullPack:'Pack complet',on:'activée ✓',off:'essai (2 leçons)',
  badCode:'Code incorrect. Collez-le en entier tel que reçu.',codePh:'Collez le code d\'activation ici',packOk:'Pack complet activé ✓',subjOk:function(t){return t+' activée ✓'},
  waMsg:function(y,d){return 'Bonjour, je souhaite activer Najmi Kids '+y+'. Code du téléphone : '+d},devCode:'Code du téléphone : ',
  statsBtn:'📊 Statistiques de l\'enfant',stats:'Statistiques de l\'enfant',sum:'Résumé',stars:'Étoiles gagnées',answered:'Questions répondues',rate:'Taux de réussite',time:'Temps d\'apprentissage',days:'Jours d\'activité',
@@ -90,13 +94,13 @@ fr:{hello:'Salut champion\u00a0!',helloN:function(n){return 'Salut '+n+'\u00a0!'
  g9:'Excellent',g7:'Très bien',g5:'Passable',g0:'À revoir',lastG:'Dernière note : ',
  gameT:'Jeu détente',pop:'Éclate les bulles !',memo:'Jeu de mémoire',popped:'Bulles : ',pairs:'Paires : ',gameEnd:'Fin de la pause, retour aux leçons ! 🌟',gameWin:'Bravo ! Toutes les paires trouvées 🎉',back:'Retour'}};
 var TXT2={
-ar:{who:'من يستعمل التّطبيق؟',offersBtn:'🛒 عروضنا',offersTitle:'العروض والأسعار',offersIntro:'اختاروا السّنة أو الباقة واطلبوا رمز التّفعيل عبر واتساب.',order:'اطلب الرّمز',choose:'اختيار',packFull:'الحزمة الكاملة (كلّ الموادّ)',orMatiere:'أو مادّة واحدة:',matNote:'سعر المادّة الواحدة: بالاتّصال عبر واتساب.',thisApp:'هذه السّنة',packsTitle:'باقات العائلة',active:'نشط',
+ar:{who:'من يستعمل التّطبيق؟',offersBtn:'🛒 عروضنا',offersTitle:'العروض والأسعار',offersIntro:'اختاروا السّنة أو الباقة ثمّ اطلبوا رمز التّفعيل من صفحة الطّلب.',order:'اطلب الرّمز',choose:'اختيار',packFull:'الحزمة الكاملة (كلّ الموادّ)',orMatiere:'أو مادّة واحدة:',matNote:'سعر المادّة الواحدة يظهر في صفحة الطّلب.',thisApp:'هذه السّنة',packsTitle:'باقات العائلة',active:'نشط',
  dlStep:'1) حمّلوا التّطبيق',dlApp:'⬇️ تحميل التّطبيق',dlNote:'بعد التّنزيل، افتحوا الملفّ واسمحوا بالتّثبيت من هذا المصدر.',dlHere:'هذا التّطبيق مثبّت على هذا الهاتف ✓',actStep:'2) فعّلوا بالرّمز',seeSite:'🌐 كلّ التّطبيقات + المساعدة على التّثبيت',
  speedTitle:'⚡ وتيرة تحدّي السّرعة',speedHint:'اختاروها حسب مستوى الطّفل في القراءة. الدّروس العاديّة بدون وقت.',speedSlow:'مبتدئ (وقت أكثر)',speedNormal:'متوسّط',speedFast:'سريع (وقت أقلّ)',
  pinSet:'اختاروا رمزًا سرّيًّا من 4 أرقام',pinConfirm:'أعيدوا إدخال الرّمز نفسه',pinEnter:'أدخلوا رمز الأولياء',pinWrong:'رمز خاطئ',pinNoMatch:'الرّمزان غير متطابقين',pinForgot:'نسيتم الرّمز؟',pinChange:'🔑 تغيير رمز الأولياء',pinSaved:'تمّ حفظ الرّمز ✓',
  profilesTitle:'👧👦 ملفّات الأطفال',addChild:'➕ إضافة طفل',switchChild:'🔄 تبديل الطّفل',editChild:'تعديل الملفّ',delChild:'حذف هذا الملفّ',delConfirm:'اضغطوا مرّة أخرى للحذف نهائيًّا',avatar:'الصّورة',
  picLock:'🔒 قفل بالصّور',picLockOn:'مفعّل ✓ — يطلب 3 صور عند الدّخول',picLockOff:'غير مفعّل — الدّخول مباشر',setPic:'اختاروا 3 صور مع الطّفل',picAgain:'أعيدوا الصّور الثّلاث نفسها',picNoMatch:'الصّور غير متطابقة، أعيدوا من جديد.',picWrong:'صور خاطئة، حاولوا مرّة أخرى',picEnter:'اضغطوا على صوركم الثّلاث بالتّرتيب',picClear:'مسح',picRemove:'إزالة القفل',askParent:'اطلب من وليّك',childSaved:'تمّ الحفظ ✓',newChild:'طفل جديد'},
-fr:{who:'Qui utilise l\'application\u00a0?',offersBtn:'🛒 Nos offres',offersTitle:'Offres & tarifs',offersIntro:'Choisissez un niveau ou un pack et commandez le code par WhatsApp.',order:'Commander le code',choose:'Choisir',packFull:'Pack complet (toutes les matières)',orMatiere:'ou une seule matière :',matNote:'Prix d\'une matière seule : à demander par WhatsApp.',thisApp:'Ce niveau',packsTitle:'Packs famille',active:'actif',
+fr:{who:'Qui utilise l\'application\u00a0?',offersBtn:'🛒 Nos offres',offersTitle:'Offres & tarifs',offersIntro:'Choisissez un niveau ou un pack, puis commandez le code sur notre page.',order:'Commander le code',choose:'Choisir',packFull:'Pack complet (toutes les matières)',orMatiere:'ou une seule matière :',matNote:'Le prix d\'une matière s\'affiche sur la page de commande.',thisApp:'Ce niveau',packsTitle:'Packs famille',active:'actif',
  dlStep:'1) Téléchargez l\'appli',dlApp:'⬇️ Télécharger l\'appli',dlNote:'Après le téléchargement, ouvrez le fichier et autorisez l\'installation depuis cette source.',dlHere:'Cette appli est déjà installée sur ce téléphone ✓',actStep:'2) Activez avec le code',seeSite:'🌐 Toutes les applis + aide à l\'installation',
  speedTitle:'⚡ Vitesse du défi',speedHint:'Réglez selon le niveau de lecture de l\'enfant. Les leçons normales ne sont pas chronométrées.',speedSlow:'Débutant (plus de temps)',speedNormal:'Moyen',speedFast:'Rapide (moins de temps)',
  pinSet:'Choisissez un code secret à 4 chiffres',pinConfirm:'Saisissez le même code à nouveau',pinEnter:'Entrez le code parents',pinWrong:'Code incorrect',pinNoMatch:'Les deux codes ne correspondent pas',pinForgot:'Code oublié\u00a0?',pinChange:'🔑 Changer le code parents',pinSaved:'Code enregistré ✓',
@@ -190,7 +194,7 @@ function home(){view='home';setCol('#2b3bd6','#e1e5ff');
  '<div class="foot"><button id="bd">'+T('badgesBtn')+'</button><button id="of">'+T('offersBtn')+'</button>'+(S.profiles.length>1?'<button id="sw">'+T('switchChild')+'</button>':'')+'<button id="pa">'+T('parents')+'</button></div></div>');
  document.querySelectorAll('.sub').forEach(function(b){b.onclick=function(){subject(+b.dataset.s)}});
  byId('pa').onclick=gate;byId('bd').onclick=badges;byId('chm').onclick=function(){chalIntro(mathIdx())};
- byId('of').onclick=function(){offers('home')};if(byId('sw'))byId('sw').onclick=who;
+ byId('of').onclick=function(){goOffers('home')};if(byId('sw'))byId('sw').onclick=who;
  byId('lg').onclick=function(){S.lang=isFr()?'ar':'fr';save();applyLang();home()};
  if(byId('gm'))byId('gm').onclick=function(){game('home')}}
 
@@ -377,7 +381,6 @@ function delChild(i){S.profiles.splice(i,1);if(S.active>=S.profiles.length)S.act
 
 /* ---------- 🛒 العروض ---------- */
 function offers(from){view='offers';offersFrom=from||'home';setCol('#1fb58a','#d6f5ea');
- var waMsgP=function(name){return isFr()?('Bonjour, je souhaite le '+name+' (Najmi Kids). Code de mon téléphone : '+DEV):('السّلام عليكم، أريد '+name+' (Najmi Kids). رمز هاتفي: '+DEV)};
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+T('offersTitle')+'</h2></div><div style="height:12px"></div>'+
  '<p class="small" style="padding:0 16px 8px;text-align:center">'+T('offersIntro')+'</p>'+
  LEVELS.map(function(l){var here=l.id===YEAR.id;return '<div class="offer'+(here?' here':'')+'"><span class="ol"><b>'+(isFr()?l.fr:l.ar)+' ('+l.id+')'+(here?' <span class="tag">'+T('thisApp')+'</span>':'')+'</b><small class="small">'+T('fullPack')+' · '+l.price+' '+CUR+'</small></span><button class="ob" data-id="'+l.id+'">'+T('choose')+'</button></div>'}).join('')+
@@ -386,10 +389,8 @@ function offers(from){view='offers';offersFrom=from||'home';setCol('#1fb58a','#d
  '<p class="small" style="padding:4px 16px 24px;text-align:center">'+T('devCode')+DEV+'</p></div>');
  byId('bk').onclick=function(){offersFrom==='parents'?parents():home()};
  document.querySelectorAll('.offer [data-id]').forEach(function(b){b.onclick=function(){offerLevel(b.dataset.id)}});
- document.querySelectorAll('.offer [data-p]').forEach(function(b){var p=PACKS[+b.dataset.p];b.onclick=function(){waOrder(waMsgP(isFr()?p.fr:p.ar))}})}
+ document.querySelectorAll('.offer [data-p]').forEach(function(b){b.onclick=function(){commander(+b.dataset.p===2?LEVELS.map(function(l){return l.id}).join(','):YEAR.id)}})}
 function offerLevel(id){view='offerlvl';var L=null;LEVELS.forEach(function(x){if(x.id===id)L=x});var subs=SUBS[id]||[],nm=isFr()?L.fr:L.ar;setCol('#1fb58a','#d6f5ea');
- var waPack=isFr()?('Bonjour, je souhaite le PACK COMPLET de Najmi Kids '+id+' ('+nm+'). Code de mon téléphone : '+DEV):('السّلام عليكم، أريد الحزمة الكاملة Najmi Kids '+id+' ('+nm+'). رمز هاتفي: '+DEV);
- var waSub=function(s){var sn=isFr()?s[2]:s[1];return isFr()?('Bonjour, je souhaite la matière « '+sn+' » de Najmi Kids '+id+'. Code de mon téléphone : '+DEV):('السّلام عليكم، أريد مادّة «'+sn+'» من Najmi Kids '+id+'. رمز هاتفي: '+DEV)};
  var installed=(id===YEAR.id);
  $('<div class="scr"><div class="top"><button class="ib" id="bk">'+bk()+'</button><h2>'+nm+' ('+id+')</h2></div><div style="height:12px"></div>'+
  /* الخطوة 1 : تنزيل التّطبيق */
@@ -406,8 +407,8 @@ function offerLevel(id){view='offerlvl';var L=null;LEVELS.forEach(function(x){if
  byId('bk').onclick=function(){offers(offersFrom)};
  if(byId('dl'))byId('dl').onclick=function(){openExt(dlUrl(id))};
  byId('site').onclick=function(){openExt(SITE)};
- byId('opk').onclick=function(){waOrder(waPack)};
- document.querySelectorAll('.offer [data-si]').forEach(function(b){b.onclick=function(){waOrder(waSub(subs[+b.dataset.si]))}})}
+ byId('opk').onclick=function(){commander(id)};
+ document.querySelectorAll('.offer [data-si]').forEach(function(b){b.onclick=function(){commander(id,subs[+b.dataset.si][0])}})}
 
 /* ---------- بوّابة الأولياء : رمز PIN من 4 أرقام ---------- */
 function pinPad(title,hint,cb,opts){opts=opts||{};view='pin';var code='';
@@ -442,17 +443,18 @@ function parents(){view='parents';setCol('#2b3bd6','#e1e5ff');var sp=S.speed||'s
  '<div class="card"><button class="btn" id="pin" style="margin:0;background:var(--soft)">'+T('pinChange')+'</button></div>'+
  /* التّفعيل */
  '<div class="card"><h3>'+T('activ')+'</h3><p class="small" style="margin:0 0 6px">'+T('activTxt')+'</p><div class="code" id="dv">'+DEV+'</div>'+
- '<button class="btn y" id="sh">'+T('sendWa')+'</button>'+
+ '<button class="btn y" id="cm">'+T('orderCode')+'</button><button class="link" id="sh">'+T('sendWa')+'</button>'+
  '<div style="margin-top:14px"><input id="cd" placeholder="'+T('codePh')+'" autocomplete="off" autocapitalize="off" spellcheck="false" style="direction:ltr;font-family:Alegreya,monospace;letter-spacing:0"><button class="btn" id="ok">'+T('activate')+'</button></div></div>'+
  '<div class="card"><h3>'+T('activated')+'</h3>'+(S.codes[YEAR.id+'-ALL']?'<div class="row"><span>'+T('fullPack')+' — '+yTitle()+'</span><span class="ok-t">'+T('on')+'</span></div>':'')+
  YEAR.subjects.map(function(s){return '<div class="row"><span>'+sName(s)+'</span>'+(owns(s.k)?'<span class="ok-t">'+T('on')+'</span>':'<span class="no-t">'+T('off')+'</span>')+'</div>'}).join('')+'</div>'+
  '<p class="small" style="text-align:center;padding:0 16px 20px">Najmi Kids · '+YEAR.id+' · v'+ver+'</p></div>');
- byId('bk').onclick=home;byId('st').onclick=stats;byId('of').onclick=function(){offers('parents')};
+ byId('bk').onclick=home;byId('st').onclick=stats;byId('of').onclick=function(){goOffers('parents')};
  byId('lg').onclick=function(){S.lang=isFr()?'ar':'fr';save();applyLang();parents()};
  document.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){editChild(+b.dataset.e)}});
  byId('add').onclick=function(){editChild(-1)};if(byId('sw'))byId('sw').onclick=who;
  document.querySelectorAll('[data-sp]').forEach(function(b){b.onclick=function(){S.speed=b.dataset.sp;save();document.querySelectorAll('[data-sp]').forEach(function(x){x.className=''});b.className='on'}});
  byId('pin').onclick=function(){pinSetup(parents)};
+ byId('cm').onclick=function(){commander()};
  byId('sh').onclick=function(){var t=T('waMsg')(YEAR.id,DEV);try{if(A.openUrl){A.openUrl('https://wa.me/'+SELLER_WA+'?text='+encodeURIComponent(t));return}}catch(e){}toast(T('devCode')+DEV+' — '+SELLER_TEL)};
  var cd=byId('cd'),okb=byId('ok');
  okb.onclick=function(){if(okb.disabled)return;okb.disabled=true;

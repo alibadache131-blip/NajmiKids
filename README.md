@@ -13,3 +13,4 @@ Applications Android éducatives pour le primaire, selon le programme officiel a
 Téléchargement : onglet **Releases** → `NajmiKids-1AP.apk` ou `NajmiKids-2AP.apk`.
 Structure : code commun dans `app/src/main`, contenu de chaque année dans `app/src/y1`, `app/src/y2`…
 Site vitrine : dossier `docs/` (GitHub Pages).
+Commandes : les applis ouvrent `docs/commander.html`, qui redirige vers la plateforme de vente. Si son adresse change, modifier seulement ce fichier.
